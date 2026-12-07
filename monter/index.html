@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Strefa montera — Salgat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--graf:#24282c;--graf2:#3b4248;--mid:#6b7278;--line:#e4ded6;--cu:#b8732f;--cu-l:#f0c493;--bg:#faf8f5;--sand:#f4efe9;--r:18px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{background:var(--graf);color:var(--sand)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px}
+.top img{height:40px;width:auto}
+.top .sp{flex:1}
+.top a.back{font-weight:600;font-size:14.5px;opacity:.85}.top a.back:hover{color:var(--cu-l);opacity:1}
+.hero{background:var(--graf);color:#fff;padding:56px 0 96px}
+.kick{color:var(--cu-l);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:12px 0 16px;font-weight:800;letter-spacing:-.02em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;color:var(--cu-l)}
+.lead{max-width:640px;color:#cfc9c1;font-size:18px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:-60px;padding-bottom:80px}
+.tile{background:#fff;border-radius:var(--r);padding:34px;box-shadow:0 30px 60px -36px rgba(36,40,44,.45);display:flex;flex-direction:column}
+.tile .num{font-size:12px;letter-spacing:.18em;color:var(--cu);font-weight:800}
+.tile h2{font-size:28px;margin:8px 0 10px;line-height:1.15}
+.tile p{color:var(--graf2);margin:0 0 18px}
+.tile ul{margin:0 0 24px;padding-left:20px;color:var(--graf2);font-size:15.5px}
+.tile li{margin:3px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:100px;font-weight:700;font-size:15.5px;background:var(--cu);color:#fff;box-shadow:0 10px 30px -10px rgba(184,115,47,.6);align-self:flex-start;transition:.25s;margin-top:auto}
+.btn:hover{background:#9a5e24}
+.person{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.person:first-of-type{border-top:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--cu);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.person b{display:block;font-size:16px}.person span{color:var(--mid);font-size:14.5px}
+.person a:hover{color:var(--cu)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mid);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.wrap{padding:0 20px}.tile{padding:26px 22px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="../index.html"><img src="../img/logo-salgat-biale.png" alt="Salgat"></a>
+  <span class="sp"></span>
+  <a class="back" href="../index.html">← Wróć na salgat.pl</a>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="kick">Dla monterów i firm partnerskich</div>
+  <h1>Strefa <span class="serif">montera</span></h1>
+  <p class="lead">Narzędzia, z których korzystamy na co dzień przy pomiarach i zamówieniach — w jednym miejscu, na komputerze i w telefonie.</p>
+</div></section>
+
+<main class="wrap tiles">
+  <a class="tile" href="kalkulator-szyb.html">
+    <div class="num">01 · Narzędzie</div>
+    <h2>Kalkulator szyb</h2>
+    <p>Z wymiaru ramy liczy wymiary szyb i gotowe zamówienie szkła do wydruku albo PDF.</p>
+    <ul>
+      <li>przesuwki 8 mm i 10 mm, także kaskada na dwie strony</li>
+      <li>zadaszenie, okna szczytowe (ze skosem) i ścianki stałe</li>
+      <li>m², waga i lista części do przesuwek</li>
+    </ul>
+    <span class="btn">Otwórz kalkulator →</span>
+  </a>
+
+  <a class="tile" href="przekroje.html">
+    <div class="num">02 · Rysunki</div>
+    <h2>Przekroje profili</h2>
+    <p>Wszystkie nasze profile w przekroju: zadaszenie, słupy, system przesuwny 3T/4T/5T i ścianka stała. W jednej skali, z wymiarami. Każdy system jest wyposażony w niezbędne akcesoria montażowe.</p>
+    <ul><li>linia standard i ECO</li><li>plansze całego systemu dachowego</li></ul>
+    <span class="btn">Zobacz przekroje →</span>
+  </a>
+
+  <a class="tile" href="instrukcje.html">
+    <div class="num">03 · Montaż</div>
+    <h2>Instrukcje montażu</h2>
+    <p>Zadaszenie (13 kroków), system przesuwny (9) i okno szczytowe (5) — rysunek, co zrobić, na co uważać, jakie części.</p>
+    <span class="btn">Otwórz instrukcje →</span>
+  </a>
+
+  <div class="tile">
+    <div class="num">04 · Kontakt</div>
+    <h2>Produkcja w Orzeszu</h2>
+    <p>Pytanie techniczne, wymiar do potwierdzenia, odbiór z hali:</p>
+    <div class="person"><div class="av">MB</div><div><b>Marcin Burek</b><span><a href="tel:+48723128045">723 128 045</a> · <a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></span></div></div>
+    <div class="person"><div class="av">BO</div><div><b>Błażej Orzechowski</b><span><a href="tel:+48603430555">603 430 555</a> · <a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></span></div></div>
+    <div class="person"><div class="av">AO</div><div><b>Anna Opozda</b><span>Sekretariat · <a href="tel:+48508865266">508 865 266</a> · <a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></span></div></div>
+    <p style="margin:14px 0 0;font-size:14.5px;color:var(--mid)">ul. Przyjaźni 69, 43-180 Orzesze</p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SALGAT · Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span></div></footer>
+</body>
+</html>

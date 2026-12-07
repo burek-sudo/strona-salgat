@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salgat — zabudowy i zadaszenia tarasów z aluminium i szkła</title>
+<meta name="description" content="Producent konstrukcji aluminiowo-szklanych: zabudowy i zadaszenia tarasów, pergole, systemy przesuwne, osłony Screen i Veranda. Pomiar, produkcja, montaż — w jednej cenie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graf:#24282c; --graf2:#3b4248; --mid:#6b7278; --line:#e4ded6;
+  --cu:#b8732f; --cu-d:#9a5e24; --cu-l:#f0c493;
+  --bg:#faf8f5; --sand:#f4efe9; --white:#fff;
+  --r:18px; --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:1.1em;letter-spacing:-.005em;line-height:.95}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);font-weight:700}
+.kicker::before{content:"";width:28px;height:2px;background:var(--cu)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(32px,4.2vw,52px);margin:14px 0 18px}
+.lead{font-size:19px;color:var(--graf2);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:100px;font-weight:700;font-size:15.5px;transition:.25s;cursor:pointer;border:0}
+.btn-cu{background:var(--cu);color:#fff;box-shadow:0 10px 30px -10px rgba(184,115,47,.6)}
+.btn-cu:hover{background:var(--cu-d);transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--graf);color:var(--graf)}
+.btn-line:hover{background:var(--graf);color:#fff}
+.arrow{transition:.25s}.btn:hover .arrow{transform:translateX(4px)}
+section{padding:120px 0}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.solid{background:rgba(250,248,245,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:88px;transition:.3s}
+header.solid .nav{height:72px}
+.logo img{height:58px;transition:.3s}
+header.solid .logo img{height:46px}
+.menu{display:flex;gap:34px;font-weight:600;font-size:15px}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--cu);transition:.25s}
+.menu a:hover::after{width:100%}
+.menu .b2b{color:var(--cu)}
+.nav-r{display:flex;align-items:center;gap:22px}
+.tel{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.tel svg{color:var(--cu)}
+.nav .btn{padding:12px 22px;font-size:14.5px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
+.burger span{display:block;height:2px;background:var(--graf);margin:7px 6px;transition:.3s}
+
+/* HERO */
+.hero{padding:136px 16px 0}
+.hero-card{position:relative;max-width:1520px;margin:0 auto;height:clamp(520px,calc(100svh - 170px),760px);border-radius:30px;overflow:hidden;background:#1d2024;color:#fff;isolation:isolate;box-shadow:0 50px 90px -40px rgba(36,40,44,.55)}
+.hero-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.07) brightness(.9) sepia(.08);transform:scale(1.02)}
+.hero-card .grade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 65% 45%,transparent 45%,rgba(10,12,14,.5) 100%),linear-gradient(180deg,rgba(184,115,47,.10),rgba(36,40,44,.18));mix-blend-mode:multiply}
+.hero-card .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.hero-card .sl.on{opacity:1}
+.hero-card .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.3,1)}
+.hero-card .sl.on img{transform:scale(1.0)}
+.hero-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,20,23,.82) 0%,rgba(18,20,23,.5) 38%,rgba(18,20,23,0) 68%),linear-gradient(0deg,rgba(18,20,23,.55) 0%,rgba(18,20,23,0) 42%)}
+.hero-in{position:absolute;z-index:3;left:clamp(24px,5.5vw,84px);bottom:clamp(30px,8vh,90px);right:24px;max-width:860px}
+.hero .kicker{color:var(--cu-l)}
+.hero .kicker::before{background:var(--cu-l)}
+.hero h1{font-size:clamp(40px,5.4vw,84px);line-height:1.02;letter-spacing:-.025em;margin:20px 0 24px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 .serif{color:var(--cu-l);white-space:nowrap}
+.hero .lead{color:rgba(255,255,255,.86);font-size:clamp(16px,1.4vw,20px)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn-glass{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-glass:hover{background:#fff;color:var(--graf)}
+.hero-cap{position:absolute;z-index:2;right:26px;top:26px;display:flex;align-items:center;gap:16px;padding:11px 16px;border-radius:14px;background:rgba(18,20,23,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;color:#e9e4dd}
+.hero-cap b{color:#fff;font-weight:700}
+.hero-cap .dots{display:flex;gap:6px}
+.hero-cap .dots i{display:block;width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;transition:.4s}
+.hero-cap .dots i.on{width:34px;background:var(--cu-l)}
+.hero-scroll{position:absolute;z-index:3;right:30px;bottom:30px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;color:#fff;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.hero-in>*{opacity:0;transform:translateY(26px);animation:heroUp 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-in>:nth-child(1){animation-delay:.25s}.hero-in>:nth-child(2){animation-delay:.45s}.hero-in>:nth-child(3){animation-delay:.7s}.hero-in>:nth-child(4){animation-delay:.9s}
+@keyframes heroUp{to{opacity:1;transform:none}}
+.hero-badge{position:absolute;z-index:3;top:26px;right:26px;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:40px;background:rgba(18,20,23,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;opacity:0;animation:heroUp 1s 1.2s forwards;transition:background .3s}
+.hero-badge:hover{background:rgba(184,115,47,.75)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--cu-l);box-shadow:0 0 0 0 rgba(240,196,147,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(240,196,147,0)}100%{box-shadow:0 0 0 0 rgba(240,196,147,0)}}
+.hero .trust{margin-top:56px}@media (prefers-reduced-motion:reduce){.hero-card video{display:none}.hero-card{background:#1d2024 url(img/narozna.jpg) center/cover}}
+.badge{position:absolute;left:-36px;bottom:48px;background:#fff;border-radius:18px;padding:20px 24px;box-shadow:0 24px 50px -20px rgba(36,40,44,.35);display:flex;gap:16px;align-items:center;max-width:300px}
+.badge .ic{width:48px;height:48px;border-radius:14px;background:var(--sand);display:grid;place-items:center;color:var(--cu);flex:none}
+.badge b{display:block;font-size:15.5px}.badge small{color:var(--mid);font-size:13.5px;line-height:1.4;display:block}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;border-top:1px solid var(--line)}
+.trust div{padding:28px 24px 0 0}
+.trust b{display:block;font-size:17px;margin-bottom:4px}
+.trust span{color:var(--mid);font-size:15px}
+.trust i{font-style:normal;color:var(--cu);font-weight:800;font-size:13px;letter-spacing:.1em}
+
+/* TOPBAR + NEWS */
+.topbar{display:flex;justify-content:center;align-items:center;gap:8px;height:40px;background:var(--graf);color:#e6e0d8;font-size:14px;padding:0 16px;text-align:center;transition:.3s;overflow:hidden}
+.topbar b{color:var(--cu-l)}
+.topbar:hover{color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cu-l);box-shadow:0 0 0 0 rgba(240,196,147,.7);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,196,147,0)}100%{box-shadow:0 0 0 0 rgba(240,196,147,0)}}
+header.solid .topbar{height:0}
+.news{padding:0 0 110px}
+.news-card{display:grid;grid-template-columns:1.25fr 1fr;margin-top:22px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(36,40,44,.35);transition:.35s}
+.news-card:hover{transform:translateY(-4px)}
+.news-card .ph{position:relative;background:var(--sand)}
+.news-card .ph img{width:100%;height:100%;object-fit:cover}
+.news-card .tag{position:absolute;top:20px;left:20px;background:var(--cu);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:100px}
+.news-card .where{margin:0 0 26px;padding:14px 18px;background:var(--sand);border-radius:12px;font-size:15px}
+.news-cta{display:flex;gap:12px;flex-wrap:wrap}
+.news-card .viz{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700;padding:7px 14px;border-radius:100px}
+@media(max-width:1080px){.news-card{grid-template-columns:1fr}.news-card .ph{aspect-ratio:3/2}.news-card .tx{padding:32px 24px}}
+.news-card .tx{padding:52px 52px}
+.news-card .date{font-size:13px;color:var(--mid);font-weight:600}
+.news-card h2{font-size:clamp(28px,3vw,40px);margin:10px 0 16px}
+.news-card p{color:var(--graf2)}
+.news-card ul{list-style:none;margin:20px 0 30px;display:grid;gap:8px;font-weight:600;font-size:15.5px}
+.news-card li::before{content:"✓  ";color:var(--cu)}
+
+/* OFERTA */
+.oferta{background:#fff}
+.head-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:22px 64px;margin-bottom:56px}
+.head-row>:last-child:not(:first-child){justify-self:end;margin:0}
+@media (max-width:900px){.head-row{grid-template-columns:1fr}.head-row>:last-child:not(:first-child){justify-self:start}}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg);transition:.35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(36,40,44,.4)}
+.card .ph{overflow:hidden;aspect-ratio:4/3}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .tx{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
+.card .num{font-size:12px;letter-spacing:.18em;color:var(--cu);font-weight:800}
+.card h3{font-size:23px;margin:8px 0 10px}
+.card p{color:var(--graf2);font-size:15.5px;flex:1}
+.card .more{margin-top:18px;font-weight:700;font-size:14.5px;display:flex;gap:8px;align-items:center;color:var(--graf)}
+.card:hover .more{color:var(--cu)}
+.card.big{grid-column:span 2;flex-direction:row}
+.card.big .ph{aspect-ratio:auto;flex:2.1}
+.card.big .tx{flex:1;justify-content:center;padding:36px 30px}
+.card.big h3{font-size:30px}
+
+/* PAKIET */
+.pakiet{background:var(--graf);color:#fff;position:relative;overflow:hidden}
+.pakiet::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;border:1px solid rgba(240,196,147,.18)}
+.pakiet .kicker{color:var(--cu-l)}.pakiet .kicker::before{background:var(--cu-l)}
+.pakiet .lead{color:#cfd3d6}
+.pk-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.li{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;transition:.3s}
+.li:hover{border-color:var(--cu-l);background:rgba(255,255,255,.03)}
+.li .n{font-family:"Instrument Serif",Georgia,serif;font-size:30px;color:var(--cu-l);line-height:1}
+.li b{display:block;margin:12px 0 6px;font-size:17px}
+.li span{color:#b9bec3;font-size:14.5px;line-height:1.5;display:block}
+.note-cu{margin-top:34px;padding:22px 26px;border-left:3px solid var(--cu-l);background:rgba(240,196,147,.07);border-radius:0 14px 14px 0;color:#e6e0d8;font-size:15.5px}
+
+/* REALIZACJE */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.gal figure{position:relative;border-radius:16px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:100px;padding:7px 15px;font-size:13px;font-weight:700}
+.g1{grid-column:span 2;grid-row:span 2}.g2{grid-column:span 2}.g5{grid-column:span 2}
+
+/* KONFIGURATOR TEASER */
+.konf{padding:0 0 120px}
+.konf-box{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:linear-gradient(120deg,#fbf5ee,#f4efe9);border:1px solid var(--line);border-radius:28px;overflow:hidden;align-items:center;transition:.35s}
+.konf-box:hover{box-shadow:0 30px 70px -40px rgba(36,40,44,.45);transform:translateY(-4px)}
+.konf-box>div{padding:56px}
+.konf-box .lead{margin-bottom:30px}
+.konf-box img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.konf-pts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.konf-pts span{background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:14px;font-weight:600}
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.qa details{border-bottom:1px solid var(--line);padding:20px 0}
+.qa summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--cu);font-size:24px;line-height:1;transition:.25s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{color:var(--graf2);margin-top:12px;font-size:16px}
+.qa a{color:var(--cu);font-weight:700}
+@media(max-width:1080px){.konf-box,.faq-grid{grid-template-columns:1fr}.faq-grid{gap:30px}.konf-box img{min-height:240px;max-height:300px}}
+@media(max-width:680px){.konf-box>div{padding:30px 22px}.konf{padding-bottom:80px}}
+
+/* ETAPY */
+.etapy{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:56px}
+.step{background:#fff;border-radius:var(--r);padding:34px 28px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Instrument Serif",Georgia,serif;font-size:46px;color:var(--cu);line-height:1;display:block;margin-bottom:22px}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{color:var(--graf2);font-size:15px}
+.step:not(:last-child)::after{content:"";position:absolute;top:56px;right:-20px;width:14px;height:2px;background:var(--cu)}
+
+/* B2B */
+.b2b-box{display:grid;grid-template-columns:1.1fr 1fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -40px rgba(36,40,44,.35)}
+.b2b-box .tx{padding:64px}
+.b2b-box .ph{position:relative}
+.b2b-box .ph img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
+.chip{border:1.5px solid var(--line);border-radius:100px;padding:9px 16px;font-size:14px;font-weight:600}
+.chip::before{content:"✓ ";color:var(--cu)}
+
+/* KONTAKT */
+.kontakt{background:#fff}
+.k-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px}
+.people{display:grid;gap:16px;margin-top:36px}
+.person{display:flex;gap:18px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:16px}
+.av{width:54px;height:54px;border-radius:50%;background:var(--graf);color:var(--cu-l);display:grid;place-items:center;font-weight:800;flex:none}
+.person b{display:block}.person span{color:var(--mid);font-size:14.5px}
+.person a{color:var(--cu);font-weight:700}
+.addr{margin-top:26px;color:var(--graf2);font-size:15.5px}
+form{background:var(--bg);border-radius:24px;padding:44px}
+form h3{font-size:26px;margin-bottom:6px}
+form>p{color:var(--mid);font-size:15px;margin-bottom:26px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(--graf2)}
+input,select,textarea{width:100%;font:inherit;font-size:15.5px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--graf);transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cu);box-shadow:0 0 0 4px rgba(184,115,47,.12)}
+.fld{margin-bottom:16px}
+textarea{min-height:110px;resize:vertical}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types input{display:none}
+.types label{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:9px 15px;font-size:14px;cursor:pointer;margin:0;font-weight:600}
+.types input:checked+label{background:var(--graf);color:#fff;border-color:var(--graf)}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+.small{font-size:12.5px;color:var(--mid);margin-top:14px;text-align:center}
+
+/* FOOTER */
+footer{background:var(--graf);color:#b9bec3;padding:80px 0 36px;font-size:15px}
+.ft{display:grid;grid-template-columns:1.4fr .8fr .8fr 1.1fr;gap:48px}
+.ft li.fk{display:flex;flex-direction:column;line-height:1.55;margin-bottom:18px}.ft li.fk b{color:#fff;margin-bottom:4px}.ft li.fk span,.ft li.fk a{white-space:nowrap}
+footer img{height:84px;margin-bottom:18px}
+footer h4{color:#fff;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:9px}
+footer a:hover{color:var(--cu-l)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:56px;padding-top:26px;display:flex;justify-content:space-between;font-size:13.5px;flex-wrap:wrap;gap:10px}
+
+/* sticky mobile CTA */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:1080px){
+  .menu,.tel{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:fixed;top:72px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px 28px 32px;gap:18px;font-size:19px;box-shadow:0 20px 40px -20px rgba(0,0,0,.2)}
+  .hero-grid,.pk-grid,.k-grid,.b2b-box{grid-template-columns:1fr}
+  .hero-grid{gap:44px}
+  .badge{left:16px}
+  .grid6{grid-template-columns:1fr 1fr}
+  .card.big{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}.step::after{display:none}
+  .ft{grid-template-columns:1fr 1fr}
+  .b2b-box .ph{height:300px}
+}
+@media(max-width:680px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  .wrap{padding:0 20px}
+  .nav .btn{display:none}
+  .logo img{height:48px}
+  .hero{padding:118px 10px 0}
+  .hero-card{height:calc(100svh - 205px);min-height:540px;border-radius:22px}
+  .hero .btn-glass{display:none}
+  .hero-card::after{background:linear-gradient(0deg,rgba(18,20,23,.88) 0%,rgba(18,20,23,.55) 45%,rgba(18,20,23,.05) 75%)}
+  .hero-in{left:22px;right:22px;bottom:26px}
+  .hero-cap{left:14px;right:auto;top:14px;font-size:12.5px;padding:9px 12px}
+  .hero-cap span{display:none}
+  .hero-scroll{display:none}
+  .hero-badge{top:14px;left:14px;right:auto;font-size:12.5px;padding:8px 13px}
+  .hero .trust{margin-top:36px}
+  .hero-img img{border-radius:22px 22px 22px 80px}
+  .badge{position:relative;left:0;bottom:0;margin:-40px 16px 0;max-width:none}
+  .trust{grid-template-columns:1fr 1fr;margin-top:50px}
+  .grid6{grid-template-columns:1fr}
+  .card.big{grid-column:span 1;flex-direction:column}
+  .card.big .ph{aspect-ratio:4/3}.card.big .tx{padding:26px 28px 30px}.card.big h3{font-size:23px}
+  .list{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .g1,.g2,.g5{grid-column:span 2}.g1{grid-row:span 1}
+  .steps{grid-template-columns:1fr}
+  .b2b-box .tx,form{padding:30px 22px}
+  .f2{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .mcta{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;gap:10px}
+  .mcta a{flex:1;justify-content:center;padding:15px}
+  .mcta .btn-line{background:#fff}
+  footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a href="#studio" class="topbar"><span class="dot"></span><b>Nowość:</b> showroom Salgat Studio już otwarty — zapraszamy do Centrum Wnętrz Home Concept w Katowicach <span class="arrow">→</span></a>
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="img/logo-salgat.png" alt="Salgat — Aluminium &amp; Glass Constructions"></a>
+    <nav class="menu" id="menu">
+      <a href="#oferta">Oferta</a>
+      <a href="#pakiet">Co jest w cenie</a>
+      <a href="#realizacje">Realizacje</a>
+      <a href="#etapy">Jak pracujemy</a>
+      <a href="konfigurator.html" class="b2b">Konfigurator 3D</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-r">
+      <a class="tel" href="tel:+48723128045"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>723 128 045</a>
+      <a href="#kontakt" class="btn btn-cu">Bezpłatna wycena</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-card">
+    <video autoplay muted loop playsinline preload="auto" poster="img/narozna.jpg" aria-hidden="true"><source src="img/salgat-film.mp4" type="video/mp4"></video>
+    <div class="grade"></div>
+    <a href="#studio" class="hero-badge"><i></i>Salgat Studio już otwarte · Katowice <span>→</span></a>
+    <div class="hero-in">
+      <span class="kicker">Własna produkcja · Montaż w całej Europie</span>
+      <h1>Taras, z którego korzystasz <span class="serif">cały rok.</span></h1>
+      <p class="lead">Projektujemy, produkujemy i montujemy zabudowy, zadaszenia i pergole z aluminium i szkła. Jedna firma, jedna cena — od pomiaru po ostatnią uszczelkę.</p>
+      <div class="cta">
+        <a href="konfigurator.html" class="btn btn-cu">Przejdź do konfiguratora <span class="arrow">→</span></a>
+        <a href="#realizacje" class="btn btn-glass">Zobacz realizacje</a>
+      </div>
+    </div>
+    <a href="#studio" class="hero-scroll" aria-label="Przewiń dalej"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </div>
+  <div class="wrap">
+    <div class="trust rv">
+      <div><i>01</i><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas — na profilach tłoczonych w Polsce</span></div>
+      <div><i>02</i><b>Własne ekipy</b><span>Profesjonalne ekipy monterskie na terenie całej Europy</span></div>
+      <div><i>03</i><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru — dopasujemy zabudowę do Twoich okien i elewacji</span></div>
+      <div><i>04</i><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis. Nie znikamy po montażu — jeśli coś wymaga regulacji, przyjeżdżamy.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AKTUALNOŚCI -->
+<section class="news" id="studio">
+  <div class="wrap">
+    <span class="kicker rv">Aktualności</span>
+    <div class="news-card rv">
+      <div class="ph"><img src="img/studio.svg" alt="Salgat Studio — wizualizacja showroomu"><span class="tag">Nowość · Showroom</span><span class="viz">Wizualizacja poglądowa — zdjęcia wkrótce</span></div>
+      <div class="tx">
+        <span class="date">Grudzień 2026</span>
+        <h2>Nasz showroom <span class="serif">Salgat Studio</span> już otwarty!</h2>
+        <p>Zapraszamy do <b>Centrum Wnętrz Home Concept</b> w Katowicach. Wszystko w jednym miejscu — zobaczysz na żywo, jak będzie wyglądał Twój taras.</p>
+        <ul>
+          <li>Konstrukcje w pełnych gabarytach — zobaczysz i przetestujesz je na żywo</li>
+          <li>Systemy przesuwne, ściany stałe i automatyka</li>
+          <li>Wycena i doradztwo na miejscu</li>
+        </ul>
+        <p class="where"><b>Centrum Wnętrz Home Concept</b><br>al. Walentego Roździeńskiego 191, 40-315 Katowice<br>Tel. <a href="tel:+48795670760" style="font-weight:700">795 670 760</a> (Kamil Czarniecki) · <a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a><br><span style="color:var(--cu);font-weight:700">Wpadnij bez umawiania — jesteśmy na miejscu.</span></p>
+        <div class="news-cta">
+          <a class="btn btn-cu" target="_blank" href="https://www.google.com/maps/place/Centrum+Wn%C4%99trz+Home+Concept/@50.2767274,19.0733441,17z/data=!3m1!5s0x4716d02113c0a0f7:0xf654ceaee332b3a!4m10!1m2!2m1!1sCentrum+Wn%C4%99trz+Home+Concept+Ro%C5%BAdzie%C5%84skiego+191+Katowice!3m6!1s0x4716d023f8c6b5ed:0x58c93a35501755f7!8m2!3d50.276713!4d19.0725064!15sCjpDZW50cnVtIFduxJl0cnogSG9tZSBDb25jZXB0IFJvxbpkemllxYRza2llZ28gMTkxIEthdG93aWNlIgOIAQFaPCI6Y2VudHJ1bSB3bsSZdHJ6IGhvbWUgY29uY2VwdCByb8W6ZHppZcWEc2tpZWdvIDE5MSBrYXRvd2ljZZIBD2Z1cm5pdHVyZV9zdG9yZZoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOcWRVOHpTbTFuUlJBQuABAPoBBAgAEEU!16s%2Fg%2F11dylxb6wh!5m1!1e4">Jak dojechać <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><span class="kicker">Oferta</span><h2>Systemy, które <span class="serif">robimy najlepiej</span></h2></div>
+      <p class="lead" style="max-width:520px">Każdą konstrukcję projektujemy pod konkretny dom — profile, szkło i rozstaw słupów dobieramy do wymiarów, podłoża i strefy śniegowej. Wszystko powstaje w naszej hali, bez gotowców z katalogu, a za montaż odpowiadają nasze sprawdzone zespoły fachowców.</p>
+    </div>
+    <div class="grid6">
+      <a href="#kontakt" class="card big rv">
+        <div class="ph"><img src="img/top-zabudowa-kadr.jpg" alt="Zabudowa tarasu — ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
+        <div class="tx"><span class="num">01</span><h3>Zabudowy tarasów i ogrody zimowe</h3><p>Zadaszenie ze ścianami przesuwnymi — dodatkowy pokój w ogrodzie, który otwierasz latem i zamykasz przed wiatrem, deszczem i chłodem.</p><span class="more">Zapytaj o wycenę <span class="arrow">→</span></span></div>
+      </a>
+      <a href="#kontakt" class="card rv">
+        <div class="ph"><img src="img/top-dom.jpg" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
+        <div class="tx"><span class="num">02</span><h3>Zadaszenia tarasów</h3><p>Aluminium i szkło bezpieczne. Dużo światła, zero przeciekania — z opcją oświetlenia LED.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+      </a>
+      <a href="#kontakt" class="card rv">
+        <div class="ph"><img src="img/top-pergola-kadr.jpg" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
+        <div class="tx"><span class="num">03</span><h3>Pergole</h3><p>Lamele sterowane pilotem — słońce albo cień jednym kliknięciem. Dla domów i ogródków gastronomicznych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+      </a>
+      <a href="#kontakt" class="card rv">
+        <div class="ph"><img src="img/top-przesuwne.jpg" alt="Bezramowe szklane ściany przesuwne"></div>
+        <div class="tx"><span class="num">04</span><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła na cichych wózkach — otwierasz taras na całą szerokość.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+      </a>
+      <a href="#kontakt" class="card rv">
+        <div class="ph"><img src="img/screen.jpg" alt="Osłony boczne Screen"></div>
+        <div class="tx"><span class="num">05</span><h3>Screen i Veranda</h3><p>Osłony boczne i dachowe chroniące przed słońcem i wiatrem. Zawsze z silnikiem i pilotem — w standardzie.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PAKIET -->
+<section class="pakiet" id="pakiet">
+  <div class="wrap pk-grid">
+    <div class="rv">
+      <span class="kicker">Co jest w cenie</span>
+      <h2>Jedna cena. <span class="serif" style="color:var(--cu-l)">Bez dopłat.</span></h2>
+      <p class="lead">Nasza oferta to gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co naprawdę jest w środku.</p>
+    </div>
+    <div class="list rv">
+      <div class="li"><div class="n">01</div><b>Pomiar u Ciebie</b><span>Dokładne wymiary, poziomy i podłoże — przed umową.</span></div>
+      <div class="li"><div class="n">02</div><b>Materiał systemowy</b><span>Własne profile aluminiowe i szkło bezpieczne VSG / ESG.</span></div>
+      <div class="li"><div class="n">03</div><b>Malowanie w RAL</b><span>Proszkowo, w dowolnym kolorze dopasowanym do stolarki.</span></div>
+      <div class="li"><div class="n">04</div><b>Transport</b><span>Dowozimy kompletną konstrukcję na miejsce.</span></div>
+      <div class="li"><div class="n">05</div><b>Montaż dwuetapowy</b><span>Konstrukcja, potem szkło i wykończenie — bez pośpiechu.</span></div>
+      <div class="li"><div class="n">06</div><b>Prosto od producenta</b><span>Bez pośredników i ich marży — rozmawiasz z ludźmi, którzy Twoją zabudowę produkują i montują.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONFIGURATOR -->
+<section class="konf">
+  <div class="wrap">
+    <a href="konfigurator.html" class="konf-box rv">
+      <div>
+        <span class="kicker">Konfigurator 3D</span>
+        <h2>Zaprojektuj <span class="serif">swój taras</span></h2>
+        <p class="lead">Ustaw wymiary, kolor i szkło — model 3D i cena z montażem zmieniają się na bieżąco. Bez zakładania konta, działa też na telefonie.</p>
+        <span class="btn btn-cu">Przejdź do konfiguratora <span class="arrow">→</span></span>
+      </div>
+      <img src="img/top-led-kadr.jpg" alt="Zadaszenie tarasu z oświetleniem LED wieczorem" style="object-position:45% 50%">
+    </a>
+  </div>
+</section>
+
+<!-- REALIZACJE -->
+<section id="realizacje">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><span class="kicker">Realizacje</span><h2>Tak wyglądają <span class="serif">nasze tarasy</span></h2></div>
+      <a href="#kontakt" class="btn btn-line">Chcę podobną <span class="arrow">→</span></a>
+    </div>
+    <div class="gal rv">
+      <figure class="g1"><img src="img/narozna.jpg" alt="Zabudowa tarasu narożna" style="object-position:40% 60%"><figcaption>Zabudowa narożna</figcaption></figure>
+      <figure class="g2"><img src="img/zachod.jpg" alt="Zabudowa tarasu o zachodzie słońca" style="object-position:50% 55%"><figcaption>Zabudowa z oknem szczytowym</figcaption></figure>
+      <figure><img src="img/led.jpg" alt="Zadaszenie z oświetleniem LED"><figcaption>Zadaszenie + LED</figcaption></figure>
+      <figure><img src="img/noc.jpg" alt="Zadaszenie wieczorem"><figcaption>Zadaszenie wieczorem</figcaption></figure>
+      <figure class="g5"><img src="img/top-gastro.jpg" alt="Zadaszenie ogródka restauracyjnego"><figcaption>Ogródek restauracyjny</figcaption></figure>
+      <figure><img src="img/przesuwne.jpg" alt="Ściany przesuwne"><figcaption>Ściany przesuwne</figcaption></figure>
+      <figure><img src="img/top-pergola.jpg" alt="Pergola lamelowa przy domu" style="object-position:22% 50%"><figcaption>Pergola lamelowa</figcaption></figure>
+      <figure class="g5"><img src="img/wieniec-wieczor.jpg" alt="Szklane zadaszenie w wieńcu wieczorem" style="object-position:50% 40%"><figcaption>Zadaszenie w wieńcu</figcaption></figure>
+      <figure><img src="img/drewno.jpg" alt="Zabudowa w drewnie"><figcaption>Zabudowa z drewnem</figcaption></figure>
+      <figure><img src="img/screen.jpg" alt="Zabudowa z osłoną Screen"><figcaption>Zabudowa + Screen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPY -->
+<section class="etapy" id="etapy">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Jak pracujemy</span><h2>Od pierwszego telefonu <span class="serif">do kawy na tarasie</span></h2></div>
+    <div class="steps">
+      <div class="step rv"><h3>Konfigurator lub rozmowa</h3><p>Złóż zabudowę w konfiguratorze 3D albo wyślij nam wymiary i zdjęcie tarasu. Wstępna wycena jest bezpłatna.</p></div>
+      <div class="step rv"><h3>Pomiar i umowa</h3><p>Przyjeżdżamy na miejsce: mierzymy, sprawdzamy ścianę i podłoże, dobieramy kolor i szkło. Ostateczna cena — na piśmie.</p></div>
+      <div class="step rv"><h3>Produkcja</h3><p>Cięcie, malowanie i kompletacja w naszej hali w Orzeszu — wszystko pod jednym dachem.</p></div>
+      <div class="step rv"><h3>Montaż i serwis</h3><p>Montujemy własną ekipą w dwóch etapach: konstrukcja, potem szkło. Gwarancja i serwis także po latach.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv">
+      <span class="kicker">Częste pytania</span>
+      <h2>Zanim <span class="serif">zadzwonisz</span></h2>
+      <p class="lead">Odpowiedzi na to, o co klienci pytają najczęściej. Nie znalazłeś swojego pytania? Zadzwoń — chętnie doradzimy.</p>
+    </div>
+    <div class="qa rv">
+      <details open><summary>Ile kosztuje zabudowa tarasu?</summary><p>Zależy od wymiarów, rodzaju szkła i dodatków. Orientacyjną cenę z montażem sprawdzisz w kilka minut w naszym <a href="konfigurator.html">konfiguratorze 3D</a>. Ostateczną kwotę podajemy na piśmie po bezpłatnym pomiarze.</p></details>
+      <details><summary>Co jest w cenie?</summary><p>Wszystko, czego potrzeba do gotowego tarasu: pomiar, materiał, szkło bezpieczne, malowanie w wybranym kolorze RAL, transport i montaż. Nie doliczamy ukrytych opłat.</p></details>
+      <details><summary>Jak długo czeka się na realizację?</summary><p>Termin ustalamy indywidualnie przy umowie — zależy od zakresu, koloru RAL i rodzaju szkła. Konkretny termin podajemy na piśmie.</p></details>
+      <details><summary>Jakie szkło stosujecie?</summary><p>Wyłącznie szkło bezpieczne: na dachu klejone VSG, w ścianach hartowane lub klejone. Do wyboru bezbarwne, grafitowe, brązowe i mleczne.</p></details>
+      <details><summary>Czy zadaszenie wytrzyma śnieg?</summary><p>Tak — konstrukcję dobieramy do strefy śniegowej, w której stoi Twój dom. Przy szerszych tarasach stosujemy dodatkowy słup, żeby belka się nie uginała.</p></details>
+      <details><summary>Czy mój taras ma nietypowy kształt — dacie radę?</summary><p>Tak. Robimy zabudowy narożne, na dwóch ścianach, ze skosami i przy różnicach poziomów. Opisz nam taras i dołącz zdjęcia — wycenimy indywidualnie.</p></details>
+      <details><summary>Czy mogę zobaczyć konstrukcje na żywo?</summary><p>Tak — w naszym showroomie Salgat Studio w Centrum Wnętrz Home Concept w Katowicach (al. Roździeńskiego 191). Wpadnij bez umawiania.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="kontakt" id="kontakt">
+  <div class="wrap k-grid">
+    <div class="rv">
+      <span class="kicker">Kontakt</span>
+      <h2>Porozmawiajmy <span class="serif">o Twoim tarasie</span></h2>
+      <p class="lead">Wystarczą orientacyjne wymiary i miejscowość. Odezwiemy się z wyceną — zwykle w ciągu jednego dnia roboczego.</p>
+      <p class="addr" style="margin-top:0"><b>Produkcja i biuro — Orzesze</b></p>
+      <div class="people">
+        <div class="person"><div class="av">MB</div><div><b>Marcin Burek</b><span>Doradca · <a href="tel:+48723128045">723 128 045</a> · <a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></span></div></div>
+        <div class="person"><div class="av">BO</div><div><b>Błażej Orzechowski</b><span>Doradca · <a href="tel:+48603430555">603 430 555</a> · <a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></span></div></div>
+        <div class="person"><div class="av">AO</div><div><b>Anna Opozda</b><span>Sekretariat · <a href="tel:+48508865266">508 865 266</a> · <a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></span></div></div>
+      </div>
+      <p class="addr" style="margin-top:22px"><b>Showroom Salgat Studio — Katowice</b></p>
+      <div class="people">
+        <div class="person"><div class="av">KC</div><div><b>Kamil Czarniecki</b><span>Showroom · <a href="tel:+48795670760">795 670 760</a> · <a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a> · Home Concept, al. Roździeńskiego 191</span></div></div>
+      </div>
+      <p class="addr"><b>Współpraca z firmami:</b> napisz na <a href="mailto:marcin.burek@salgat.pl" style="color:var(--cu);font-weight:700">marcin.burek@salgat.pl</a> lub <a href="mailto:b.orzechowski@salgat.pl" style="color:var(--cu);font-weight:700">b.orzechowski@salgat.pl</a></p>
+      <p class="addr"><b>SALGAT — produkcja i biuro</b><br>ul. Przyjaźni 69, 43-180 Orzesze<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Przyja%C5%BAni+69+Orzesze" style="color:var(--cu);font-weight:700">Wyznacz trasę →</a></p>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Dziękujemy — odezwiemy się wkrótce ✓'">
+      <h3>Bezpłatna wycena</h3>
+      <p>Wypełnienie zajmie mniej niż minutę.</p>
+      <div class="fld"><label>Co Cię interesuje?</label>
+        <div class="types">
+          <input type="checkbox" id="t1"><label for="t1">Zabudowa tarasu</label>
+          <input type="checkbox" id="t2"><label for="t2">Zadaszenie</label>
+          <input type="checkbox" id="t3"><label for="t3">Pergola</label>
+          <input type="checkbox" id="t4"><label for="t4">Ściany przesuwne</label>
+          <input type="checkbox" id="t5"><label for="t5">Screen / Veranda</label>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label for="n">Imię / nazwa firmy</label><input id="n" placeholder="Jan Kowalski"></div>
+        <div class="fld"><label for="p">Telefon</label><input id="p" type="tel" placeholder="600 000 000"></div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label for="e">E-mail *</label><input id="e" type="email" required placeholder="adres@email.pl"></div>
+        <div class="fld"><label for="m">Miejscowość realizacji</label><input id="m" placeholder="np. Katowice"></div>
+      </div>
+      <div class="fld"><label for="w">Orientacyjne wymiary (szer. × wysięg)</label><input id="w" placeholder="np. 5 × 3,5 m"></div>
+      <div class="fld"><label for="o">Opis lub pytanie</label><textarea id="o" placeholder="Napisz kilka słów o projekcie — kształt, podłoże, Twoje pomysły."></textarea></div>
+      <div class="fld"><label for="f">Zdjęcia miejsca montażu (bardzo nam pomogą)</label><input id="f" type="file" accept="image/*,.pdf" multiple></div>
+      <button class="btn btn-cu" type="submit">Wyślij zapytanie <span class="arrow">→</span></button>
+      <p class="small">Twoje dane wykorzystamy wyłącznie do przygotowania wyceny.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="img/logo-salgat-biale.png" alt="Salgat"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole — z pomiarem, produkcją i montażem w jednej cenie.</p></div>
+      <div><h4>Oferta</h4><ul><li><a href="#oferta">Zabudowy tarasów</a></li><li><a href="#oferta">Zadaszenia</a></li><li><a href="#oferta">Pergole</a></li><li><a href="#oferta">Systemy przesuwne</a></li><li><a href="#oferta">Screen i Veranda</a></li></ul></div>
+      <div><h4>Firma</h4><ul><li><a href="#realizacje">Realizacje</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li class="fk"><b>Produkcja i biuro</b><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><a href="tel:+48723128045">723 128 045</a><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></li><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 SALGAT · Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span><span>Polityka prywatności · Cookies</span></div>
+  </div>
+</footer>
+
+<div class="mcta"><a href="tel:+48723128045" class="btn btn-line">Zadzwoń</a><a href="#kontakt" class="btn btn-cu">Wycena</a></div>
+
+<script>
+const h=document.querySelector('header');
+const onS=()=>h.classList.toggle('solid',scrollY>30);onS();addEventListener('scroll',onS);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>

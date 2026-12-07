@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe9"/><stop offset="1" stop-color="#e9e1d7"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfc3"/><stop offset="1" stop-color="#c4b6a6"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeaf0" stop-opacity=".75"/><stop offset=".5" stop-color="#f6fafc" stop-opacity=".45"/><stop offset="1" stop-color="#cfdde6" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="garden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dbe4"/><stop offset=".55" stop-color="#e8eef0"/><stop offset=".56" stop-color="#9fb98a"/><stop offset="1" stop-color="#7f9e6c"/></linearGradient>
+    <radialGradient id="spot" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff6e8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6e8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- room -->
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <polygon points="0,560 1200,560 1200,800 0,800" fill="url(#floor)"/>
+  <g stroke="#cbbfb1" stroke-width="1" opacity=".6"><line x1="0" y1="620" x2="1200" y2="620"/><line x1="0" y1="700" x2="1200" y2="700"/></g>
+  <!-- ceiling + lights -->
+  <rect width="1200" height="70" fill="#24282c"/>
+  <g fill="#f0c493"><rect x="150" y="70" width="140" height="4"/><rect x="530" y="70" width="140" height="4"/><rect x="910" y="70" width="140" height="4"/></g>
+  <ellipse cx="220" cy="80" rx="200" ry="260" fill="url(#spot)"/>
+  <ellipse cx="600" cy="80" rx="200" ry="260" fill="url(#spot)"/>
+  <ellipse cx="980" cy="80" rx="200" ry="260" fill="url(#spot)"/>
+  <!-- brand wall -->
+  <rect x="440" y="120" width="320" height="110" rx="6" fill="#24282c"/>
+  <text x="600" y="178" text-anchor="middle" font-family="Manrope,Segoe UI,Arial" font-weight="800" font-size="46" letter-spacing="8" fill="#fff">SALGAT</text>
+  <text x="600" y="210" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" letter-spacing="3" fill="#f0c493">Studio</text>
+  <!-- left: sliding glass wall sample with garden behind -->
+  <rect x="60" y="250" width="330" height="310" fill="url(#garden)"/>
+  <rect x="60" y="250" width="330" height="310" fill="none" stroke="#24282c" stroke-width="10"/>
+  <g fill="url(#glass)" stroke="#3b4248" stroke-width="2"><rect x="66" y="256" width="110" height="298"/><rect x="150" y="256" width="110" height="298"/><rect x="236" y="256" width="148" height="298"/></g>
+  <g stroke="#fff" stroke-width="3" opacity=".7"><line x1="90" y1="300" x2="130" y2="260"/><line x1="260" y1="320" x2="320" y2="260"/></g>
+  <rect x="50" y="556" width="350" height="10" fill="#24282c"/>
+  <!-- right: mini terrace roof display -->
+  <polygon points="800,300 1150,280 1150,296 800,316" fill="#24282c"/>
+  <polygon points="800,316 1150,296 1150,300 800,320" fill="#b8732f"/>
+  <g fill="url(#glass)" stroke="#3b4248" stroke-width="1.5"><polygon points="810,292 1140,274 1140,282 810,300"/></g>
+  <rect x="806" y="316" width="16" height="244" fill="#24282c"/>
+  <rect x="1130" y="296" width="16" height="264" fill="#24282c"/>
+  <rect x="822" y="330" width="308" height="200" fill="#3b4248" opacity=".18"/>
+  <!-- furniture under roof -->
+  <rect x="880" y="470" width="190" height="60" rx="10" fill="#e9e3dc"/>
+  <rect x="880" y="450" width="190" height="30" rx="10" fill="#d8cfc4"/>
+  <rect x="930" y="430" width="40" height="30" rx="6" fill="#b8732f" opacity=".85"/>
+  <rect x="960" y="535" width="80" height="25" rx="4" fill="#5a3f24"/>
+  <!-- center: profile samples + table -->
+  <g transform="translate(470,300)">
+    <rect x="0" y="0" width="260" height="150" rx="8" fill="#fff" stroke="#e4ded6"/>
+    <g fill="#24282c"><rect x="24" y="30" width="30" height="90" rx="3"/><rect x="74" y="44" width="30" height="76" rx="3"/></g>
+    <rect x="124" y="30" width="30" height="90" rx="3" fill="#b8732f"/>
+    <rect x="174" y="44" width="30" height="76" rx="3" fill="#c9ccd0"/>
+    <rect x="216" y="30" width="22" height="90" rx="3" fill="#f2f2f2" stroke="#ccc"/>
+    <text x="130" y="142" text-anchor="middle" font-family="Manrope,Segoe UI,Arial" font-size="13" fill="#6b7278">Wzornik kolorów RAL</text>
+  </g>
+  <rect x="490" y="490" width="220" height="16" rx="4" fill="#24282c"/>
+  <rect x="510" y="506" width="12" height="54" fill="#24282c"/><rect x="678" y="506" width="12" height="54" fill="#24282c"/>
+  <!-- plants -->
+  <g><rect x="410" y="510" width="40" height="50" rx="6" fill="#3b4248"/><circle cx="430" cy="490" r="30" fill="#6f8f5c"/><circle cx="415" cy="470" r="20" fill="#7fa06b"/><circle cx="447" cy="472" r="18" fill="#5f7f4e"/></g>
+  <g><rect x="750" y="510" width="40" height="50" rx="6" fill="#3b4248"/><circle cx="770" cy="490" r="28" fill="#6f8f5c"/><circle cx="756" cy="472" r="18" fill="#7fa06b"/></g>
+  <!-- label -->
+</svg>
