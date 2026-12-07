@@ -7,13 +7,13 @@
 <title>Konfigurator zabudowy 3D — Salgat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--graf:#24282c;--graf2:#3b4248;--mid:#6b7278;--line:#e4ded6;--cu:#b8732f;--cu-d:#9a5e24;--cu-l:#f0c493;--bg:#faf8f5;--sand:#f4efe9}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.1em;color:var(--cu)}
+.serif{font:inherit;font-style:normal;color:var(--cu)}
 header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 header img{height:44px}
 .hr{display:flex;gap:22px;align-items:center;font-weight:700;font-size:14.5px}
@@ -1380,7 +1380,7 @@ textarea.inp{min-height:90px;resize:vertical}
 
 <header>
   <a href="index.html"><img src="img/logo-salgat.png" alt="Salgat"></a>
-  <div class="hr"><a class="tel" href="tel:+48723128045">723 128 045</a><a href="index.html" class="back">← Wróć na stronę</a></div>
+  <div class="hr"><span class="tel"><a href="tel:+48723128045">723 128 045</a> · <a href="tel:+48603430555">603 430 555</a></span><a href="index.html" class="back">← Wróć na stronę</a></div>
 </header>
 
 <div class="intro-line">
@@ -1428,7 +1428,7 @@ textarea.inp{min-height:90px;resize:vertical}
           <div><b>Same ściany przesuwne</b><small>Do istniejącego zadaszenia, werandy lub otworu.</small></div>
         </div>
       </div>
-      <div class="note">Nie wiesz, co wybrać? Zadzwoń: <b>723 128 045</b> — doradzimy. Albo odwiedź nasz showroom Salgat Studio w Katowicach.</div>
+      <div class="note">Nie wiesz, co wybrać? Zadzwoń: <b>723 128 045</b> (Marcin) lub <b>603 430 555</b> (Błażej) — doradzimy. Albo odwiedź nasz showroom Salgat Studio w Katowicach.</div>
       <div class="nav"><button class="btn" onclick="go(1)">Dalej: wymiary →</button></div>
     </div>
 
@@ -1740,7 +1740,7 @@ window.build=function(){
       const fl3=box(hole,0.12,d2,new THREE.MeshStandardMaterial({color:0xb9a58c,roughness:.8}));fl3.position.set(0,0.06,zc);G.add(fl3);
       const sofa=box(Math.min(2.2,hole*0.6),0.45,0.9,new THREE.MeshStandardMaterial({color:0x7d8287,roughness:.95}));sofa.position.set(0,0.345,zf-DP+0.6);G.add(sofa);
       const sb=box(Math.min(2.2,hole*0.6),0.5,0.22,new THREE.MeshStandardMaterial({color:0x6f7479,roughness:.95}));sb.position.set(0,0.62,zf-DP+0.25);G.add(sb);}
-    if(facade){const pl=box(Wh+0.02,0.42,0.04,new THREE.MeshStandardMaterial({color:0x5b5f63,roughness:.85}));pl.position.set(0,0.21,zf+0.005);G.add(pl);}
+    if(facade){const pl=box(Wh+0.02,0.42,0.04,new THREE.MeshStandardMaterial({color:0x5b5f63,roughness:.85}));pl.position.set(0,0.21,zf-0.019);G.add(pl);}  /* cokół w licu ściany — nie zasłania profilu ramowego przy ścianie */
     // dach: przekrój trójkątny wyciągnięty wzdłuż szerokości domu
     const rh=2.5, ov=0.55, run=DP/2+ov, ridgeZ=zf-DP/2;
     const sh=new THREE.Shape();sh.moveTo(-(zf+ov),eh-0.02);sh.lineTo(-(zf-DP-ov),eh-0.02);sh.lineTo(-ridgeZ,eh+rh);sh.lineTo(-(zf+ov),eh-0.02);

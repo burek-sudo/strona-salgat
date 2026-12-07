@@ -8,7 +8,7 @@
 <meta name="description" content="Producent konstrukcji aluminiowo-szklanych: zabudowy i zadaszenia tarasów, pergole, systemy przesuwne, osłony Screen i Veranda. Pomiar, produkcja, montaż — w jednej cenie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --graf:#24282c; --graf2:#3b4248; --mid:#6b7278; --line:#e4ded6;
@@ -22,7 +22,7 @@ body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);backgroun
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:1.1em;letter-spacing:-.005em;line-height:.95}
+.serif{font:inherit;font-style:normal}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);font-weight:700}
 .kicker::before{content:"";width:28px;height:2px;background:var(--cu)}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800}
@@ -50,7 +50,8 @@ header.solid .logo img{height:46px}
 .menu .b2b{color:var(--cu)}
 .nav-r{display:flex;align-items:center;gap:22px}
 .tel{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
-.tel svg{color:var(--cu)}
+.tel svg{color:var(--cu);flex:none}
+.tels{display:flex;flex-direction:column;line-height:1.25}.tels a:hover{color:var(--cu)}.tels small{font-size:11.5px;font-weight:600;color:var(--mid);display:inline-block;width:44px}
 .nav .btn{padding:12px 22px;font-size:14.5px}
 .burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
 .burger span{display:block;height:2px;background:var(--graf);margin:7px 6px;transition:.3s}
@@ -102,6 +103,8 @@ header.solid .logo img{height:46px}
 .topbar{display:flex;justify-content:center;align-items:center;gap:8px;height:40px;background:var(--graf);color:#e6e0d8;font-size:14px;padding:0 16px;text-align:center;transition:.3s;overflow:hidden}
 .topbar b{color:var(--cu-l)}
 .topbar:hover{color:#fff}
+.topbar .t-short{display:none}
+@media(max-width:760px){.topbar{font-size:13px;white-space:nowrap}.topbar .t-long{display:none}.topbar .t-short{display:inline}}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cu-l);box-shadow:0 0 0 0 rgba(240,196,147,.7);animation:pulse 2s infinite;flex:none}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,196,147,0)}100%{box-shadow:0 0 0 0 rgba(240,196,147,0)}}
 header.solid .topbar{height:0}
@@ -113,6 +116,17 @@ header.solid .topbar{height:0}
 .news-card .tag{position:absolute;top:20px;left:20px;background:var(--cu);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:100px}
 .news-card .where{margin:0 0 26px;padding:14px 18px;background:var(--sand);border-radius:12px;font-size:15px}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
+.slides{min-height:460px;overflow:hidden}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.slides img.on{opacity:1}
+.slides button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--graf);font-size:26px;line-height:1;cursor:pointer;z-index:2;opacity:.85;transition:.2s}
+.slides button:hover{opacity:1;background:#fff}
+.sl-prev{left:16px}.sl-next{right:16px}
+.sl-dots{position:absolute;right:20px;top:31px;display:flex;gap:7px;z-index:2}
+.sl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s}
+.sl-dots i.on{background:#fff;width:22px;border-radius:5px}
+@media(max-width:1080px){.slides{min-height:0}.sl-dots{top:auto;bottom:16px;right:50%;transform:translateX(50%)}.news-card .ph .viz{bottom:auto;top:62px;font-size:12px}.slides button{width:36px;height:36px;font-size:22px}}
+.news-card .tag,.news-card .viz{z-index:2}
 .news-card .viz{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700;padding:7px 14px;border-radius:100px}
 @media(max-width:1080px){.news-card{grid-template-columns:1fr}.news-card .ph{aspect-ratio:3/2}.news-card .tx{padding:32px 24px}}
 .news-card .tx{padding:52px 52px}
@@ -153,7 +167,10 @@ header.solid .topbar{height:0}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .li{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;transition:.3s}
 .li:hover{border-color:var(--cu-l);background:rgba(255,255,255,.03)}
-.li .n{font-family:"Instrument Serif",Georgia,serif;font-size:30px;color:var(--cu-l);line-height:1}
+.li .n{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--cu-l);color:var(--cu-l);display:grid;place-items:center;font-size:19px;line-height:1;transition:.3s}
+.li .n::before{content:"→"}
+.li:last-child .n::before{content:"✓";font-size:17px}
+.li:hover .n{background:var(--cu-l);color:var(--graf)}
 .li b{display:block;margin:12px 0 6px;font-size:17px}
 .li span{color:#b9bec3;font-size:14.5px;line-height:1.5;display:block}
 .note-cu{margin-top:34px;padding:22px 26px;border-left:3px solid var(--cu-l);background:rgba(240,196,147,.07);border-radius:0 14px 14px 0;color:#e6e0d8;font-size:15.5px}
@@ -191,7 +208,8 @@ header.solid .topbar{height:0}
 .etapy{background:var(--sand)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:56px}
 .step{background:#fff;border-radius:var(--r);padding:34px 28px;position:relative}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:"Instrument Serif",Georgia,serif;font-size:46px;color:var(--cu);line-height:1;display:block;margin-bottom:22px}
+.step::before{content:"→";width:46px;height:46px;border-radius:50%;border:1.5px solid var(--cu);color:var(--cu);font-size:22px;line-height:1;display:grid;place-items:center;margin-bottom:22px}
+.step:last-child::before{content:"✓";font-size:19px;background:var(--cu);color:#fff}
 .step h3{font-size:20px;margin-bottom:10px}
 .step p{color:var(--graf2);font-size:15px}
 .step:not(:last-child)::after{content:"";position:absolute;top:56px;right:-20px;width:14px;height:2px;background:var(--cu)}
@@ -290,7 +308,7 @@ footer a:hover{color:var(--cu-l)}
   .f2{grid-template-columns:1fr}
   .ft{grid-template-columns:1fr}
   .mcta{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;gap:10px}
-  .mcta a{flex:1;justify-content:center;padding:15px}
+  .mcta a{flex:1;justify-content:center;padding:15px 8px}
   .mcta .btn-line{background:#fff}
   footer{padding-bottom:100px}
 }
@@ -299,7 +317,7 @@ footer a:hover{color:var(--cu-l)}
 <body>
 
 <header id="top">
-  <a href="#studio" class="topbar"><span class="dot"></span><b>Nowość:</b> showroom Salgat Studio już otwarty — zapraszamy do Centrum Wnętrz Home Concept w Katowicach <span class="arrow">→</span></a>
+  <a href="#studio" class="topbar"><span class="dot"></span><b>Nowość:</b> <span class="t-long">showroom Salgat Studio już otwarty — zapraszamy do Centrum Wnętrz Home Concept w Katowicach</span><span class="t-short">Salgat Studio otwarte · Katowice</span> <span class="arrow">→</span></a>
   <div class="wrap nav">
     <a href="#" class="logo"><img src="img/logo-salgat.png" alt="Salgat — Aluminium &amp; Glass Constructions"></a>
     <nav class="menu" id="menu">
@@ -311,8 +329,8 @@ footer a:hover{color:var(--cu-l)}
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="nav-r">
-      <a class="tel" href="tel:+48723128045"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>723 128 045</a>
-      <a href="#kontakt" class="btn btn-cu">Bezpłatna wycena</a>
+      <div class="tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="tels"><a href="tel:+48723128045"><small>Marcin</small> 723 128 045</a><a href="tel:+48603430555"><small>Błażej</small> 603 430 555</a></span></div>
+      <a href="konfigurator.html" class="btn btn-cu">Wycena online</a>
       <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -350,7 +368,18 @@ footer a:hover{color:var(--cu-l)}
   <div class="wrap">
     <span class="kicker rv">Aktualności</span>
     <div class="news-card rv">
-      <div class="ph"><img src="img/studio.svg" alt="Salgat Studio — wizualizacja showroomu"><span class="tag">Nowość · Showroom</span><span class="viz">Wizualizacja poglądowa — zdjęcia wkrótce</span></div>
+      <div class="ph slides" aria-label="Wizualizacje showroomu Salgat Studio">
+        <img class="on" src="img/studio-1.jpg" alt="Salgat Studio — wizualizacja showroomu w Home Concept Katowice">
+        <img src="img/studio-2.jpg" alt="Salgat Studio — zabudowy tarasowe w showroomie" loading="lazy">
+        <img src="img/studio-3.jpg" alt="Salgat Studio — strefa z kominkiem i pergolą" loading="lazy">
+        <img src="img/studio-4.jpg" alt="Salgat Studio — zabudowa szklana z jadalnią" loading="lazy">
+        <img src="img/studio-5.jpg" alt="Salgat Studio — pergola z oświetleniem LED" loading="lazy">
+        <img src="img/studio-6.jpg" alt="Salgat Studio — ogród zimowy" loading="lazy">
+        <img src="img/studio-7.jpg" alt="Salgat Studio — przejście między ekspozycjami" loading="lazy">
+        <img src="img/studio-8.jpg" alt="Salgat Studio — szklane ściany z logo Salgat" loading="lazy">
+        <button class="sl-prev" aria-label="Poprzednie zdjęcie">‹</button><button class="sl-next" aria-label="Następne zdjęcie">›</button>
+        <div class="sl-dots"></div>
+        <span class="tag">Nowość · Showroom</span><span class="viz">Wizualizacja showroomu — zdjęcia wkrótce</span></div>
       <div class="tx">
         <span class="date">Grudzień 2026</span>
         <h2>Nasz showroom <span class="serif">Salgat Studio</span> już otwarty!</h2>
@@ -410,12 +439,12 @@ footer a:hover{color:var(--cu-l)}
       <p class="lead">Nasza oferta to gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co naprawdę jest w środku.</p>
     </div>
     <div class="list rv">
-      <div class="li"><div class="n">01</div><b>Pomiar u Ciebie</b><span>Dokładne wymiary, poziomy i podłoże — przed umową.</span></div>
-      <div class="li"><div class="n">02</div><b>Materiał systemowy</b><span>Własne profile aluminiowe i szkło bezpieczne VSG / ESG.</span></div>
-      <div class="li"><div class="n">03</div><b>Malowanie w RAL</b><span>Proszkowo, w dowolnym kolorze dopasowanym do stolarki.</span></div>
-      <div class="li"><div class="n">04</div><b>Transport</b><span>Dowozimy kompletną konstrukcję na miejsce.</span></div>
-      <div class="li"><div class="n">05</div><b>Montaż dwuetapowy</b><span>Konstrukcja, potem szkło i wykończenie — bez pośpiechu.</span></div>
-      <div class="li"><div class="n">06</div><b>Prosto od producenta</b><span>Bez pośredników i ich marży — rozmawiasz z ludźmi, którzy Twoją zabudowę produkują i montują.</span></div>
+      <div class="li"><div class="n"></div><b>Pomiar u Ciebie</b><span>Dokładne wymiary, poziomy i podłoże — przed umową.</span></div>
+      <div class="li"><div class="n"></div><b>Materiał systemowy</b><span>Własne profile aluminiowe i szkło bezpieczne VSG / ESG.</span></div>
+      <div class="li"><div class="n"></div><b>Malowanie w RAL</b><span>Proszkowo, w dowolnym kolorze dopasowanym do stolarki.</span></div>
+      <div class="li"><div class="n"></div><b>Transport</b><span>Dowozimy kompletną konstrukcję na miejsce.</span></div>
+      <div class="li"><div class="n"></div><b>Montaż dwuetapowy</b><span>Konstrukcja, potem szkło i wykończenie — bez pośpiechu.</span></div>
+      <div class="li"><div class="n"></div><b>Prosto od producenta</b><span>Bez pośredników i ich marży — rozmawiasz z ludźmi, którzy Twoją zabudowę produkują i montują.</span></div>
     </div>
   </div>
 </section>
@@ -545,13 +574,13 @@ footer a:hover{color:var(--cu-l)}
       <div><img src="img/logo-salgat-biale.png" alt="Salgat"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole — z pomiarem, produkcją i montażem w jednej cenie.</p></div>
       <div><h4>Oferta</h4><ul><li><a href="#oferta">Zabudowy tarasów</a></li><li><a href="#oferta">Zadaszenia</a></li><li><a href="#oferta">Pergole</a></li><li><a href="#oferta">Systemy przesuwne</a></li><li><a href="#oferta">Screen i Veranda</a></li></ul></div>
       <div><h4>Firma</h4><ul><li><a href="#realizacje">Realizacje</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li class="fk"><b>Produkcja i biuro</b><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><a href="tel:+48723128045">723 128 045</a><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></li><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li class="fk"><b>Produkcja i biuro</b><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><a href="tel:+48723128045">723 128 045 (Marcin)</a><a href="tel:+48603430555">603 430 555 (Błażej)</a><a href="tel:+48508865266">508 865 266 (biuro)</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></li><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 SALGAT · Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span><span>Polityka prywatności · Cookies</span></div>
   </div>
 </footer>
 
-<div class="mcta"><a href="tel:+48723128045" class="btn btn-line">Zadzwoń</a><a href="#kontakt" class="btn btn-cu">Wycena</a></div>
+<div class="mcta"><a href="tel:+48723128045" class="btn btn-line">Marcin</a><a href="tel:+48603430555" class="btn btn-line">Błażej</a><a href="konfigurator.html" class="btn btn-cu">Wycena</a></div>
 
 <script>
 const h=document.querySelector('header');
@@ -559,6 +588,17 @@ const onS=()=>h.classList.toggle('solid',scrollY>30);onS();addEventListener('scr
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+// pokaz slajdów showroomu
+document.querySelectorAll('.slides').forEach(sl=>{
+  const ims=[...sl.querySelectorAll('img')],dots=sl.querySelector('.sl-dots');let k=0,t;
+  ims.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
+  const go=i=>{ims[k].classList.remove('on');dots.children[k].classList.remove('on');k=(i+ims.length)%ims.length;
+    ims[k].loading='eager';ims[k].classList.add('on');dots.children[k].classList.add('on');clearInterval(t);t=setInterval(()=>go(k+1),5000)};
+  sl.querySelector('.sl-prev').onclick=()=>go(k-1);sl.querySelector('.sl-next').onclick=()=>go(k+1);
+  let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  sl.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?k+1:k-1);x0=null});
+  go(0);
+});
 </script>
 </body>
 </html>
