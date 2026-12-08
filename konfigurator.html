@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konfigurator zabudowy 3D — Salgat</title>
+<title>Konfigurator zabudowy 3D – Salgat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--graf:#24282c;--graf2:#3b4248;--mid:#6b7278;--line:#e4ded6;--cu:#b8732f;--cu-d:#9a5e24;--cu-l:#f0c493;--bg:#faf8f5;--sand:#f4efe9}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:Archivo,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .serif{font:inherit;font-style:normal;color:var(--cu)}
 header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
@@ -24,7 +24,7 @@ header img{height:44px}
 .intro-line p{color:var(--mid);font-size:15px;margin-top:4px}
 /* stepper */
 .steps{max-width:1440px;margin:18px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.st{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--mid);transition:.2s;white-space:nowrap;overflow:hidden}
+.st{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--mid);transition:.2s;white-space:nowrap;overflow:hidden}
 .st i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--graf);flex:none;font-size:12px}
 .st.on{border-color:var(--graf);background:var(--graf);color:#fff}
 .st.on i{background:var(--cu);color:#fff}
@@ -33,19 +33,19 @@ header img{height:44px}
 /* layout */
 .app{max-width:1440px;margin:14px auto 40px;padding:0 24px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
 .left{position:sticky;top:84px}
-.view{position:relative;background:linear-gradient(#eef1f3,#f7f4ef);border-radius:20px;overflow:hidden;aspect-ratio:4/3;background-size:cover;background-position:center}
+.view{position:relative;background:linear-gradient(#eef1f3,#f7f4ef);border-radius:4px;overflow:hidden;aspect-ratio:4/3;background-size:cover;background-position:center}
 #c{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-.vt{position:absolute;top:14px;right:14px;display:flex;background:#fff;border-radius:100px;padding:4px;box-shadow:0 6px 20px -8px rgba(0,0,0,.25)}
-.vt button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:100px;cursor:pointer;color:var(--graf2)}
+.vt{position:absolute;top:14px;right:14px;display:flex;background:#fff;border-radius:3px;padding:4px;box-shadow:0 6px 20px -8px rgba(0,0,0,.25)}
+.vt button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:3px;cursor:pointer;color:var(--graf2)}
 .vt button.on{background:var(--graf);color:#fff}
-.badge{position:absolute;left:14px;top:14px;background:var(--graf);color:#fff;border-radius:12px;padding:8px 14px;font-size:13.5px}
+.badge{position:absolute;left:14px;top:14px;background:var(--graf);color:#fff;border-radius:4px;padding:8px 14px;font-size:13.5px}
 .badge b{color:var(--cu-l)}
-.concept{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:100px;color:var(--graf2)}
+.concept{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:3px;color:var(--graf2)}
 .zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
-.zoom button{border:0;background:rgba(255,255,255,.94);font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:100px;cursor:pointer;color:var(--graf);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.zoom button{border:0;background:rgba(255,255,255,.94);font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:3px;cursor:pointer;color:var(--graf);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
 .zoom button:hover{background:var(--graf);color:#fff}
 .hint{font-size:13px;color:var(--mid);margin:10px 4px 0}
-.est{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:16px}
+.est{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 24px;margin-top:16px}
 .est .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--cu)}
 .est .big{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
 .est .net{font-size:14px;color:var(--mid)}
@@ -54,17 +54,17 @@ header img{height:44px}
 .est td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 .est .foot{font-size:12.5px;color:var(--mid);margin-top:12px}
 /* panel */
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 30px 26px}
 .pane{display:none}
 .pane.on{display:block;animation:fi .35s ease}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .pane h2{font-size:26px;letter-spacing:-.02em;line-height:1.15}
 .pane>p.sub{color:var(--mid);font-size:15px;margin:6px 0 20px}
 .prod{display:grid;gap:10px}
-.card{display:flex;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.card{display:flex;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:4px;padding:14px;cursor:pointer;transition:.2s}
 .card:hover{border-color:#cdbfae}
 .card.on{border-color:var(--cu);background:#fbf5ee;box-shadow:0 0 0 3px rgba(184,115,47,.12)}
-.card svg{flex:none;width:118px;height:76px;background:#fff;border-radius:10px;padding:4px}
+.card svg{flex:none;width:118px;height:76px;background:#fff;border-radius:4px;padding:4px}
 .card b{display:block;font-size:16.5px}
 .card small{color:var(--mid);font-size:13.5px;line-height:1.4;display:block}
 .fld{margin-bottom:22px}
@@ -73,43 +73,43 @@ header img{height:44px}
 input[type=range]{width:100%;accent-color:var(--cu);height:28px}
 .rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mid)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-size:14.5px;font-weight:600;display:flex;gap:10px;align-items:center;transition:.2s;user-select:none}
+.opt{border:1.5px solid var(--line);border-radius:4px;padding:12px;cursor:pointer;font-size:14.5px;font-weight:600;display:flex;gap:10px;align-items:center;transition:.2s;user-select:none}
 .opt:hover{border-color:#cdbfae}
 .opt.on{border-color:var(--cu);background:#fbf5ee}
 .opt small{display:block;font-weight:500;color:var(--mid);font-size:12.5px}
 .opt.full{grid-column:span 2}
 .sw{width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
-.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #cdbfae;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+.chk{width:20px;height:20px;border-radius:4px;border:1.5px solid #cdbfae;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
 .opt.on .chk{background:var(--cu);border-color:var(--cu)}
 .gt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--cu);margin:22px 0 10px}
 .gt:first-of-type{margin-top:0}
 .info{font-size:13px;color:var(--mid);margin-top:10px}
-.note{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--graf2);margin-top:16px}
+.note{background:var(--sand);border-radius:4px;padding:12px 14px;font-size:14px;color:var(--graf2);margin-top:16px}
 .note b{color:var(--cu-d)}
 .note a{color:var(--cu);font-weight:700;cursor:pointer}
 .nav{display:flex;gap:10px;margin-top:26px}
-.btn{display:inline-flex;flex:1;justify-content:center;align-items:center;gap:8px;padding:15px 22px;border-radius:100px;font-weight:700;font-size:15px;border:0;cursor:pointer;background:var(--cu);color:#fff;transition:.2s;font-family:inherit}
+.btn{display:inline-flex;flex:1;justify-content:center;align-items:center;gap:8px;padding:15px 22px;border-radius:3px;font-weight:700;font-size:15px;border:1.5px solid var(--graf);cursor:pointer;background:var(--cu);color:#fff;transition:.2s;font-family:inherit}
 .btn:hover{background:var(--cu-d)}
 .btn.line{background:transparent;border:1.5px solid var(--line);color:var(--graf);flex:0 0 auto}
 .btn.line:hover{border-color:var(--graf)}
-.drop{border:2px dashed #d8ccbd;border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--graf2);font-size:14.5px;background:var(--bg)}
+.drop{border:2px dashed #d8ccbd;border-radius:4px;padding:22px;text-align:center;cursor:pointer;color:var(--graf2);font-size:14.5px;background:var(--bg)}
 .drop:hover{border-color:var(--cu)}
 .drop b{color:var(--cu)}
 .ol{margin:14px 0 0 18px;font-size:14px;color:var(--graf2);display:grid;gap:6px}
 label.l{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:var(--graf2)}
-.inp{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.inp{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff}
 .inp:focus{outline:0;border-color:var(--cu);box-shadow:0 0 0 4px rgba(184,115,47,.12)}
 textarea.inp{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sum{background:var(--sand);border-radius:12px;padding:14px 16px;font-size:14px;white-space:pre-line;line-height:1.55}
+.sum{background:var(--sand);border-radius:4px;padding:14px 16px;font-size:14px;white-space:pre-line;line-height:1.55}
 .ok{display:none;text-align:center;padding:30px 10px}
 .ok .ic{width:64px;height:64px;border-radius:50%;background:var(--cu);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 16px}
 .small{font-size:12.5px;color:var(--mid);margin-top:10px}
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(20,22,25,.55);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:20px}
 .ov.hide{display:none}
-.md{background:#fff;border-radius:24px;max-width:520px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
-.md .ic{width:56px;height:56px;border-radius:16px;background:var(--sand);display:grid;place-items:center;color:var(--cu);margin-bottom:18px}
+.md{background:#fff;border-radius:4px;max-width:520px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.md .ic{width:56px;height:56px;border-radius:4px;background:var(--sand);display:grid;place-items:center;color:var(--cu);margin-bottom:18px}
 .md h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
 .md p{color:var(--graf2);margin-bottom:10px}
 .md .acts{display:grid;gap:10px;margin-top:24px}
@@ -118,7 +118,7 @@ textarea.inp{min-height:90px;resize:vertical}
 @media(max-width:1000px){
   .app{grid-template-columns:1fr}
   .left{position:sticky;top:68px;z-index:10;background:var(--bg);padding-top:6px}
-  .view{aspect-ratio:16/10;border-radius:14px}
+  .view{aspect-ratio:16/10;border-radius:4px}
   .est{display:none}
   .est.m{display:block}
   .hint{display:none}
@@ -1379,12 +1379,13 @@ textarea.inp{min-height:90px;resize:vertical}
 <body>
 
 <header>
+<meta name="robots" content="noindex, nofollow">
   <a href="index.html"><img src="img/logo-salgat.png" alt="Salgat"></a>
   <div class="hr"><span class="tel"><a href="tel:+48723128045">723 128 045</a> · <a href="tel:+48603430555">603 430 555</a></span><a href="index.html" class="back">← Wróć na stronę</a></div>
 </header>
 
 <div class="intro-line">
-  <h1>Zaprojektuj swoją zabudowę <span class="serif">w 3D</span></h1>
+  <h1>Konfigurator 3D</h1>
   <p>Pięć prostych kroków. Model i cena zmieniają się przy każdej decyzji.</p>
 </div>
 
@@ -1405,7 +1406,7 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="zoom"><button onclick="zoomDetail()">🔍 Detal profilu</button><button onclick="zoomAll()">Cała zabudowa</button></div>
       <div class="concept">Model na profilach Salgat</div>
     </div>
-    <p class="hint">Przeciągnij, aby obrócić · kółko myszy — przybliż · model pokazuje Twoje wybory. <span style="float:right">Opracowanie i wizualizacja: Marcin Burek</span></p>
+    <p class="hint">Przeciągnij, aby obrócić · kółko myszy – przybliż · model pokazuje Twoje wybory. <span style="float:right">Opracowanie i wizualizacja: Marcin Burek</span></p>
     <div class="est" id="estD"></div>
   </div>
 
@@ -1413,7 +1414,7 @@ textarea.inp{min-height:90px;resize:vertical}
     <!-- 1 PRODUKT -->
     <div class="pane on" data-p="0">
       <h2>Wybierz produkt</h2>
-      <p class="sub">Kliknij jedną z opcji — możesz ją zmienić w każdej chwili.</p>
+      <p class="sub">Kliknij jedną z opcji – możesz ją zmienić w każdej chwili.</p>
       <div class="prod" id="prod">
         <div class="card on" data-v="full">
           <svg viewBox="0 0 124 78"><polygon points="8,74 102,74 122,60 28,60" fill="#ebe4da"/><rect x="30" y="3" width="90" height="57" rx="1" fill="#f2ede6"/><polygon points="20,34 100,34 116,21 36,21" fill="#c6d9e3" stroke="#24282c" stroke-width="1.6" stroke-linejoin="round"/><g stroke="#24282c" stroke-width="1"><line x1="36" y1="34" x2="52" y2="21"/><line x1="52" y1="34" x2="68" y2="21"/><line x1="68" y1="34" x2="84" y2="21"/><line x1="84" y1="34" x2="100" y2="21"/></g><polygon points="100,34 116,21 116,60 100,72" fill="#d3e5ee" stroke="#24282c" stroke-width="1.4" stroke-linejoin="round"/><line x1="108" y1="27.5" x2="108" y2="66" stroke="#24282c" stroke-width=".9"/><rect x="20" y="34" width="80" height="38" fill="#e2eef4" stroke="#24282c" stroke-width="1.4"/><g stroke="#24282c" stroke-width=".9"><line x1="40" y1="34" x2="40" y2="72"/><line x1="60" y1="34" x2="60" y2="72"/><line x1="80" y1="34" x2="80" y2="72"/></g><g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"><line x1="25" y1="64" x2="33" y2="44"/><line x1="65" y1="64" x2="73" y2="44"/><line x1="103" y1="60" x2="106" y2="44"/></g><line x1="19" y1="34.5" x2="101" y2="34.5" stroke="#24282c" stroke-width="3.4"/><g stroke="#24282c" stroke-width="3" stroke-linecap="square"><line x1="21" y1="35" x2="21" y2="72"/><line x1="99" y1="35" x2="99" y2="72"/></g></svg>
@@ -1428,18 +1429,18 @@ textarea.inp{min-height:90px;resize:vertical}
           <div><b>Same ściany przesuwne</b><small>Do istniejącego zadaszenia, werandy lub otworu.</small></div>
         </div>
       </div>
-      <div class="note">Nie wiesz, co wybrać? Zadzwoń: <b>723 128 045</b> (Marcin) lub <b>603 430 555</b> (Błażej) — doradzimy. Albo odwiedź nasz showroom Salgat Studio w Katowicach.</div>
+      <div class="note">Nie wiesz, co wybrać? Zadzwoń: <b>723 128 045</b> (Marcin) lub <b>603 430 555</b> (Błażej) – doradzimy. Albo odwiedź nasz showroom Salgat Studio w Katowicach.</div>
       <div class="nav"><button class="btn" onclick="go(1)">Dalej: wymiary →</button></div>
     </div>
 
     <!-- 2 WYMIARY -->
     <div class="pane" data-p="1">
       <h2>Wymiary</h2>
-      <p class="sub">Dokładnych wymiarów nie musisz znać — przed produkcją i tak mierzymy taras.</p>
+      <p class="sub">Dokładnych wymiarów nie musisz znać – przed produkcją i tak mierzymy taras.</p>
       <div class="fld"><div class="fl"><span id="wLab">Szerokość (wzdłuż ściany domu)</span> <span id="wv"></span></div><input type="range" id="w" min="2" max="14" step="0.1" value="5"><div class="rl"><span>2 m</span><span>14 m</span></div></div>
       <div class="fld" id="dFld"><div class="fl">Wysięg (od ściany domu) <span id="dv"></span></div><input type="range" id="d" min="2" max="6" step="0.1" value="3.5"><div class="rl"><span>2 m</span><span>6 m</span></div></div>
       <div class="fld"><div class="fl"><span id="hLab">Wysokość z przodu</span> <span id="hv"></span></div><input type="range" id="h" min="2.1" max="3" step="0.05" value="2.3"><div class="rl"><span>2,1 m</span><span>3 m</span></div></div>
-      <div class="note">Taras większy niż 14 × 6 m, narożny albo o nietypowym kształcie? <a onclick="openOdd()">Opisz go i dołącz zdjęcia — wycenimy indywidualnie →</a></div>
+      <div class="note">Taras większy niż 14 × 6 m, narożny albo o nietypowym kształcie? <a onclick="openOdd()">Opisz go i dołącz zdjęcia – wycenimy indywidualnie →</a></div>
       <div class="nav"><button class="btn line" onclick="go(0)">←</button><button class="btn" onclick="go(2)">Dalej →</button></div>
     </div>
 
@@ -1453,16 +1454,16 @@ textarea.inp{min-height:90px;resize:vertical}
         <div class="opt on" data-v="right"><span class="chk">✓</span><div>Prawy bok</div></div>
         <div class="opt on" data-v="gable"><span class="chk">✓</span><div>Okna szczytowe<small>trójkąty nad bokami</small></div></div>
       </div>
-      <p class="info">Bezramowe tafle szkła bezpiecznego na cichych wózkach. Skrzydła składają się na bok — otwierasz taras na całą szerokość.</p>
-      <div class="note" id="wallsOnlyNote" style="display:none">System przesuwny (zimny) zamyka istniejącą zabudowę — altanę, wiatę, zadaszenie. Podaj wymiar otworu w świetle: między słupami i pod belką. System dobieramy sam: do 3,1 m — 3 tory, od 3,1 m — 4 tory, od 4,3 m — 5 torów (tyle samo skrzydeł). Powyżej 6 m — kaskada otwierana na dwie strony (2 × 3–5 skrzydeł). Masz kilka otworów albo nietypowy kształt? Opisz je w ostatnim kroku.</div>
-      <div class="note" id="roofOnlyNote" style="display:none">Wybrałeś samo zadaszenie — ściany możesz dobudować w każdej chwili. Jeśli chcesz zobaczyć wersję ze ścianami, <a onclick="setProd('full')">przełącz na zabudowę →</a></div>
+      <p class="info">Bezramowe tafle szkła bezpiecznego na cichych wózkach. Skrzydła składają się na bok – otwierasz taras na całą szerokość.</p>
+      <div class="note" id="wallsOnlyNote" style="display:none">System przesuwny (zimny) zamyka istniejącą zabudowę – altanę, wiatę, zadaszenie. Podaj wymiar otworu w świetle: między słupami i pod belką. System dobieramy sam: do 3,1 m – 3 tory, od 3,1 m – 4 tory, od 4,3 m – 5 torów (tyle samo skrzydeł). Powyżej 6 m – kaskada otwierana na dwie strony (2 × 3–5 skrzydeł). Masz kilka otworów albo nietypowy kształt? Opisz je w ostatnim kroku.</div>
+      <div class="note" id="roofOnlyNote" style="display:none">Wybrałeś samo zadaszenie – ściany możesz dobudować w każdej chwili. Jeśli chcesz zobaczyć wersję ze ścianami, <a onclick="setProd('full')">przełącz na zabudowę →</a></div>
       <div class="nav"><button class="btn line" onclick="go(1)">←</button><button class="btn" onclick="go(3)">Dalej: kolor i szkło →</button></div>
     </div>
 
     <!-- 4 KOLOR I SZKŁO -->
     <div class="pane" data-p="3">
       <h2>Kolor i szkło</h2>
-      <p class="sub">Malujemy na dowolny kolor z palety RAL — bez dopłaty.</p>
+      <p class="sub">Malujemy na dowolny kolor z palety RAL – bez dopłaty.</p>
       <div class="gt">Kolor konstrukcji</div>
       <div class="opts" id="ral">
         <div class="opt on" data-v="#383e42" data-n="RAL 7016 antracyt"><span class="sw" style="background:#383e42"></span><div>Antracyt<small>RAL 7016</small></div></div>
@@ -1488,7 +1489,7 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="gt">Dodatki</div>
       <div class="opts" id="extras">
         <div class="opt full" data-v="led" id="ledOpt"><span class="chk">✓</span><div>Oświetlenie LED w profilu<small>ciepłe światło na całej szerokości · 500 zł + 150 zł/mb netto</small></div></div>
-        <div class="opt full" data-v="osl"><span class="chk">✓</span><div>Osłony Veranda / Screen<small>zawsze z silnikiem i pilotem — wycena indywidualna</small></div></div>
+        <div class="opt full" data-v="osl"><span class="chk">✓</span><div>Osłony Veranda / Screen<small>zawsze z silnikiem i pilotem – wycena indywidualna</small></div></div>
       </div>
       <div class="nav"><button class="btn line" onclick="go(2)">←</button><button class="btn" onclick="go(4)">Dalej: wyślij →</button></div>
     </div>
@@ -1531,18 +1532,18 @@ textarea.inp{min-height:90px;resize:vertical}
 <div class="ov" id="intro">
   <div class="md">
     <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
-    <h2>Konfigurator zabudowy <span class="serif">3D</span></h2>
-    <p>Ustaw wymiary, kolor i szkło — od razu zobaczysz model i orientacyjną cenę z montażem.</p>
-    <p><b>Jeżeli Twoja zabudowa ma nietypowy kształt — opisz nam ją oraz doślij zdjęcia. Wycenimy indywidualnie.</b></p>
+    <h2>Konfigurator zabudowy 3D</h2>
+    <p>Ustaw wymiary, kolor i szkło – od razu zobaczysz model i orientacyjną cenę z montażem.</p>
+    <p><b>Jeżeli Twoja zabudowa ma nietypowy kształt – opisz nam ją oraz doślij zdjęcia. Wycenimy indywidualnie.</b></p>
     <div class="acts">
       <button class="btn" onclick="closeM()">Przejdź do konfiguratora →</button>
-      <button class="btn line" onclick="closeM();openOdd()">Mam nietypowy kształt — opiszę go</button>
+      <button class="btn line" onclick="closeM();openOdd()">Mam nietypowy kształt – opiszę go</button>
     </div>
   </div>
 </div>
 
 <script>
-// ---------------- stan i ceny (netto, z montażem — cennik Salgat) ----------------
+// ---------------- stan i ceny (netto, z montażem – cennik Salgat) ----------------
 const S={prod:'full',w:5,d:3.5,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:0,odd:0,view:'render'};
 const GN={clear:'bezbarwne',graf:'grafit',milk:'mleczne',bronze:'brąz'};
 const PN={full:'Zabudowa tarasu',roof:'Zadaszenie tarasu',walls:'Same ściany przesuwne'};
@@ -1603,7 +1604,7 @@ function render(){
   document.getElementById('roofGlass').style.display=S.prod==='walls'?'none':'';
   document.getElementById('wallGlass').style.display=roofOnly?'none':'';
   document.getElementById('ledOpt').style.display=S.prod==='walls'?'none':'';
-  document.getElementById('wallSub').textContent=S.prod==='walls'?'Przesuwka w otworze istniejącej zabudowy (altana, wiata) — wymiar w świetle.':'Wybierz, które strony zamykamy szkłem przesuwnym.';
+  document.getElementById('wallSub').textContent=S.prod==='walls'?'Przesuwka w otworze istniejącej zabudowy (altana, wiata) – wymiar w świetle.':'Wybierz, które strony zamykamy szkłem przesuwnym.';
   if(window.build)window.build();
 }
 // ---------------- kroki ----------------
@@ -1631,7 +1632,7 @@ document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.query
 function closeM(){document.getElementById('intro').classList.add('hide')}
 function openOdd(){
   S.odd=1;go(4);
-  document.querySelector('#formWrap h2').textContent='Nietypowy kształt — wycenimy indywidualnie';
+  document.querySelector('#formWrap h2').textContent='Nietypowy kształt – wycenimy indywidualnie';
   document.querySelector('#formWrap .sub').textContent='Opisz zabudowę (kształt, wymiary, podłoże) i koniecznie dołącz zdjęcia miejsca. Odezwiemy się z wyceną.';
   document.getElementById('sumBox').style.display='none';
   document.querySelector('#f textarea').placeholder='Opisz kształt tarasu, wymiary, podłoże, Twoje pomysły…';
@@ -1691,7 +1692,7 @@ const glassM=t=>{
 function label(txt){
   const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
   x.fillStyle='#b8732f';x.beginPath();x.roundRect(36,22,440,84,42);x.fill();
-  x.fillStyle='#fff';x.font='bold 54px Manrope, Segoe UI, Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,66);
+  x.fillStyle='#fff';x.font='bold 54px Archivo, Segoe UI, Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,66);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(1.1,0.275,1);s.renderOrder=10;return s;
 }
 function dimLine(a,b,txt){
@@ -1726,7 +1727,7 @@ window.build=function(){
   };
   const plate=txt=>{const c=document.createElement('canvas');c.width=640;c.height=200;const x=c.getContext('2d');
     x.fillStyle='#24282c';x.fillRect(0,0,640,200);x.strokeStyle='#b8732f';x.lineWidth=10;x.strokeRect(14,14,612,172);
-    x.fillStyle='#ffffff';x.font='bold 78px Manrope, Segoe UI, Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,320,104);
+    x.fillStyle='#ffffff';x.font='bold 78px Archivo, Segoe UI, Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,320,104);
     return new THREE.Mesh(new THREE.PlaneGeometry(0.8,0.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));};
   // ---- dom w tle: bryła, dach dwuspadowy, komin, okna dachowe, rynna, okna, donice ----
   const house=(Wh,eh,zf,facade,hole)=>{
@@ -1740,7 +1741,7 @@ window.build=function(){
       const fl3=box(hole,0.12,d2,new THREE.MeshStandardMaterial({color:0xb9a58c,roughness:.8}));fl3.position.set(0,0.06,zc);G.add(fl3);
       const sofa=box(Math.min(2.2,hole*0.6),0.45,0.9,new THREE.MeshStandardMaterial({color:0x7d8287,roughness:.95}));sofa.position.set(0,0.345,zf-DP+0.6);G.add(sofa);
       const sb=box(Math.min(2.2,hole*0.6),0.5,0.22,new THREE.MeshStandardMaterial({color:0x6f7479,roughness:.95}));sb.position.set(0,0.62,zf-DP+0.25);G.add(sb);}
-    if(facade){const pl=box(Wh+0.02,0.42,0.04,new THREE.MeshStandardMaterial({color:0x5b5f63,roughness:.85}));pl.position.set(0,0.21,zf-0.019);G.add(pl);}  /* cokół w licu ściany — nie zasłania profilu ramowego przy ścianie */
+    if(facade){const pl=box(Wh+0.02,0.42,0.04,new THREE.MeshStandardMaterial({color:0x5b5f63,roughness:.85}));pl.position.set(0,0.21,zf-0.019);G.add(pl);}  /* cokół w licu ściany – nie zasłania profilu ramowego przy ścianie */
     // dach: przekrój trójkątny wyciągnięty wzdłuż szerokości domu
     const rh=2.5, ov=0.55, run=DP/2+ov, ridgeZ=zf-DP/2;
     const sh=new THREE.Shape();sh.moveTo(-(zf+ov),eh-0.02);sh.lineTo(-(zf-DP-ov),eh-0.02);sh.lineTo(-ridgeZ,eh+rh);sh.lineTo(-(zf+ov),eh-0.02);
@@ -1893,13 +1894,13 @@ window.build=function(){
     const side=sx=>{
       const len=zP-0.041-0.014;  /* tory od profilu ramowego przy ścianie */
       slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)});
-      {const rh=HF, rm=box(0.1,rh,0.014,al);rm.position.set(sx,y0+rh/2,0.008);G.add(rm);   /* ramowy na całą wysokość ramy: od posadzki do góry szyny górnej, szyny dochodzą do niego */   // profil ramowy (startowy) przy ścianie domu — do niego dojeżdżają szyby
+      {const rh=HF, rm=box(0.1,rh,0.014,al);rm.position.set(sx,y0+rh/2,0.008);G.add(rm);   /* ramowy na całą wysokość ramy: od posadzki do góry szyny górnej, szyny dochodzą do niego */   // profil ramowy (startowy) przy ścianie domu – do niego dojeżdżają szyby
        const rl=new THREE.LineSegments(new THREE.EdgesGeometry(rm.geometry),new THREE.LineBasicMaterial({color:0x1d2124,transparent:true,opacity:.45}));rl.position.copy(rm.position);G.add(rl);}
       if(S.walls.gable&&S.prod==='full'){
         const fh=0.038, tA=Math.tan(ang), yU=z=>yA-(z-0.02)*tA+0.002, hb=y0+HF, gb=hb+fh, z0=0.039+fh, z1=0.001+len;
         const ht=z=>Math.max(0.02,yU(z)-fh-gb), zf=z1-fh;
         const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(zf-z0,0);sh.lineTo(zf-z0,ht(zf));sh.lineTo(0,ht(z0));sh.lineTo(0,0);
-        {const hv=yU(zf)-fh-gb; if(hv>0.01){const m=prof(PR.oknoSzczyt,hv,roofM);m.rotation.x=-Math.PI/2;const gv=new THREE.Group();gv.add(m);gv.scale.z=-1;gv.position.set(sx,gb,zf);G.add(gv);}}  // krótki fix przy belce z rynną — domyka okno
+        {const hv=yU(zf)-fh-gb; if(hv>0.01){const m=prof(PR.oknoSzczyt,hv,roofM);m.rotation.x=-Math.PI/2;const gv=new THREE.Group();gv.add(m);gv.scale.z=-1;gv.position.set(sx,gb,zf);G.add(gv);}}  // krótki fix przy belce z rynną – domyka okno
         const tri=new THREE.Mesh(new THREE.ShapeGeometry(sh),wg);tri.rotation.y=-Math.PI/2;tri.position.set(sx,gb,z0);G.add(tri);
         const bp=prof(PR.oknoSzczyt,z1-0.039,roofM);bp.position.set(sx,hb,0.039);G.add(bp);                       // fix dół (na szynie przesuwki)
         const gs=new THREE.Group();gs.add(prof(PR.oknoSzczyt,(z1-0.039)/Math.cos(ang),roofM));gs.position.set(sx,yU(0.039)-fh,0.039);gs.rotation.x=ang;G.add(gs);  // fix pod krokwią

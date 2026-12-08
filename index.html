@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Salgat — zabudowy i zadaszenia tarasów z aluminium i szkła</title>
-<meta name="description" content="Producent konstrukcji aluminiowo-szklanych: zabudowy i zadaszenia tarasów, pergole, systemy przesuwne, osłony Screen i Veranda. Pomiar, produkcja, montaż — w jednej cenie.">
+<title>Salgat – zabudowy i zadaszenia tarasów z aluminium i szkła</title>
+<meta name="description" content="Producent konstrukcji aluminiowo-szklanych: zabudowy i zadaszenia tarasów, pergole, systemy przesuwne, osłony Screen i Veranda. Pomiar, produkcja, montaż – w jednej cenie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --graf:#24282c; --graf2:#3b4248; --mid:#6b7278; --line:#e4ded6;
@@ -18,23 +18,23 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Manrope,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+body{font-family:Archivo,"Segoe UI",Arial,sans-serif;color:var(--graf);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 .serif{font:inherit;font-style:normal}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);font-weight:700}
 .kicker::before{content:"";width:28px;height:2px;background:var(--cu)}
-h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em;font-weight:700}
 h2{font-size:clamp(32px,4.2vw,52px);margin:14px 0 18px}
 .lead{font-size:19px;color:var(--graf2);max-width:620px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:100px;font-weight:700;font-size:15.5px;transition:.25s;cursor:pointer;border:0}
-.btn-cu{background:var(--cu);color:#fff;box-shadow:0 10px 30px -10px rgba(184,115,47,.6)}
+.btn-cu{background:var(--cu);color:#fff;border:1.5px solid var(--graf);box-shadow:0 10px 30px -10px rgba(184,115,47,.6)}
 .btn-cu:hover{background:var(--cu-d);transform:translateY(-2px)}
 .btn-line{border:1.5px solid var(--graf);color:var(--graf)}
 .btn-line:hover{background:var(--graf);color:#fff}
 .arrow{transition:.25s}.btn:hover .arrow{transform:translateX(4px)}
-section{padding:120px 0}
+section{padding:96px 0}
 
 /* HEADER */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
@@ -69,7 +69,7 @@ header.solid .logo img{height:46px}
 .hero-in{position:absolute;z-index:3;left:clamp(24px,5.5vw,84px);bottom:clamp(30px,8vh,90px);right:24px;max-width:860px}
 .hero .kicker{color:var(--cu-l)}
 .hero .kicker::before{background:var(--cu-l)}
-.hero h1{font-size:clamp(40px,5.4vw,84px);line-height:1.02;letter-spacing:-.025em;margin:20px 0 24px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(36px,4.4vw,64px);line-height:1.06;letter-spacing:-.015em;margin:20px 0 24px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .hero h1 .serif{color:var(--cu-l);white-space:nowrap}
 .hero .lead{color:rgba(255,255,255,.86);font-size:clamp(16px,1.4vw,20px)}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
@@ -138,8 +138,8 @@ header.solid .topbar{height:0}
 
 /* OFERTA */
 .oferta{background:#fff}
-.head-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:22px 64px;margin-bottom:56px}
-.head-row>:last-child:not(:first-child){justify-self:end;margin:0}
+.head-row{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:40px}
+.head-row>:last-child:not(:first-child){justify-self:start;margin:0;max-width:720px}
 @media (max-width:900px){.head-row{grid-template-columns:1fr}.head-row>:last-child:not(:first-child){justify-self:start}}
 .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg);transition:.35s;display:flex;flex-direction:column}
@@ -206,13 +206,16 @@ header.solid .topbar{height:0}
 
 /* ETAPY */
 .etapy{background:var(--sand)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;margin-top:56px}
-.step{background:#fff;border-radius:var(--r);padding:34px 28px;position:relative}
-.step::before{content:"→";width:46px;height:46px;border-radius:50%;border:1.5px solid var(--cu);color:var(--cu);font-size:22px;line-height:1;display:grid;place-items:center;margin-bottom:22px}
-.step:last-child::before{content:"✓";font-size:19px;background:var(--cu);color:#fff}
-.step h3{font-size:20px;margin-bottom:10px}
-.step p{color:var(--graf2);font-size:15px}
-.step:not(:last-child)::after{content:"";position:absolute;top:56px;right:-20px;width:14px;height:2px;background:var(--cu)}
+.etapy .rv:first-child{text-align:center}
+.etapy .sub{color:var(--graf2);font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-top:-6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:56px}
+.step{text-align:center;position:relative}
+.step .ico{width:84px;height:84px;border-radius:50%;background:var(--cu);border:1.5px solid var(--graf);display:grid;place-items:center;margin:0 auto 22px}
+.step .ico svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step .et{display:block;font-size:13.5px;color:var(--cu);font-weight:600;margin-bottom:6px}
+.step h3{font-size:19px;margin-bottom:12px}
+.step p{color:var(--graf2);font-size:15px;max-width:300px;margin:0 auto}
+.step:not(:last-child)::after{content:"→";position:absolute;top:42px;right:-40px;width:40px;transform:translateY(-50%);text-align:center;color:var(--cu);font-size:24px;font-weight:700;line-height:1}
 
 /* B2B */
 .b2b-box{display:grid;grid-template-columns:1.1fr 1fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -40px rgba(36,40,44,.35)}
@@ -250,7 +253,9 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 
 /* FOOTER */
 footer{background:var(--graf);color:#b9bec3;padding:80px 0 36px;font-size:15px}
-.ft{display:grid;grid-template-columns:1.4fr .8fr .8fr 1.1fr;gap:48px}
+.ft{display:grid;grid-template-columns:1.2fr .7fr .7fr 1.9fr;gap:44px}
+.ft ul.fk2{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 40px}
+@media(max-width:680px){.ft ul.fk2{grid-template-columns:1fr}}
 .ft li.fk{display:flex;flex-direction:column;line-height:1.55;margin-bottom:18px}.ft li.fk b{color:#fff;margin-bottom:4px}.ft li.fk span,.ft li.fk a{white-space:nowrap}
 footer img{height:84px;margin-bottom:18px}
 footer h4{color:#fff;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
@@ -312,14 +317,27 @@ footer a:hover{color:var(--cu-l)}
   .mcta .btn-line,.mcta .btn-line:hover{background:#fff;color:var(--graf)}
   footer{padding-bottom:100px}
 }
+/* Ostre rogi – jak cięty profil aluminiowy (08.12) */
+:root{--r:4px}
+.hero-card,.news-card,.konf-box,.b2b-box,form,.badge,.li,.gal figure,.person,.hero-cap,.hero-badge,.news-card .where,.badge .ic,input,select,textarea{border-radius:4px}
+.btn,.chip,.types label,.konf-pts span,.news-card .tag,.news-card .viz,.gal figcaption,.sl-dots i.on{border-radius:3px}
+.note-cu{border-radius:0}
+.pk-sys{display:block;margin-top:40px;position:relative;z-index:1}
+.pk-sys img{display:block;width:100%;border-radius:4px}
+.pk-sys span{display:block;margin-top:14px;font-size:14.5px;color:#cfd3d6}
+.pk-sys b{color:var(--cu-l);font-weight:600}
+.pk-sys:hover b{text-decoration:underline}
+.hero-img img{border-radius:4px}
+@media(max-width:1080px){.hero-card{border-radius:4px}}
 </style>
 </head>
 <body>
 
 <header id="top">
-  <a href="#studio" class="topbar"><span class="dot"></span><b>Nowość:</b> <span class="t-long">showroom Salgat Studio już otwarty — zapraszamy do Centrum Wnętrz Home Concept w Katowicach</span><span class="t-short">Salgat Studio otwarte · Katowice</span> <span class="arrow">→</span></a>
+<meta name="robots" content="noindex, nofollow">
+  <a href="#studio" class="topbar"><span class="dot"></span><b>Nowość:</b> <span class="t-long">showroom Salgat Studio już otwarty – zapraszamy do Centrum Wnętrz Home Concept w Katowicach</span><span class="t-short">Salgat Studio otwarte · Katowice</span> <span class="arrow">→</span></a>
   <div class="wrap nav">
-    <a href="#" class="logo"><img src="img/logo-salgat.png" alt="Salgat — Aluminium &amp; Glass Constructions"></a>
+    <a href="#" class="logo"><img src="img/logo-salgat.png" alt="Salgat – Aluminium &amp; Glass Constructions"></a>
     <nav class="menu" id="menu">
       <a href="#oferta">Oferta</a>
       <a href="#pakiet">Co jest w cenie</a>
@@ -343,9 +361,8 @@ footer a:hover{color:var(--cu-l)}
     <div class="grade"></div>
     <a href="#studio" class="hero-badge"><i></i>Salgat Studio już otwarte · Katowice <span>→</span></a>
     <div class="hero-in">
-      <span class="kicker">Własna produkcja · Montaż w całej Europie</span>
-      <h1>Taras, z którego korzystasz <span class="serif">cały rok.</span></h1>
-      <p class="lead">Projektujemy, produkujemy i montujemy zabudowy, zadaszenia i pergole z aluminium i szkła. Jedna firma, jedna cena — od pomiaru po ostatnią uszczelkę.</p>
+      <h1>Producent konstrukcji aluminiowo-szklanych</h1>
+      <p class="lead">Projektujemy, produkujemy i montujemy zabudowy, zadaszenia i pergole z aluminium i szkła. Firma z wieloletnim doświadczeniem.</p>
       <div class="cta">
         <a href="konfigurator.html" class="btn btn-cu">Przejdź do konfiguratora <span class="arrow">→</span></a>
         <a href="#realizacje" class="btn btn-glass">Zobacz realizacje</a>
@@ -355,10 +372,10 @@ footer a:hover{color:var(--cu-l)}
   </div>
   <div class="wrap">
     <div class="trust rv">
-      <div><i>01</i><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas — na profilach tłoczonych w Polsce</span></div>
-      <div><i>02</i><b>Własne ekipy</b><span>Profesjonalne ekipy monterskie na terenie całej Europy</span></div>
-      <div><i>03</i><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru — dopasujemy zabudowę do Twoich okien i elewacji</span></div>
-      <div><i>04</i><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis. Nie znikamy po montażu — jeśli coś wymaga regulacji, przyjeżdżamy.</span></div>
+      <div><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas – na profilach tłoczonych w Polsce.</span></div>
+      <div><b>Sprawny montaż</b><span>Profesjonalne i doświadczone ekipy monterskie.</span></div>
+      <div><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru – dopasujemy zabudowę do Twoich oczekiwań.</span></div>
+      <div><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis. Nie znikamy po montażu.</span></div>
     </div>
   </div>
 </section>
@@ -366,30 +383,29 @@ footer a:hover{color:var(--cu-l)}
 <!-- AKTUALNOŚCI -->
 <section class="news" id="studio">
   <div class="wrap">
-    <span class="kicker rv">Aktualności</span>
     <div class="news-card rv">
       <div class="ph slides" aria-label="Wizualizacje showroomu Salgat Studio">
-        <img class="on" src="img/studio-1.jpg" alt="Salgat Studio — wizualizacja showroomu w Home Concept Katowice">
-        <img src="img/studio-2.jpg" alt="Salgat Studio — zabudowy tarasowe w showroomie" loading="lazy">
-        <img src="img/studio-3.jpg" alt="Salgat Studio — strefa z kominkiem i pergolą" loading="lazy">
-        <img src="img/studio-4.jpg" alt="Salgat Studio — zabudowa szklana z jadalnią" loading="lazy">
-        <img src="img/studio-5.jpg" alt="Salgat Studio — pergola z oświetleniem LED" loading="lazy">
-        <img src="img/studio-6.jpg" alt="Salgat Studio — ogród zimowy" loading="lazy">
-        <img src="img/studio-7.jpg" alt="Salgat Studio — przejście między ekspozycjami" loading="lazy">
-        <img src="img/studio-8.jpg" alt="Salgat Studio — szklane ściany z logo Salgat" loading="lazy">
+        <img class="on" src="img/studio-1.jpg" alt="Salgat Studio – wizualizacja showroomu w Home Concept Katowice">
+        <img src="img/studio-2.jpg" alt="Salgat Studio – zabudowy tarasowe w showroomie" loading="lazy">
+        <img src="img/studio-3.jpg" alt="Salgat Studio – strefa z kominkiem i pergolą" loading="lazy">
+        <img src="img/studio-4.jpg" alt="Salgat Studio – zabudowa szklana z jadalnią" loading="lazy">
+        <img src="img/studio-5.jpg" alt="Salgat Studio – pergola z oświetleniem LED" loading="lazy">
+        <img src="img/studio-6.jpg" alt="Salgat Studio – ogród zimowy" loading="lazy">
+        <img src="img/studio-7.jpg" alt="Salgat Studio – przejście między ekspozycjami" loading="lazy">
+        <img src="img/studio-8.jpg" alt="Salgat Studio – szklane ściany z logo Salgat" loading="lazy">
         <button class="sl-prev" aria-label="Poprzednie zdjęcie">‹</button><button class="sl-next" aria-label="Następne zdjęcie">›</button>
         <div class="sl-dots"></div>
-        <span class="tag">Nowość · Showroom</span><span class="viz">Wizualizacja showroomu — zdjęcia wkrótce</span></div>
+        <span class="tag">Nowość · Showroom</span><span class="viz">Wizualizacja showroomu – zdjęcia wkrótce</span></div>
       <div class="tx">
         <span class="date">Grudzień 2026</span>
-        <h2>Nasz showroom <span class="serif">Salgat Studio</span> już otwarty!</h2>
-        <p>Zapraszamy do <b>Centrum Wnętrz Home Concept</b> w Katowicach. Wszystko w jednym miejscu — zobaczysz na żywo, jak będzie wyglądał Twój taras.</p>
+        <h2>Nowy showroom Salgat Studio w Katowicach</h2>
+        <p>Zapraszamy do <b>Centrum Wnętrz Home Concept</b> w Katowicach. Wszystko w jednym miejscu – zobaczysz na żywo, jak będzie wyglądał Twój taras.</p>
         <ul>
-          <li>Konstrukcje w pełnych gabarytach — zobaczysz i przetestujesz je na żywo</li>
+          <li>Konstrukcje w pełnych gabarytach – zobaczysz i przetestujesz je na żywo</li>
           <li>Systemy przesuwne, ściany stałe i automatyka</li>
           <li>Wycena i doradztwo na miejscu</li>
         </ul>
-        <p class="where"><b>Centrum Wnętrz Home Concept</b><br>al. Walentego Roździeńskiego 191, 40-315 Katowice<br>Tel. <a href="tel:+48795670760" style="font-weight:700">795 670 760</a> (Kamil Czarniecki) · <a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a><br><span style="color:var(--cu);font-weight:700">Wpadnij bez umawiania — jesteśmy na miejscu.</span></p>
+        <p class="where"><b>Centrum Wnętrz Home Concept</b><br>al. Walentego Roździeńskiego 191, 40-315 Katowice<br>Tel. <a href="tel:+48795670760" style="font-weight:700">795 670 760</a> (Kamil Czarniecki) · <a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a><br><span style="color:var(--cu);font-weight:700">Wpadnij bez umawiania – jesteśmy na miejscu.</span></p>
         <div class="news-cta">
           <a class="btn btn-cu" target="_blank" href="https://www.google.com/maps/place/Centrum+Wn%C4%99trz+Home+Concept/@50.2767274,19.0733441,17z/data=!3m1!5s0x4716d02113c0a0f7:0xf654ceaee332b3a!4m10!1m2!2m1!1sCentrum+Wn%C4%99trz+Home+Concept+Ro%C5%BAdzie%C5%84skiego+191+Katowice!3m6!1s0x4716d023f8c6b5ed:0x58c93a35501755f7!8m2!3d50.276713!4d19.0725064!15sCjpDZW50cnVtIFduxJl0cnogSG9tZSBDb25jZXB0IFJvxbpkemllxYRza2llZ28gMTkxIEthdG93aWNlIgOIAQFaPCI6Y2VudHJ1bSB3bsSZdHJ6IGhvbWUgY29uY2VwdCByb8W6ZHppZcWEc2tpZWdvIDE5MSBrYXRvd2ljZZIBD2Z1cm5pdHVyZV9zdG9yZZoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOcWRVOHpTbTFuUlJBQuABAPoBBAgAEEU!16s%2Fg%2F11dylxb6wh!5m1!1e4">Jak dojechać <span class="arrow">→</span></a>
         </div>
@@ -402,29 +418,28 @@ footer a:hover{color:var(--cu-l)}
 <section class="oferta" id="oferta">
   <div class="wrap">
     <div class="head-row rv">
-      <div><span class="kicker">Oferta</span><h2>Systemy, które <span class="serif">robimy najlepiej</span></h2></div>
-      <p class="lead" style="max-width:520px">Każdą konstrukcję projektujemy pod konkretny dom — profile, szkło i rozstaw słupów dobieramy do wymiarów, podłoża i strefy śniegowej. Wszystko powstaje w naszej hali, bez gotowców z katalogu, a za montaż odpowiadają nasze sprawdzone zespoły fachowców.</p>
+      <div><h2>Nasze rozwiązania</h2></div>
     </div>
     <div class="grid6">
       <a href="#kontakt" class="card big rv">
-        <div class="ph"><img src="img/top-zabudowa-kadr.jpg" alt="Zabudowa tarasu — ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
-        <div class="tx"><span class="num">01</span><h3>Zabudowy tarasów i ogrody zimowe</h3><p>Zadaszenie ze ścianami przesuwnymi — dodatkowy pokój w ogrodzie, który otwierasz latem i zamykasz przed wiatrem, deszczem i chłodem.</p><span class="more">Zapytaj o wycenę <span class="arrow">→</span></span></div>
+        <div class="ph"><img src="img/top-zabudowa-kadr.jpg" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
+        <div class="tx"><h3>Zabudowy tarasów i ogrody zimowe</h3><p>Szklany dach i przesuwne ściany chronią taras przed deszczem, wiatrem i chłodem. Szkło laminowane i hartowane, solidna aluminiowa konstrukcja. Sprawdzi się przy domu, a także jako ogródek kawiarni czy restauracji.</p><span class="more">Zapytaj o wycenę <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
         <div class="ph"><img src="img/top-dom.jpg" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
-        <div class="tx"><span class="num">02</span><h3>Zadaszenia tarasów</h3><p>Aluminium i szkło bezpieczne. Dużo światła, zero przeciekania — z opcją oświetlenia LED.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+        <div class="tx"><h3>Zadaszenia tarasów</h3><p>Chronią meble i sprzęt ogrodowy, a konstrukcja nie wymaga konserwacji. Taras staje się przedłużeniem salonu.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
         <div class="ph"><img src="img/top-pergola-kadr.jpg" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
-        <div class="tx"><span class="num">03</span><h3>Pergole</h3><p>Lamele sterowane pilotem — słońce albo cień jednym kliknięciem. Dla domów i ogródków gastronomicznych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+        <div class="tx"><h3>Pergole</h3><p>Minimalistyczna forma i obrotowe lamele sterowane pilotem: regulujesz światło i przepływ powietrza. Woda spływa systemem ukrytym w profilach nośnych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
         <div class="ph"><img src="img/top-przesuwne.jpg" alt="Bezramowe szklane ściany przesuwne"></div>
-        <div class="tx"><span class="num">04</span><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła na cichych wózkach — otwierasz taras na całą szerokość.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+        <div class="tx"><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła są prawie niewidoczne: taras jest zamknięty, a ogród zostaje na wyciągnięcie ręki. Idealne do zabudowy altan i opasek betonowych, pod zadaszeniem, pergolą albo w otworze altany czy wiaty.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
         <div class="ph"><img src="img/screen.jpg" alt="Osłony boczne Screen"></div>
-        <div class="tx"><span class="num">05</span><h3>Screen i Veranda</h3><p>Osłony boczne i dachowe chroniące przed słońcem i wiatrem. Zawsze z silnikiem i pilotem — w standardzie.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
+        <div class="tx"><h3>Screen i Veranda</h3><p>Ograniczają słońce na tarasie: Veranda na pochyły, szklany dach, Screen na pionowe ściany. Zawsze z silnikiem i pilotem w standardzie.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
     </div>
   </div>
@@ -434,17 +449,19 @@ footer a:hover{color:var(--cu-l)}
 <section class="pakiet" id="pakiet">
   <div class="wrap pk-grid">
     <div class="rv">
-      <span class="kicker">Co jest w cenie</span>
-      <h2>Jedna cena. <span class="serif" style="color:var(--cu-l)">Bez dopłat.</span></h2>
+      <h2>Co jest w cenie</h2>
       <p class="lead">Nasza oferta to gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co naprawdę jest w środku.</p>
+      <div class="pk-sys">
+        <img src="img/cena-zabudowa.webp" alt="Zabudowa tarasu Salgat – zadaszenie ze ścianami szklanymi i oświetleniem LED" loading="lazy">
+      </div>
     </div>
     <div class="list rv">
-      <div class="li"><div class="n"></div><b>Pomiar u Ciebie</b><span>Dokładne wymiary, poziomy i podłoże — przed umową.</span></div>
-      <div class="li"><div class="n"></div><b>Materiał systemowy</b><span>Własne profile aluminiowe i szkło bezpieczne VSG / ESG.</span></div>
-      <div class="li"><div class="n"></div><b>Malowanie w RAL</b><span>Proszkowo, w dowolnym kolorze dopasowanym do stolarki.</span></div>
-      <div class="li"><div class="n"></div><b>Transport</b><span>Dowozimy kompletną konstrukcję na miejsce.</span></div>
-      <div class="li"><div class="n"></div><b>Montaż dwuetapowy</b><span>Konstrukcja, potem szkło i wykończenie — bez pośpiechu.</span></div>
-      <div class="li"><div class="n"></div><b>Prosto od producenta</b><span>Bez pośredników i ich marży — rozmawiasz z ludźmi, którzy Twoją zabudowę produkują i montują.</span></div>
+      <div class="li"><div class="n"></div><b>Pomiar u Ciebie</b><span>Dokładne wymiary, możliwości montażu, poziomy i podłoże – przed umową.</span></div>
+      <div class="li"><div class="n"></div><b>Rozwiązania systemowe</b><span>Własne profile aluminiowe i szkło bezpieczne VSG / ESG.</span></div>
+      <div class="li"><div class="n"></div><b>Malowanie w RAL</b><span>Malujemy proszkowo w dowolnym kolorze RAL, dobranym do Twoich okien, drzwi i elewacji.</span></div>
+      <div class="li"><div class="n"></div><b>Montaż dwuetapowy</b><span>Konstrukcja, potem szkło i wykończenie – bez pośpiechu.</span></div>
+      <div class="li"><div class="n"></div><b>Obsługa posprzedażowa</b><span>Gwarancja i serwis także po latach. Jeśli coś wymaga regulacji, przyjeżdżamy.</span></div>
+      <div class="li"><div class="n"></div><b>Prosto od producenta</b><span>Bez pośredników i ich marży – rozmawiasz z ludźmi, którzy Twoją zabudowę produkują i montują.</span></div>
     </div>
   </div>
 </section>
@@ -454,9 +471,8 @@ footer a:hover{color:var(--cu-l)}
   <div class="wrap">
     <a href="konfigurator.html" class="konf-box rv">
       <div>
-        <span class="kicker">Konfigurator 3D</span>
-        <h2>Zaprojektuj <span class="serif">swój taras</span></h2>
-        <p class="lead">Ustaw wymiary, kolor i szkło — model 3D i cena z montażem zmieniają się na bieżąco. Bez zakładania konta, działa też na telefonie.</p>
+        <h2>Konfigurator 3D</h2>
+        <p class="lead">Ustaw wymiary, kolor i szkło – model 3D i cena z montażem zmieniają się na bieżąco. Bez zakładania konta, działa też na telefonie.</p>
         <span class="btn btn-cu">Przejdź do konfiguratora <span class="arrow">→</span></span>
       </div>
       <img src="img/top-led-kadr.jpg" alt="Zadaszenie tarasu z oświetleniem LED wieczorem" style="object-position:45% 50%">
@@ -468,7 +484,7 @@ footer a:hover{color:var(--cu-l)}
 <section id="realizacje">
   <div class="wrap">
     <div class="head-row rv">
-      <div><span class="kicker">Realizacje</span><h2>Tak wyglądają <span class="serif">nasze tarasy</span></h2></div>
+      <div><h2>Realizacje</h2></div>
       <a href="#kontakt" class="btn btn-line">Chcę podobną <span class="arrow">→</span></a>
     </div>
     <div class="gal rv">
@@ -489,12 +505,28 @@ footer a:hover{color:var(--cu-l)}
 <!-- ETAPY -->
 <section class="etapy" id="etapy">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Jak pracujemy</span><h2>Od pierwszego telefonu <span class="serif">do kawy na tarasie</span></h2></div>
+    <div class="rv"><h2>Jak pracujemy</h2><p class="sub">Etapy realizacji projektu</p></div>
     <div class="steps">
-      <div class="step rv"><h3>Konfigurator lub rozmowa</h3><p>Złóż zabudowę w konfiguratorze 3D albo wyślij nam wymiary i zdjęcie tarasu. Wstępna wycena jest bezpłatna.</p></div>
-      <div class="step rv"><h3>Pomiar i umowa</h3><p>Przyjeżdżamy na miejsce: mierzymy, sprawdzamy ścianę i podłoże, dobieramy kolor i szkło. Ostateczna cena — na piśmie.</p></div>
-      <div class="step rv"><h3>Produkcja</h3><p>Cięcie, malowanie i kompletacja w naszej hali w Orzeszu — wszystko pod jednym dachem.</p></div>
-      <div class="step rv"><h3>Montaż i serwis</h3><p>Montujemy własną ekipą w dwóch etapach: konstrukcja, potem szkło. Gwarancja i serwis także po latach.</p></div>
+      <div class="step rv">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h6l2 7-4 2.5a18 18 0 0 0 9.5 9.5L27 21l7 2v6a3 3 0 0 1-3 3C18 32 8 22 8 9a3 3 0 0 1 3-3z"/><path d="M24 6a10 10 0 0 1 10 10M24 11a5 5 0 0 1 5 5"/></svg></div>
+        <span class="et">Etap 1</span><h3>Kontakt z naszym specjalistą</h3>
+        <p>Wyślij nam wymiary albo złóż zabudowę w konfiguratorze 3D. Po krótkiej rozmowie telefonicznej lub mailowej przygotujemy bezpłatną wstępną wycenę i odpowiemy na Twoje pytania.</p>
+      </div>
+      <div class="step rv">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h24l4 4v22H6z"/><path d="M6 14h28"/><path d="M13 30V22l7-5 7 5v8z"/><path d="M18 30v-4h4v4"/></svg></div>
+        <span class="et">Etap 2</span><h3>Spotkanie i pomiar</h3>
+        <p>Gdy wstępne warunki Ci odpowiadają, przyjeżdżamy na miejsce. Omawiamy szczegóły, robimy dokładny pomiar i przygotowujemy ostateczną wycenę. Po akceptacji podpisujemy umowę.</p>
+      </div>
+      <div class="step rv">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 6l15 12"/><path d="M9 15v19h22V15"/><path d="M15 34V24h10v10"/><path d="M14 18h4v3h-4zM22 18h4v3h-4z"/></svg></div>
+        <span class="et">Etap 3</span><h3>Realizacja zlecenia</h3>
+        <p>Materiał przygotowujemy w naszej hali w Orzeszu: cięcie, malowanie, kompletacja. Po sprawdzeniu wszystkich elementów ustalamy termin, dowozimy materiał i montujemy.</p>
+      </div>
+      <div class="step rv">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="m14 20.5 4.5 4.5L27 16"/></svg></div>
+        <span class="et">Etap 4</span><h3>Obsługa posprzedażowa</h3>
+        <p>Dajemy gwarancję na nasze produkty i usługi oraz zapewniamy serwis. Jesteśmy do Twojej dyspozycji także po montażu.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -503,18 +535,17 @@ footer a:hover{color:var(--cu-l)}
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
     <div class="rv">
-      <span class="kicker">Częste pytania</span>
-      <h2>Zanim <span class="serif">zadzwonisz</span></h2>
-      <p class="lead">Odpowiedzi na to, o co klienci pytają najczęściej. Nie znalazłeś swojego pytania? Zadzwoń — chętnie doradzimy.</p>
+      <h2>Częste pytania</h2>
+      <p class="lead">Odpowiedzi na to, o co klienci pytają najczęściej. Nie znalazłeś swojego pytania? Zadzwoń – chętnie doradzimy.</p>
     </div>
     <div class="qa rv">
       <details open><summary>Ile kosztuje zabudowa tarasu?</summary><p>Zależy od wymiarów, rodzaju szkła i dodatków. Orientacyjną cenę z montażem sprawdzisz w kilka minut w naszym <a href="konfigurator.html">konfiguratorze 3D</a>. Ostateczną kwotę podajemy na piśmie po bezpłatnym pomiarze.</p></details>
       <details><summary>Co jest w cenie?</summary><p>Wszystko, czego potrzeba do gotowego tarasu: pomiar, materiał, szkło bezpieczne, malowanie w wybranym kolorze RAL, transport i montaż. Nie doliczamy ukrytych opłat.</p></details>
-      <details><summary>Jak długo czeka się na realizację?</summary><p>Termin ustalamy indywidualnie przy umowie — zależy od zakresu, koloru RAL i rodzaju szkła. Konkretny termin podajemy na piśmie.</p></details>
+      <details><summary>Jak długo czeka się na realizację?</summary><p>Termin ustalamy indywidualnie przy umowie – zależy od zakresu, koloru RAL i rodzaju szkła. Konkretny termin podajemy na piśmie.</p></details>
       <details><summary>Jakie szkło stosujecie?</summary><p>Wyłącznie szkło bezpieczne: na dachu klejone VSG, w ścianach hartowane lub klejone. Do wyboru bezbarwne, grafitowe, brązowe i mleczne.</p></details>
-      <details><summary>Czy zadaszenie wytrzyma śnieg?</summary><p>Tak — konstrukcję dobieramy do strefy śniegowej, w której stoi Twój dom. Przy szerszych tarasach stosujemy dodatkowy słup, żeby belka się nie uginała.</p></details>
-      <details><summary>Czy mój taras ma nietypowy kształt — dacie radę?</summary><p>Tak. Robimy zabudowy narożne, na dwóch ścianach, ze skosami i przy różnicach poziomów. Opisz nam taras i dołącz zdjęcia — wycenimy indywidualnie.</p></details>
-      <details><summary>Czy mogę zobaczyć konstrukcje na żywo?</summary><p>Tak — w naszym showroomie Salgat Studio w Centrum Wnętrz Home Concept w Katowicach (al. Roździeńskiego 191). Wpadnij bez umawiania.</p></details>
+      <details><summary>Czy zadaszenie wytrzyma śnieg?</summary><p>Tak – konstrukcję dobieramy do strefy śniegowej, w której stoi Twój dom. Przy szerszych tarasach stosujemy dodatkowy słup, żeby belka się nie uginała.</p></details>
+      <details><summary>Czy mój taras ma nietypowy kształt – dacie radę?</summary><p>Tak. Robimy zabudowy narożne, na dwóch ścianach, ze skosami i przy różnicach poziomów. Opisz nam taras i dołącz zdjęcia – wycenimy indywidualnie.</p></details>
+      <details><summary>Czy mogę zobaczyć konstrukcje na żywo?</summary><p>Tak – w naszym showroomie Salgat Studio w Centrum Wnętrz Home Concept w Katowicach (al. Roździeńskiego 191). Wpadnij bez umawiania.</p></details>
     </div>
   </div>
 </section>
@@ -523,23 +554,22 @@ footer a:hover{color:var(--cu-l)}
 <section class="kontakt" id="kontakt">
   <div class="wrap k-grid">
     <div class="rv">
-      <span class="kicker">Kontakt</span>
-      <h2>Porozmawiajmy <span class="serif">o Twoim tarasie</span></h2>
-      <p class="lead">Wystarczą orientacyjne wymiary i miejscowość. Odezwiemy się z wyceną — zwykle w ciągu jednego dnia roboczego.</p>
-      <p class="addr" style="margin-top:0"><b>Produkcja i biuro — Orzesze</b></p>
+      <h2>Kontakt</h2>
+      <p class="lead">Wystarczą orientacyjne wymiary i miejscowość. Odezwiemy się z wyceną – zwykle w ciągu jednego dnia roboczego.</p>
+      <p class="addr" style="margin-top:28px"><b>Produkcja i biuro – Orzesze</b></p>
       <div class="people">
         <div class="person"><div class="av">MB</div><div><b>Marcin Burek</b><span>Doradca · <a href="tel:+48723128045">723 128 045</a> · <a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></span></div></div>
         <div class="person"><div class="av">BO</div><div><b>Błażej Orzechowski</b><span>Doradca · <a href="tel:+48603430555">603 430 555</a> · <a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></span></div></div>
         <div class="person"><div class="av">AO</div><div><b>Anna Opozda</b><span>Sekretariat · <a href="tel:+48508865266">508 865 266</a> · <a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></span></div></div>
       </div>
-      <p class="addr" style="margin-top:22px"><b>Showroom Salgat Studio — Katowice</b></p>
+      <p class="addr" style="margin-top:22px"><b>Showroom Salgat Studio – Katowice</b></p>
       <div class="people">
         <div class="person"><div class="av">KC</div><div><b>Kamil Czarniecki</b><span>Showroom · <a href="tel:+48795670760">795 670 760</a> · <a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a> · Home Concept, al. Roździeńskiego 191</span></div></div>
       </div>
       <p class="addr"><b>Współpraca z firmami:</b> napisz na <a href="mailto:marcin.burek@salgat.pl" style="color:var(--cu);font-weight:700">marcin.burek@salgat.pl</a> lub <a href="mailto:b.orzechowski@salgat.pl" style="color:var(--cu);font-weight:700">b.orzechowski@salgat.pl</a></p>
-      <p class="addr"><b>SALGAT — produkcja i biuro</b><br>ul. Przyjaźni 69, 43-180 Orzesze<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Przyja%C5%BAni+69+Orzesze" style="color:var(--cu);font-weight:700">Wyznacz trasę →</a></p>
+      <p class="addr"><b>SALGAT – produkcja i biuro</b><br>ul. Przyjaźni 69, 43-180 Orzesze<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Przyja%C5%BAni+69+Orzesze" style="color:var(--cu);font-weight:700">Wyznacz trasę →</a></p>
     </div>
-    <form class="rv" id="formularz" onsubmit="event.preventDefault();this.querySelector('button').textContent='Dziękujemy — odezwiemy się wkrótce ✓'">
+    <form class="rv" id="formularz" onsubmit="event.preventDefault();this.querySelector('button').textContent='Dziękujemy – odezwiemy się wkrótce ✓'">
       <h3>Bezpłatna wycena</h3>
       <p>Wypełnienie zajmie mniej niż minutę.</p>
       <div class="fld"><label>Co Cię interesuje?</label>
@@ -560,7 +590,7 @@ footer a:hover{color:var(--cu-l)}
         <div class="fld"><label for="m">Miejscowość realizacji</label><input id="m" placeholder="np. Katowice"></div>
       </div>
       <div class="fld"><label for="w">Orientacyjne wymiary (szer. × wysięg)</label><input id="w" placeholder="np. 5 × 3,5 m"></div>
-      <div class="fld"><label for="o">Opis lub pytanie</label><textarea id="o" placeholder="Napisz kilka słów o projekcie — kształt, podłoże, Twoje pomysły."></textarea></div>
+      <div class="fld"><label for="o">Opis lub pytanie</label><textarea id="o" placeholder="Napisz kilka słów o projekcie – kształt, podłoże, Twoje pomysły."></textarea></div>
       <div class="fld"><label for="f">Zdjęcia miejsca montażu (bardzo nam pomogą)</label><input id="f" type="file" accept="image/*,.pdf" multiple></div>
       <button class="btn btn-cu" type="submit">Wyślij zapytanie <span class="arrow">→</span></button>
       <p class="small">Twoje dane wykorzystamy wyłącznie do przygotowania wyceny.</p>
@@ -571,10 +601,10 @@ footer a:hover{color:var(--cu-l)}
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><img src="img/logo-salgat-biale.png" alt="Salgat"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole — z pomiarem, produkcją i montażem w jednej cenie.</p></div>
+      <div><img src="img/logo-salgat-biale.png" alt="Salgat"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole – z pomiarem, produkcją i montażem w jednej cenie.</p></div>
       <div><h4>Oferta</h4><ul><li><a href="#oferta">Zabudowy tarasów</a></li><li><a href="#oferta">Zadaszenia</a></li><li><a href="#oferta">Pergole</a></li><li><a href="#oferta">Systemy przesuwne</a></li><li><a href="#oferta">Screen i Veranda</a></li></ul></div>
       <div><h4>Firma</h4><ul><li><a href="#realizacje">Realizacje</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li class="fk"><b>Produkcja i biuro</b><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><a href="tel:+48723128045">723 128 045 (Marcin)</a><a href="tel:+48603430555">603 430 555 (Błażej)</a><a href="tel:+48508865266">508 865 266 (biuro)</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></li><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul class="fk2"><li class="fk"><b>Produkcja i biuro</b><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><a href="tel:+48723128045">723 128 045 (Marcin)</a><a href="tel:+48603430555">603 430 555 (Błażej)</a><a href="tel:+48508865266">508 865 266 (biuro)</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></li><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 SALGAT · Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span><span>Polityka prywatności · Cookies</span></div>
   </div>
