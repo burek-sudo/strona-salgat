@@ -1453,9 +1453,8 @@ textarea.inp{min-height:90px;resize:vertical}
         <div class="opt on" data-v="front"><span class="chk">✓</span><div>Front<small>ściana od ogrodu</small></div></div>
         <div class="opt on" data-v="left"><span class="chk">✓</span><div>Lewy bok</div></div>
         <div class="opt on" data-v="right"><span class="chk">✓</span><div>Prawy bok</div></div>
-        <div class="opt on" data-v="gable"><span class="chk">✓</span><div>Okna szczytowe<small>trójkąty nad bokami</small></div></div>
+        <div class="opt on" data-v="gable"><span class="chk">✓</span><div>Okna szczytowe<small>konieczne przy systemie przesuwnym</small></div></div>
       </div>
-      <p class="info">Bezramowe tafle szkła bezpiecznego na cichych wózkach. Skrzydła składają się na bok – otwierasz taras na całą szerokość.</p>
       <div class="note" id="wallsOnlyNote" style="display:none">System przesuwny (zimny) zamyka istniejącą zabudowę – altanę, wiatę, zadaszenie. Podaj wymiar otworu w świetle: między słupami i pod belką. System dobieramy sam: do 3,1 m – 3 tory, od 3,1 m – 4 tory, od 4,3 m – 5 torów (tyle samo skrzydeł). Powyżej 6 m – kaskada otwierana na dwie strony (2 × 3–5 skrzydeł). Masz kilka otworów albo nietypowy kształt? Opisz je w ostatnim kroku.</div>
       <div class="note" id="roofOnlyNote" style="display:none">Wybrałeś samo zadaszenie – ściany możesz dobudować w każdej chwili. Jeśli chcesz zobaczyć wersję ze ścianami, <a onclick="setProd('full')">przełącz na zabudowę →</a></div>
       <div id="oslBox"><div class="gt" style="margin-top:18px">Osłony: roleta dachowa i screeny ZIP <small style="font-weight:500;color:var(--mid)">· silnik Somfy + pilot</small></div>
@@ -1482,21 +1481,21 @@ textarea.inp{min-height:90px;resize:vertical}
       </div>
       <div id="roofGlass"><div class="gt">Szkło dachu</div>
       <div class="opts" id="gRoof">
-        <div class="opt on" data-v="clear"><span class="sw" style="background:#dbe8ee"></span><div>Bezbarwne<small>w cenie</small></div></div>
-        <div class="opt" data-v="graf"><span class="sw" style="background:#4b5156"></span><div>Grafit<small>+80 zł/m²</small></div></div>
-        <div class="opt" data-v="milk"><span class="sw" style="background:#f4f4f2"></span><div>Mleczne<small>+80 zł/m²</small></div></div>
-        <div class="opt" data-v="bronze"><span class="sw" style="background:#8a6a4f"></span><div>Brąz<small>+80 zł/m²</small></div></div>
+        <div class="opt on" data-v="clear"><span class="sw" style="background:#dbe8ee"></span><div>Bezbarwne</div></div>
+        <div class="opt" data-v="graf"><span class="sw" style="background:#4b5156"></span><div>Grafit</div></div>
+        <div class="opt" data-v="milk"><span class="sw" style="background:#f4f4f2"></span><div>Mleczne</div></div>
+        <div class="opt" data-v="bronze"><span class="sw" style="background:#8a6a4f"></span><div>Brąz</div></div>
       </div></div>
       <div id="wallGlass"><div class="gt">Szkło ścian</div>
       <div class="opts" id="gWall">
-        <div class="opt on" data-v="clear"><span class="sw" style="background:#dbe8ee"></span><div>Bezbarwne<small>w cenie</small></div></div>
-        <div class="opt" data-v="graf"><span class="sw" style="background:#4b5156"></span><div>Grafit<small>+80 zł/m²</small></div></div>
-        <div class="opt" data-v="milk"><span class="sw" style="background:#f4f4f2"></span><div>Mleczne<small>+80 zł/m²</small></div></div>
-        <div class="opt" data-v="bronze"><span class="sw" style="background:#8a6a4f"></span><div>Brąz<small>+80 zł/m²</small></div></div>
+        <div class="opt on" data-v="clear"><span class="sw" style="background:#dbe8ee"></span><div>Bezbarwne</div></div>
+        <div class="opt" data-v="graf"><span class="sw" style="background:#4b5156"></span><div>Grafit</div></div>
+        <div class="opt" data-v="milk"><span class="sw" style="background:#f4f4f2"></span><div>Mleczne</div></div>
+        <div class="opt" data-v="bronze"><span class="sw" style="background:#8a6a4f"></span><div>Brąz</div></div>
       </div></div>
       <div class="gt">Dodatki</div>
       <div class="opts" id="extras">
-        <div class="opt full" data-v="led" id="ledOpt"><span class="chk">✓</span><div>Oświetlenie LED w profilu<small>ciepłe światło pod profilem przy ścianie domu · 500 zł + 150 zł/mb netto</small></div></div>
+        <div class="opt full" data-v="led" id="ledOpt"><span class="chk">✓</span><div>Oświetlenie LED w profilu<small>ciepłe światło pod profilem przy ścianie domu</small></div></div>
       </div>
       <div class="nav"><button class="btn line" onclick="go(2)">←</button><button class="btn" onclick="go(4)">Dalej: wyślij →</button></div>
     </div>
@@ -1633,18 +1632,14 @@ function render(){
   if(wo){document.getElementById('walls').style.display='none';document.getElementById('dimTxt').textContent=`${n2(S.w)} × ${n2(S.hf)} m`;document.getElementById('areaTxt').textContent=n2(S.w*S.hf)+' m²';}
   {const ge=document.querySelector('#walls [data-v=gable]'),g=gab();ge.style.display=S.prod==='full'?'':'none';
    const sideW=S.prod==='full'&&(S.walls.left||S.walls.right);ge.classList.toggle('on',!!(S.walls.gable||sideW));ge.classList.toggle('lock',sideW);
-   ge.querySelector('small').textContent=sideW?'konieczne przy zabudowanym boku – do nich mocujemy system':'trójkąty nad bokami';}
+   ge.querySelector('small').textContent='konieczne przy systemie przesuwnym';}
   document.getElementById('roofGlass').style.display=S.prod==='walls'?'none':'';
   document.getElementById('wallGlass').style.display=roofOnly?'none':'';
   document.getElementById('ledOpt').style.display=S.prod==='walls'?'none':'';
   {const wo=S.prod==='walls';['ver','zl','zr'].forEach(k=>document.querySelector('#osl [data-v='+k+']').style.display=wo?'none':'');
    document.querySelector('#osl [data-v=zf] div').firstChild.textContent=wo?'Screen ZIP na otworze altany':'Screen ZIP z przodu';
-   if(wo){const a=oslList(),sv=S.osl.zf;S.osl.zf=1;const b=oslList();S.osl.zf=sv;document.getElementById('pZf').textContent='tkanina w prowadnicach – słońce, wiatr, owady · '+(b[0].cat?'+ '+zl(b[0].cat*OSL_K*1.08)+' z montażem':'wycena indywidualna');}}
-  if(S.prod!=='walls'){const sv=S.osl;S.osl={ver:1,zf:1,zl:1,zr:1};const all=oslList();S.osl=sv;
-    const pr=k=>{const a=all.filter(o=>o.k===k);return a.some(o=>!o.cat)?'wycena indywidualna':'+ '+zl(a.reduce((s,o)=>s+o.cat,0)*OSL_K*1.08)+' z montażem'};
-    document.getElementById('pVer').textContent='markiza na szklanym dachu – cień i chłód latem · '+pr('ver');
-    document.getElementById('pZf').textContent='tkanina w prowadnicach – słońce, wiatr, owady · '+pr('zf');
-    document.getElementById('pZl').textContent=pr('zl');document.getElementById('pZr').textContent=pr('zr');}
+   document.getElementById('pZf').textContent=wo?'tkanina w prowadnicach – słońce, wiatr, owady':'tkanina w prowadnicach – słońce, wiatr, owady';}
+  document.getElementById('pVer').textContent='markiza na szklanym dachu – cień i chłód latem';
   document.getElementById('wallSub').textContent=S.prod==='walls'?'Przesuwka w otworze istniejącej zabudowy (altana, wiata) – wymiar w świetle.':'Wybierz, które strony zamykamy szkłem przesuwnym.';
   if(window.build)window.build();
 }
@@ -1991,7 +1986,7 @@ window.build=function(){
     if(S.osl.zf){const oM=new THREE.MeshStandardMaterial({color:new THREE.Color(S.ral),roughness:.45,metalness:.35}),ch=0.12,fh=(H-ch)*0.62,zz=Dg+0.11;
       const cas=rbox(W+0.06,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,zz);G.add(cas);
       [-1,1].forEach(q=>{const g=box(0.045,H-ch,0.055,oM);g.position.set(q*(W/2+0.008),fl+(H-ch)/2,zz);G.add(g)});
-      const f=new THREE.Mesh(new THREE.PlaneGeometry(W-0.04,fh),new THREE.MeshStandardMaterial({color:0x3e4042,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:.8,map:tech?null:TR('fabric',6,6),depthWrite:false}));f.position.set(0,top-ch-fh/2,zz);G.add(f);
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(W-0.04,fh),new THREE.MeshStandardMaterial({color:0x3e4042,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:.8,map:tech?null:TR('fabric',6,6),depthWrite:true}));f.renderOrder=5;f.position.set(0,top-ch-fh/2,zz);G.add(f);
       const b=rbox(W-0.02,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,zz);G.add(b);}
     relax(W,Dg,fl,0.25,false);
     if(tech){const f=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' m';
@@ -2048,7 +2043,7 @@ window.build=function(){
     const nl=Math.max(2,Math.round(W/1.6));for(let i=0;i<nl;i++){const x=-W/2+(i+.5)*W/nl,sl=new THREE.SpotLight(0xffb45e,7,6,1.2,.9,1.3);sl.position.set(x,yL-0.02,0.06);sl.target.position.set(x,y0,1.2);G.add(sl,sl.target);}}
   // ---- osłony Selt: roleta dachowa Veranda + Screen ZIP 120 (kaseta, prowadnice, tkanina, belka dolna) ----
   {const O=S.osl, oM=roofM;
-   const fabM=(c,op)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:false});return m};
+   const fabM=(c,op)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:true});return m};
    if(O.ver&&S.d<=5){
      const n=Math.ceil(W/4.5), mw=W/n, gy=kH+0.004, ext=0.78;            // prowadnice na krokwiach, tkanina rozwinięta w 78%
      const k0=0.12, k1=L-0.05, kl=k1-k0;
@@ -2056,7 +2051,7 @@ window.build=function(){
      for(let i=0;i<n;i++){const xc=-W/2+(i+.5)*mw;
        const cas=rbox(mw-0.01,0.135,0.16,0.035,oM);cas.position.set(xc,gy+0.07,0.1);roof.add(cas);
        [-1,1].forEach(q=>{const z=box(0.012,0.14,0.165,oM);z.position.set(xc+q*(mw/2-0.012),gy+0.07,0.1);roof.add(z)});   // boczki kasety
-       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.09,kl*ext),fabM(0x8c857b,.93));fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.045,k0+kl*ext/2);fab.receiveShadow=true;roof.add(fab);
+       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.09,kl*ext),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.045,k0+kl*ext/2);fab.receiveShadow=true;roof.add(fab);
        const bar=rbox(mw-0.07,0.035,0.07,0.01,oM);bar.position.set(xc,gy+0.045,k0+kl*ext);roof.add(bar);           // profil końcowy
      }
      for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.03,Math.min(W/2-0.03,-W/2+i*mw));
@@ -2068,7 +2063,7 @@ window.build=function(){
      const grp=new THREE.Group();
      const cas=rbox(len,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,0);grp.add(cas);
      [-1,1].forEach(q=>{const g=box(0.045,h-ch,0.055,oM);g.position.set(q*(len/2-0.0225),y0+(h-ch)/2,0);grp.add(g)});
-     const fh=(h-ch)*dz, f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.07,fh),zipM);f.position.set(0,top-ch-fh/2,0);grp.add(f);
+     const fh=(h-ch)*dz, f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.07,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);grp.add(f);
      const b=rbox(len-0.05,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,0);grp.add(b);
      place(grp);G.add(grp)};
    if(O.zf){const nP2=Math.max(2,Math.ceil(W/5)+1),bx=[...Array(nP2)].map((_,i)=>-W/2+0.05+i*(W-0.1)/(nP2-1));
