@@ -1741,6 +1741,10 @@ const cs=o=>{o.castShadow=o.receiveShadow=true;return o};
 const box=(w,h,d,m)=>cs(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m));
 function shapeOf(p,mirror){const s=new THREE.Shape();p.pts.forEach(([x,y],i)=>{const X=((mirror?p.w-x:x)-p.w/2)/1000,Y=y/1000;i?s.lineTo(X,Y):s.moveTo(X,Y)});return s}
 // profil wyciągnięty wzdłuż +Z (od 0 do len), przekrój wyśrodkowany w X, spód na Y=0
+// belka z rynną: komora rynny otwarta od góry (obrys z zaślepki + wycięcie kanału)
+(function(){const P=PR.belkaRynna.pts,i=P.findIndex(q=>Math.abs(q[0]-105)<0.2&&q[1]>100),j=P.findIndex(q=>Math.abs(q[0]-4.2)<0.2&&q[1]>90);
+  const U=[[102.6,107.4],[101.4,104.5],[101.4,34],[99,31.2],[10.5,31.2],[7.4,33.2],[5.6,40],[4.6,88]];
+  PR.belkaRynnaU={w:PR.belkaRynna.w,h:PR.belkaRynna.h,pts:[...P.slice(0,i+1),...U,...P.slice(j)]};})();
 function prof(p,len,mat,mirror){return cs(new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf(p,mirror),{depth:len,bevelEnabled:false,curveSegments:3}),mat))}
 // profil wzdłuż osi X (od x0 do x0+len); kształt X → −Z
 function profX(p,len,mat,mirror){const m=prof(p,len,mat,mirror);m.rotation.y=Math.PI/2;return m}
@@ -2004,11 +2008,11 @@ window.build=function(){
   relax(W,D,y0,0.12,false);
 
   // --- konstrukcja na profilach Salgat ---
-  const bW=PR.belkaRynna.w/1000,bH=PR.belkaRynna.h/1000, zB=D-bW/2, zP=D-0.13;   // belka z rynną (rynna na zewnątrz)
+  const bW=PR.belkaRynna.w/1000,bH=PR.belkaRynna.h/1000, zB=D-bW/2, zP=D-(S.osl.zf?0.19:0.13);   // belka z rynną (rynna na zewnątrz)
   // słupy (> 5 m → 3 słupy)
   const nP=Math.max(2,Math.ceil(W/5)+1), xs=[...Array(nP)].map((_,i)=>-W/2+0.05+i*(W-0.1)/(nP-1));
   xs.forEach(x=>{const p=postS(HF,roofM);p.position.set(Math.max(-W/2+0.04,Math.min(W/2-0.04,x)),y0,D-bW+0.146);  /* tył słupa w licu belki z rynną */G.add(p)});  // Słup 146 + maskownica (przodem do ogrodu)
-  const fb=profX(PR.belkaRynna,W,roofM);fb.position.set(-W/2,y0+HF,zB);G.add(fb);
+  const fb=profX(PR.belkaRynnaU,W,roofM);fb.position.set(-W/2,y0+HF,zB);G.add(fb);
   // zaślepki rynny (boki)
   [[-W/2-0.002,1],[W/2+0.002,1]].forEach(([x])=>{const c=cs(new THREE.Mesh(new THREE.ShapeGeometry(shapeOf(PR.belkaRynna,false)),roofM));c.rotation.y=Math.PI/2;c.position.set(x,y0+HF,zB);c.material.side=THREE.DoubleSide;G.add(c)});
   // przyścienny (wyższa strona przy ścianie)
@@ -2027,8 +2031,8 @@ window.build=function(){
   for(let i=0;i<nR-1;i++){const x0=rx(i),x1=rx(i+1);
     const g=new THREE.Mesh(new THREE.BoxGeometry(x1-x0-0.04,0.009,L-0.04),gm);g.position.set((x0+x1)/2,0.0215,L/2) /* szkło na stopce krokwi, na uszczelce podszybowej (instrukcja rys. P11/P13) */;roof.add(g);}
   // uszczelka EPDM między belką a szybą (wałek łączący, rys. P9)
-  {const zs=D-bW+0.035, ls=(zs-0.02)/Math.cos(ang), gk=cs(new THREE.Mesh(new THREE.BoxGeometry(W-0.04,0.034,0.045),new THREE.MeshStandardMaterial({color:0x141414,roughness:.9})));
-   gk.position.set(0,0.017-0.017,ls);roof.add(gk);}  // LED
+  {const zs=D-bW+0.035, ls=(zs-0.02)/Math.cos(ang), gk=cs(new THREE.Mesh(new THREE.BoxGeometry(W-0.04,0.03,0.045),new THREE.MeshStandardMaterial({color:0x141414,roughness:.9})));
+   gk.position.set(0,-0.004,ls);roof.add(gk);}  // LED
   if(S.led&&S.prod!=='walls'&&!tech){
     // LED w profilu naściennym: listwa pod profilem przy ścianie domu + ciepłe światło na ścianę i taras
     const yL=yA-0.035-0.006, zL=pw/2+0.004;
@@ -2041,36 +2045,43 @@ window.build=function(){
     const wash=new THREE.Mesh(new THREE.PlaneGeometry(W-0.1,1.9),glM(grad([[0,'rgba(255,160,60,.75)'],[.18,'rgba(255,165,70,.45)'],[.55,'rgba(255,170,80,.15)'],[1,'rgba(255,170,80,0)']]),false));wash.position.set(0,yL-0.95,0.013);G.add(wash);
     // światło na taras – tylko w dół
     const nl=Math.max(2,Math.round(W/1.6));for(let i=0;i<nl;i++){const x=-W/2+(i+.5)*W/nl,sl=new THREE.SpotLight(0xffb45e,7,6,1.2,.9,1.3);sl.position.set(x,yL-0.02,0.06);sl.target.position.set(x,y0,1.2);G.add(sl,sl.target);}}
-  // ---- osłony Selt: roleta dachowa Veranda + Screen ZIP 120 (kaseta, prowadnice, tkanina, belka dolna) ----
+  // ---- osłony Selt: Veranda (kaseta 206×146, prowadnica 35×50, belka dolna 102,7×77,4) i ZiiiP 120 (kaseta 126×126, prowadnica 31×62, belka 34×50) ----
   {const O=S.osl, oM=roofM;
-   const fabM=(c,op)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:true});return m};
+   const fabM=(c,op)=>new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:true});
+   const ex=(sh,len)=>cs(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:len,bevelEnabled:false,curveSegments:10}),oM));
+   const rr=(w,h,r)=>{const s=new THREE.Shape();s.moveTo(r,0);s.lineTo(w-r,0);s.quadraticCurveTo(w,0,w,r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(r,h);s.quadraticCurveTo(0,h,0,h-r);s.lineTo(0,r);s.quadraticCurveTo(0,0,r,0);return s};
    if(O.ver&&S.d<=5){
-     const n=Math.ceil(W/4.5), mw=W/n, gy=kH+0.004, ext=0.78;            // prowadnice na krokwiach, tkanina rozwinięta w 78%
-     const k0=0.12, k1=L-0.05, kl=k1-k0;
-     // kaseta przy ścianie domu (na dachu), zaokrąglona, w kolorze konstrukcji
-     for(let i=0;i<n;i++){const xc=-W/2+(i+.5)*mw;
-       const cas=rbox(mw-0.01,0.135,0.16,0.035,oM);cas.position.set(xc,gy+0.07,0.1);roof.add(cas);
-       [-1,1].forEach(q=>{const z=box(0.012,0.14,0.165,oM);z.position.set(xc+q*(mw/2-0.012),gy+0.07,0.1);roof.add(z)});   // boczki kasety
-       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.09,kl*ext),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.045,k0+kl*ext/2);fab.receiveShadow=true;roof.add(fab);
-       const bar=rbox(mw-0.07,0.035,0.07,0.01,oM);bar.position.set(xc,gy+0.045,k0+kl*ext);roof.add(bar);           // profil końcowy
-     }
-     for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.03,Math.min(W/2-0.03,-W/2+i*mw));
-       const g=box(0.05,0.055,k1-0.18,oM);g.position.set(x,gy+0.028,0.18+(k1-0.18)/2);roof.add(g);}             // prowadnice
+     // przekrój kasety (z = wzdłuż dachu od ściany, y = w górę), wg rysunku Selt
+     const cas=new THREE.Shape(),R=0.073;cas.moveTo(0.1885,0.004);cas.quadraticCurveTo(0.1885,0,0.184,0);cas.lineTo(R,0);
+     cas.absarc(R,R,R,-Math.PI/2,-Math.PI*1.58,true);cas.lineTo(0.204,0.05);cas.quadraticCurveTo(0.208,0.046,0.204,0.042);cas.lineTo(0.19,0.035);cas.lineTo(0.1885,0.004);
+     const bar=new THREE.Shape();bar.absellipse(0,0,0.0513,0.0387,0,Math.PI*2,false,0);
+     const n=Math.ceil(W/4.5), mw=W/n, gy=kH+0.004, ext=0.78, k0=0.05, cz=0.206, k1=L-0.05, kl=k1-k0-cz;
+     for(let i=0;i<n;i++){const x0=-W/2+i*mw, xc=x0+mw/2;
+       const c=ex(cas,mw-0.006);c.rotation.y=-Math.PI/2;c.position.set(x0+mw-0.003,gy,k0);roof.add(c);
+       const zE=k0+cz+kl*ext;
+       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.075,zE-k0-cz+0.02),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.042,(k0+cz-0.02+zE)/2);roof.add(fab);
+       const bb=ex(bar,mw-0.06);bb.rotation.y=-Math.PI/2;bb.position.set(x0+mw-0.03,gy+0.04,zE);roof.add(bb);}
+     const gs=rr(0.035,0.05,0.008);
+     for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.0175,Math.min(W/2-0.0175,-W/2+i*mw));
+       const g=ex(gs,k1-k0-cz);g.position.set(x-0.0175,gy,k0+cz);roof.add(g);}
    }
-   const zipM=fabM(0x3e4042,.8);
-   // ZIP: kaseta 120 na górze, prowadnice po bokach, tkanina opuszczona do 62% wysokości, belka dolna
-   const zip=(len,place,drop)=>{const top=y0+HF, h=HF, dz=drop||0.62, ch=0.12;
-     const grp=new THREE.Group();
-     const cas=rbox(len,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,0);grp.add(cas);
-     [-1,1].forEach(q=>{const g=box(0.045,h-ch,0.055,oM);g.position.set(q*(len/2-0.0225),y0+(h-ch)/2,0);grp.add(g)});
-     const fh=(h-ch)*dz, f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.07,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);grp.add(f);
-     const b=rbox(len-0.05,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,0);grp.add(b);
-     place(grp);G.add(grp)};
-   if(O.zf){const nP2=Math.max(2,Math.ceil(W/5)+1),bx=[...Array(nP2)].map((_,i)=>-W/2+0.05+i*(W-0.1)/(nP2-1));
-     for(let k=0;k<nP2-1;k++){const a=bx[k]-0.04,b=bx[k+1]+0.04;zip(b-a,g=>g.position.set((a+b)/2,0,D+0.065))}}
-   const sideZ=sx=>{const a=0.03,b=D-0.02,len=b-a;zip(len,g=>{g.rotation.y=Math.PI/2;g.position.set(sx,0,(a+b)/2)})};
-   if(O.zl)sideZ(-W/2-0.07);
-   if(O.zr)sideZ(W/2+0.07);
+   const zipM=fabM(0x3e4042,.8), cS=rr(0.126,0.126,0.006), gS=rr(0.031,0.062,0.004), bS=rr(0.034,0.05,0.012);
+   // ZIP w płaszczyźnie (u = wzdłuż, v = w górę), lico kasety: fz = środek głębokości; f(u,v,w) mapuje do świata
+   const zip=(len,top,bottom,put)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
+     const g=new THREE.Group();
+     const c=ex(cS,len);c.rotation.y=Math.PI/2;c.position.set(-len/2,top-ch,0.063);g.add(c);
+     [-1,1].forEach(q=>{const gd=ex(gS,h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031);g.add(gd)});
+     const f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.05,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);g.add(f);
+     const bb=ex(bS,len-0.066);bb.rotation.y=Math.PI/2;bb.position.set(-(len-0.066)/2,top-ch-fh-0.025,0.017);g.add(bb);
+     put(g);G.add(g)};
+   const postF=D-bW+0.158;                                         // lico słupa (z maskownicą)
+   if(O.zf)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.04,b=xs[k+1]-0.04;      // między słupami, w licu słupów, pod belką z rynną
+     zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,postF-0.063))}
+   const yFix=y0+HF+0.038;                                          // góra fixa okna szczytowego
+   const sideZ=q=>{const a=0.0,b=D-bW,len=b-a;                       // od ściany domu do słupa, na czole fixa
+     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.063),0,(a+b)/2)})};
+   if(O.zl)sideZ(-1);
+   if(O.zr)sideZ(1);
   }
   // ściany przesuwne + okna szczytowe
   {
