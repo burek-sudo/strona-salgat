@@ -1489,8 +1489,14 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="gt">Dodatki</div>
       <div class="opts" id="extras">
         <div class="opt full" data-v="led" id="ledOpt"><span class="chk">✓</span><div>Oświetlenie LED w profilu<small>ciepłe światło pod profilem przy ścianie domu · 500 zł + 150 zł/mb netto</small></div></div>
-        <div class="opt full" data-v="osl"><span class="chk">✓</span><div>Osłony Veranda / Screen<small>zawsze z silnikiem i pilotem – wycena indywidualna</small></div></div>
       </div>
+      <div id="oslBox"><div class="gt">Osłony z silnikiem Somfy i pilotem</div>
+      <div class="opts" id="osl">
+        <div class="opt full" data-v="ver"><span class="chk">✓</span><div>Roleta dachowa Veranda<small id="pVer">markiza na szklanym dachu – cień i chłód latem</small></div></div>
+        <div class="opt full" data-v="zf"><span class="chk">✓</span><div>Screen ZIP z przodu<small id="pZf">tkanina w prowadnicach – osłania od słońca, wiatru i owadów</small></div></div>
+        <div class="opt" data-v="zl"><span class="chk">✓</span><div>ZIP lewy bok<small id="pZl"></small></div></div>
+        <div class="opt" data-v="zr"><span class="chk">✓</span><div>ZIP prawy bok<small id="pZr"></small></div></div>
+      </div></div>
       <div class="nav"><button class="btn line" onclick="go(2)">←</button><button class="btn" onclick="go(4)">Dalej: wyślij →</button></div>
     </div>
 
@@ -1544,13 +1550,30 @@ textarea.inp{min-height:90px;resize:vertical}
 
 <script>
 // ---------------- stan i ceny (netto, z montażem – cennik Salgat) ----------------
-const S={prod:'full',w:5,d:3.5,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:0,odd:0,view:'render'};
+const S={prod:'full',w:5,d:3.5,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:{ver:0,zf:0,zl:0,zr:0},odd:0,view:'render'};
 const GN={clear:'bezbarwne',graf:'grafit',milk:'mleczne',bronze:'brąz'};
 const PN={full:'Zabudowa tarasu',roof:'Zadaszenie tarasu',walls:'Same ściany przesuwne'};
 const HW=()=>S.hf+0.45;
 const n1=v=>v.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
 const n2=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:2});
 const zl=v=>(Math.round(v/10)*10).toLocaleString('pl-PL')+' zł';
+// osłony Selt: cena katalogowa (z silnikiem Somfy i pilotem) × 1,2 – cennik Selt 20260914
+const VER={c:[1250,1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500],r:[1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,4750,5000],p:[[2345,2580,2815,3050,3285,3520,3755,3990,4225,4460,4695,4930,5165,5400],[2460,2700,2945,3185,3430,3675,3920,4160,4405,4650,4890,5135,5380,5625],[2535,2790,3040,3295,3545,3795,4050,4300,4550,4805,5055,5305,5560,5810],[2620,2880,3140,3400,3660,3920,4180,4440,4700,4960,5220,5480,5740,6000],[2700,2965,3235,3500,3770,4040,4310,4580,4845,5115,5385,5655,5920,6190],[2810,3085,3365,3640,3915,4195,4470,4750,5025,5305,5580,5855,6135,6410],[2890,3175,3460,3745,4030,4315,4600,4890,5170,5460,5745,6030,6315,6600],[2970,3265,3555,3850,4145,4440,4730,5025,5320,5615,5910,6200,6495,6790],[3055,3355,3655,3955,4255,4560,4860,5165,5465,5770,6070,6370,6675,6975],[0,0,0,4095,4405,4715,5025,5335,5645,5960,6265,6580,6890,7200],[0,0,0,4195,4515,4835,5155,5475,5795,6110,6430,6750,7070,7390],[0,0,0,4305,4630,4960,5285,5610,5940,6265,6595,6925,7250,7580],[0,0,0,4410,4745,5080,5415,5750,6085,6425,6760,7095,7430,7770],[0,0,0,4545,4890,5235,5580,5925,6265,6610,6955,7300,7645,7990],[0,0,0,0,5005,5360,5710,6060,6415,6765,7120,7470,7825,8175]]};
+const ZIP={c:[100,125,150,175,200,225,250,275,300,325,350,375,400,425,450,475,500,525,550,575,600,625,650,675,700],r:[100,125,150,175,200,225,250,275,300,325,350,375,400],p:[[1320,1455,1590,1725,1860,1995,2130,2270,2400,2540,2675,2810,2945,3695,3855,4015,4180,5755,5995,6230,6470,6705,6945,7180,7420],[1450,1595,1740,1885,2030,2175,2320,2465,2610,2760,2900,3050,3195,4000,4175,4345,4520,6050,6300,6545,6790,7040,7285,7530,7780],[1580,1735,1890,2045,2200,2355,2510,2665,2820,2975,3130,3285,3440,4310,4495,4685,4870,6345,6600,6855,7115,7370,7625,7880,8140],[1725,1890,2055,2220,2385,2550,2715,2880,3045,3210,3370,3535,3700,4635,4835,5030,5230,6655,6920,7185,7450,7715,7985,8250,8515],[1855,2030,2205,2380,2555,2730,2900,3075,3250,3425,3600,3775,3950,4940,5155,5360,5570,6955,7230,7505,7780,8060,8335,8610,8885],[1985,2170,2355,2540,2725,2910,3090,3275,3460,3640,3825,4010,4195,5250,5470,5690,5910,7245,7530,7815,8105,8390,8675,8960,9245],[2120,2310,2505,2700,2895,3085,3280,3475,3670,3860,4055,4250,4445,5560,5790,6025,6255,7540,7835,8130,8425,8720,9015,9310,9605],[2265,2465,2670,2875,3075,3280,3485,3685,3890,4095,4295,4500,4705,5885,6130,6370,6615,7850,8150,8455,8760,9065,9370,9675,9980],[2395,2605,2820,3035,3245,3460,3670,3885,4100,4310,4525,4735,4950,6190,6445,6705,6960,8140,8455,8770,9085,9400,9710,10025,10340],[2525,2750,2970,3195,3415,3640,3860,4085,4305,4530,4750,4975,5195,6495,6760,7030,7295,8435,8760,9080,9405,9730,10055,10375,10700],[2655,2890,3120,3355,3585,3820,4050,4285,4515,4745,4980,5210,5445,6805,7085,7365,7640,8735,9070,9405,9735,10070,10405,10740,11070],[2800,3045,3285,3530,3770,4010,4255,4495,4735,4980,5220,5465,5705,7130,7420,7715,8000,9045,9385,9730,10075,10420,10760,11105,11450],[2930,3185,3435,3685,3940,4190,4445,4695,4945,5195,5445,5700,5950,7440,7740,8045,8345,9335,9690,10040,10395,10750,11100,11455,11805]]};
+const OSL_K=1.2;
+function selt(T,wmm,hmm){let ci=T.c.findIndex(c=>c>=wmm-1),ri=T.r.findIndex(r=>r>=hmm-1);if(ri<0||ci<0)return 0;
+  if(T===VER){ri=T.r.findIndex(r=>r>=hmm-1);} while(ci<T.c.length&&!T.p[ri][ci])ci++;return ci<T.c.length?T.p[ri][ci]:0}
+function oslList(){const L=[];if(S.prod==='walls')return L;
+  const wy=Math.max(1500,S.d*1000);
+  if(S.osl.ver){const n=Math.ceil(S.w/4.5),c=selt(VER,S.w*1000/n,wy);L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n>1?n+' moduły':''} ${n1(S.w)} × ${n1(S.d)} m`.replace('  ',' '),cat:c?n*(c+1533):0});}
+  const zip=(k,txt,w,h)=>{const c=selt(ZIP,w*100,h*100);L.push({k,m:1,txt,cat:c?c+(w>5?1358:1074):0})};
+  const hz=S.hf, nP=Math.max(2,Math.ceil(S.w/5)+1), bay=S.w/(nP-1);
+  if(S.osl.zf)for(let i=0;i<nP-1;i++)zip('zf',`Screen ZIP front${nP>2?' '+(i+1)+'/'+(nP-1):''} ${n2(bay)} × ${n2(hz)} m`,bay,hz);
+  if(S.osl.zl)zip('zl',`Screen ZIP lewy bok ${n2(S.d-0.15)} × ${n2(hz)} m`,S.d-0.15,hz);
+  if(S.osl.zr)zip('zr',`Screen ZIP prawy bok ${n2(S.d-0.15)} × ${n2(hz)} m`,S.d-0.15,hz);
+  const mot=L.reduce((s,o)=>s+o.m,0);
+  if(mot)L.push({k:'pil',m:0,txt:mot>1?`Pilot Somfy Situo 5 RTS${mot>5?' × '+Math.ceil(mot/5):''}`:'Pilot Somfy Situo 1 RTS',cat:mot>1?379*Math.ceil(mot/5):214});
+  return L}
 function calc(){
   const rows=[],A=S.w*S.d;
   if(S.prod!=='walls'){
@@ -1571,14 +1594,15 @@ function calc(){
     if(S.walls.gable&&S.prod==='full')rows.push(['Okna szczytowe (komplet)',3200]);
   }
   if(S.led&&S.prod!=='walls')rows.push([`Oświetlenie LED (${n1(S.w)} mb)`,500+S.w*150]);
+  const ind=[];oslList().forEach(o=>{if(o.cat)rows.push([o.txt,o.cat*OSL_K]);else ind.push(o.txt)});
   const net=rows.reduce((s,r)=>s+r[1],0);
-  return{rows,net,br:net*1.08};
+  return{rows,net,br:net*1.08,ind};
 }
 function estHTML(){
   const {rows,net,br}=calc();
   return `<div class="k">Cena orientacyjna z montażem</div>
   <div class="big">od ${zl(br)}</div><div class="net">${zl(net)} netto + VAT 8%</div>
-  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${S.osl?'<tr><td>Osłony Veranda / Screen z automatyką</td><td>indywidualnie</td></tr>':''}</table>
+  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${calc().ind.map(x=>`<tr><td>${x}</td><td>indywidualnie</td></tr>`).join('')}</table>
   <p class="foot">${PN[S.prod]} · pomiar, materiał, malowanie w dowolnym RAL, transport i montaż w cenie. Cena brutto z VAT 8% dla budynków mieszkalnych. Wiążącą cenę podajemy po pomiarze.</p>
   <button type="button" class="btn line pdfb" onclick="pdfViz()">Pobierz PDF z wizualizacją</button>`;
 }
@@ -1605,6 +1629,12 @@ function render(){
   document.getElementById('roofGlass').style.display=S.prod==='walls'?'none':'';
   document.getElementById('wallGlass').style.display=roofOnly?'none':'';
   document.getElementById('ledOpt').style.display=S.prod==='walls'?'none':'';
+  document.getElementById('oslBox').style.display=S.prod==='walls'?'none':'';
+  if(S.prod!=='walls'){const sv=S.osl;S.osl={ver:1,zf:1,zl:1,zr:1};const all=oslList();S.osl=sv;
+    const pr=k=>{const a=all.filter(o=>o.k===k);return a.some(o=>!o.cat)?'wycena indywidualna':'+ '+zl(a.reduce((s,o)=>s+o.cat,0)*OSL_K*1.08)+' z montażem'};
+    document.getElementById('pVer').textContent='markiza na szklanym dachu – cień i chłód latem · '+pr('ver');
+    document.getElementById('pZf').textContent='tkanina w prowadnicach – słońce, wiatr, owady · '+pr('zf');
+    document.getElementById('pZl').textContent=pr('zl');document.getElementById('pZr').textContent=pr('zr');}
   document.getElementById('wallSub').textContent=S.prod==='walls'?'Przesuwka w otworze istniejącej zabudowy (altana, wiata) – wymiar w świetle.':'Wybierz, które strony zamykamy szkłem przesuwnym.';
   if(window.build)window.build();
 }
@@ -1628,6 +1658,7 @@ single('ral',o=>{S.ral=o.dataset.v;S.ralN=o.dataset.n});
 single('gRoof',o=>S.gRoof=o.dataset.v);
 single('gWall',o=>S.gWall=o.dataset.v);
 document.querySelectorAll('#walls .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S.walls[o.dataset.v]=o.classList.contains('on')?1:0;render()});
+document.querySelectorAll('#osl .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S.osl[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('#extras .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.view=b.dataset.m;render()});
 function closeM(){document.getElementById('intro').classList.add('hide')}
@@ -1646,7 +1677,7 @@ function summary(){
   if(S.prod==='walls')t+=` · szkło: ${GN[S.gWall]}`;
   else if(S.prod!=='roof'){const w=[['front','front'],['left','lewy bok'],['right','prawy bok']].filter(x=>S.walls[x[0]]).map(x=>x[1]);
     t+=`\nŚciany przesuwne: ${w.join(', ')||'brak'} · szkło: ${GN[S.gWall]}${S.walls.gable&&S.prod==='full'?' · okna szczytowe':''}`}
-  const ex=[];if(S.led&&S.prod!=='walls')ex.push('LED');if(S.osl)ex.push('osłony Veranda/Screen');
+  const ex=[];if(S.led&&S.prod!=='walls')ex.push('LED');{const o=S.osl;if(S.prod!=='walls'){if(o.ver)ex.push('roleta Veranda');const z=[o.zf&&'front',o.zl&&'lewy bok',o.zr&&'prawy bok'].filter(Boolean);if(z.length)ex.push('ZIP: '+z.join(', '))}}
   if(ex.length)t+=`\nDodatki: ${ex.join(', ')}`;
   return t+`\nCena orientacyjna: od ${zl(br)} brutto (${zl(net)} netto)`;
 }
@@ -1667,7 +1698,7 @@ function pdfViz(){
   <div class="top"><b>SALGAT</b><span>Wizualizacja z konfiguratora · ${d}</span></div>
   <h1>${PN[S.prod]}</h1><div class="op">${opis}</div>
   ${img?`<img src="${img}">`:''}
-  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${S.osl?'<tr><td>Osłony Veranda / Screen z automatyką</td><td>indywidualnie</td></tr>':''}
+  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${calc().ind.map(x=>`<tr><td>${x}</td><td>indywidualnie</td></tr>`).join('')}
   <tr class="sum"><td>Cena orientacyjna brutto (VAT 8%)</td><td>od ${zl(br)}</td></tr><tr><td>netto</td><td>${zl(net)}</td></tr></table>
   <p class="foot">W cenie: pomiar, materiał, szkło bezpieczne, malowanie w wybranym RAL, transport i montaż. VAT 8% dotyczy zabudów przy budynkach mieszkalnych. Wizualizacja poglądowa – wiążącą cenę podajemy na piśmie po bezpłatnym pomiarze.</p>
   <div class="kon"><b>Salgat</b> · ul. Przyjaźni 69, 43-180 Orzesze · tel. 723 128 045 (Marcin) · 603 430 555 (Błażej) · salgat.pl<br>Showroom Salgat Studio: Home Concept, al. Roździeńskiego 191, Katowice</div>
@@ -1991,6 +2022,37 @@ window.build=function(){
     const led=new THREE.Mesh(new THREE.BoxGeometry(W-0.16,0.008,0.024),new THREE.MeshBasicMaterial({color:0xffe2b0}));led.position.set(0,yA-0.035-0.004,pw/2+0.005);G.add(led);
     const glow=new THREE.Mesh(new THREE.PlaneGeometry(W-0.16,0.9),new THREE.MeshBasicMaterial({color:0xffc47a,transparent:true,opacity:.16,depthWrite:false}));glow.position.set(0,yA-0.035-0.45,0.006);G.add(glow);
     const nl=Math.max(2,Math.round(W/1.6));for(let i=0;i<nl;i++){const pl=new THREE.PointLight(0xffc77a,2.4,4.5,1.6);pl.position.set(-W/2+(i+.5)*W/nl,yA-0.12,0.25);G.add(pl);}}
+  // ---- osłony Selt: roleta dachowa Veranda + Screen ZIP 120 (kaseta, prowadnice, tkanina, belka dolna) ----
+  {const O=S.osl, oM=roofM;
+   const fabM=(c,op)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:false});return m};
+   if(O.ver&&S.d<=5){
+     const n=Math.ceil(W/4.5), mw=W/n, gy=kH+0.004, ext=0.78;            // prowadnice na krokwiach, tkanina rozwinięta w 78%
+     const k0=0.12, k1=L-0.05, kl=k1-k0;
+     // kaseta przy ścianie domu (na dachu), zaokrąglona, w kolorze konstrukcji
+     for(let i=0;i<n;i++){const xc=-W/2+(i+.5)*mw;
+       const cas=rbox(mw-0.01,0.135,0.16,0.035,oM);cas.position.set(xc,gy+0.07,0.1);roof.add(cas);
+       [-1,1].forEach(q=>{const z=box(0.012,0.14,0.165,oM);z.position.set(xc+q*(mw/2-0.012),gy+0.07,0.1);roof.add(z)});   // boczki kasety
+       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.09,kl*ext),fabM(0x8c857b,.93));fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.045,k0+kl*ext/2);fab.receiveShadow=true;roof.add(fab);
+       const bar=rbox(mw-0.07,0.035,0.07,0.01,oM);bar.position.set(xc,gy+0.045,k0+kl*ext);roof.add(bar);           // profil końcowy
+     }
+     for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.03,Math.min(W/2-0.03,-W/2+i*mw));
+       const g=box(0.05,0.055,k1-0.18,oM);g.position.set(x,gy+0.028,0.18+(k1-0.18)/2);roof.add(g);}             // prowadnice
+   }
+   const zipM=fabM(0x3e4042,.8);
+   // ZIP: kaseta 120 na górze, prowadnice po bokach, tkanina opuszczona do 62% wysokości, belka dolna
+   const zip=(len,place,drop)=>{const top=y0+HF, h=HF, dz=drop||0.62, ch=0.12;
+     const grp=new THREE.Group();
+     const cas=rbox(len,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,0);grp.add(cas);
+     [-1,1].forEach(q=>{const g=box(0.045,h-ch,0.055,oM);g.position.set(q*(len/2-0.0225),y0+(h-ch)/2,0);grp.add(g)});
+     const fh=(h-ch)*dz, f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.07,fh),zipM);f.position.set(0,top-ch-fh/2,0);grp.add(f);
+     const b=rbox(len-0.05,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,0);grp.add(b);
+     place(grp);G.add(grp)};
+   if(O.zf){const nP2=Math.max(2,Math.ceil(W/5)+1),bx=[...Array(nP2)].map((_,i)=>-W/2+0.05+i*(W-0.1)/(nP2-1));
+     for(let k=0;k<nP2-1;k++){const a=bx[k]-0.04,b=bx[k+1]+0.04;zip(b-a,g=>g.position.set((a+b)/2,0,D+0.065))}}
+   const sideZ=sx=>{const a=0.03,b=D-0.02,len=b-a;zip(len,g=>{g.rotation.y=Math.PI/2;g.position.set(sx,0,(a+b)/2)})};
+   if(O.zl)sideZ(-W/2-0.07);
+   if(O.zr)sideZ(W/2+0.07);
+  }
   // ściany przesuwne
   if(S.prod!=='roof'){
     const wg=tech?glassM('clear'):glassM(S.gWall);
