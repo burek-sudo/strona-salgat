@@ -2,14 +2,18 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Salgat – zabudowy i zadaszenia tarasów z aluminium i szkła</title>
 <meta name="description" content="Producent konstrukcji aluminiowo-szklanych: zabudowy i zadaszenia tarasów, pergole, systemy przesuwne, osłony Screen i Veranda. Pomiar, produkcja, montaż – w jednej cenie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="img/narozna-m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/narozna.webp" media="(min-width:761px)" fetchpriority="high">
 <style>
+img{height:auto}
 :root{
   --graf:#24282c; --graf2:#3b4248; --mid:#6b7278; --line:#e4ded6;
   --cu:#b8732f; --cu-d:#9a5e24; --cu-l:#f0c493;
@@ -489,7 +493,17 @@ footer a:hover{color:var(--cu-l)}
 <!-- HERO -->
 <section class="hero">
   <div class="hero-card">
-    <video autoplay muted loop playsinline preload="auto" poster="img/narozna.webp" aria-hidden="true"><source src="img/salgat-film.mp4" type="video/mp4"></video>
+    <video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <script>
+    // telefon: mniejszy film i zdjecie; film startuje dopiero po wczytaniu strony
+    (function(){var v=document.getElementById('hv'),tel=matchMedia('(max-width:760px)').matches;
+      v.poster=tel?'img/narozna-m.webp':'img/narozna.webp';
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      v.addEventListener('error',function(){if(v.src.indexOf('-m.mp4')>0){v.src='img/salgat-film.mp4';v.play()}},true);
+      function start(){v.src=tel?'img/salgat-film-m.mp4':'img/salgat-film.mp4';v.preload='auto';var p=v.play();if(p)p.catch(function(){})}
+      if(document.readyState==='complete')setTimeout(start,200);else addEventListener('load',function(){setTimeout(start,200)});
+    })();
+    </script>
     <div class="grade"></div>
 
     <div class="hero-in">
@@ -516,14 +530,14 @@ footer a:hover{color:var(--cu-l)}
   <div class="wrap">
     <div class="news-card rv">
       <div class="ph slides" aria-label="Wizualizacje showroomu Salgat Studio">
-        <img class="on" src="img/studio-1.webp" alt="Salgat Studio – wizualizacja showroomu w Home Concept Katowice">
-        <img src="img/studio-2.webp" alt="Salgat Studio – zabudowy tarasowe w showroomie" loading="lazy">
-        <img src="img/studio-3.webp" alt="Salgat Studio – strefa z kominkiem i pergolą" loading="lazy">
-        <img src="img/studio-4.webp" alt="Salgat Studio – zabudowa szklana z jadalnią" loading="lazy">
-        <img src="img/studio-5.webp" alt="Salgat Studio – pergola z oświetleniem LED" loading="lazy">
-        <img src="img/studio-6.webp" alt="Salgat Studio – ogród zimowy" loading="lazy">
-        <img src="img/studio-7.webp" alt="Salgat Studio – przejście między ekspozycjami" loading="lazy">
-        <img src="img/studio-8.webp" alt="Salgat Studio – szklane ściany z logo Salgat" loading="lazy">
+        <img class="on" src="img/studio-1.webp" srcset="img/studio-1-m.webp 900w, img/studio-1.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1400" height="788" alt="Salgat Studio – wizualizacja showroomu w Home Concept Katowice">
+        <img src="img/studio-2.webp" srcset="img/studio-2-m.webp 900w, img/studio-2.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – zabudowy tarasowe w showroomie" loading="lazy">
+        <img src="img/studio-3.webp" srcset="img/studio-3-m.webp 900w, img/studio-3.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – strefa z kominkiem i pergolą" loading="lazy">
+        <img src="img/studio-4.webp" srcset="img/studio-4-m.webp 900w, img/studio-4.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – zabudowa szklana z jadalnią" loading="lazy">
+        <img src="img/studio-5.webp" srcset="img/studio-5-m.webp 900w, img/studio-5.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – pergola z oświetleniem LED" loading="lazy">
+        <img src="img/studio-6.webp" srcset="img/studio-6-m.webp 900w, img/studio-6.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – ogród zimowy" loading="lazy">
+        <img src="img/studio-7.webp" srcset="img/studio-7-m.webp 900w, img/studio-7.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – przejście między ekspozycjami" loading="lazy">
+        <img src="img/studio-8.webp" srcset="img/studio-8-m.webp 900w, img/studio-8.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="1400" height="788" alt="Salgat Studio – szklane ściany z logo Salgat" loading="lazy">
         <button class="sl-prev" aria-label="Poprzednie zdjęcie">‹</button><button class="sl-next" aria-label="Następne zdjęcie">›</button>
         <div class="sl-dots"></div>
         </div>
@@ -553,23 +567,23 @@ footer a:hover{color:var(--cu-l)}
     </div>
     <div class="grid6">
       <a href="#kontakt" class="card big rv">
-        <div class="ph"><img src="img/top-zabudowa-kadr.webp" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
+        <div class="ph"><img src="img/top-zabudowa-kadr.webp" loading="lazy" decoding="async" width="740" height="555" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
         <div class="tx"><h3>Zabudowy tarasów i ogrody zimowe</h3><p>Szklany dach i przesuwne ściany chronią taras przed deszczem, wiatrem i chłodem. Szkło laminowane i hartowane, solidna aluminiowa konstrukcja. Sprawdzi się przy domu, a także jako ogródek kawiarni czy restauracji.</p><span class="more">Zapytaj o wycenę <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-dom.webp" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
+        <div class="ph"><img src="img/top-dom.webp" srcset="img/top-dom-m.webp 900w, img/top-dom.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
         <div class="tx"><h3>Zadaszenia tarasów</h3><p>Chronią meble i sprzęt ogrodowy, a konstrukcja nie wymaga konserwacji. Taras staje się przedłużeniem salonu.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-pergola-kadr.webp" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
+        <div class="ph"><img src="img/top-pergola-kadr.webp" loading="lazy" decoding="async" width="600" height="448" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
         <div class="tx"><h3>Pergole</h3><p>Obrotowe lamele sterowane pilotem regulują ilość światła i przepływ powietrza. Woda spływa systemem ukrytym w profilach nośnych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-przesuwne.webp" alt="Bezramowe szklane ściany przesuwne"></div>
+        <div class="ph"><img src="img/top-przesuwne.webp" srcset="img/top-przesuwne-m.webp 900w, img/top-przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1067" alt="Bezramowe szklane ściany przesuwne"></div>
         <div class="tx"><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła są prawie niewidoczne, więc z zamkniętego tarasu dalej widać cały ogród. Montujemy je pod zadaszeniem, pod pergolą, w altanach i na opaskach betonowych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/screen.webp" alt="Osłony boczne Screen"></div>
+        <div class="ph"><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Osłony boczne Screen"></div>
         <div class="tx"><h3>Screen i Veranda</h3><p>Veranda osłania szklany dach, Screen pionowe ściany. Zawsze z silnikiem i pilotem w standardzie.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
     </div>
@@ -583,7 +597,7 @@ footer a:hover{color:var(--cu-l)}
       <h2>Co jest w cenie</h2>
       <p class="lead">Nasza oferta to gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co naprawdę jest w środku.</p>
       <div class="pk-sys">
-        <img src="img/cena-zabudowa.webp" alt="Zabudowa tarasu Salgat – zadaszenie ze ścianami szklanymi i oświetleniem LED" loading="lazy">
+        <img src="img/cena-zabudowa.webp" srcset="img/cena-zabudowa-m.webp 900w, img/cena-zabudowa.webp 996w" sizes="(max-width:760px) 100vw, 60vw" decoding="async" width="996" height="746" alt="Zabudowa tarasu Salgat – zadaszenie ze ścianami szklanymi i oświetleniem LED" loading="lazy">
       </div>
     </div>
     <div class="list rv">
@@ -606,7 +620,7 @@ footer a:hover{color:var(--cu-l)}
         <p class="lead">Ustaw wymiary, kolor i szkło – model 3D i cena z montażem zmieniają się na bieżąco.</p>
         <span class="btn btn-cu">Przejdź do konfiguratora <span class="arrow">→</span></span>
       </div>
-      <img src="img/top-led-kadr.webp" alt="Zadaszenie tarasu z oświetleniem LED wieczorem" style="object-position:45% 50%">
+      <img src="img/top-led-kadr.webp" srcset="img/top-led-kadr-m.webp 900w, img/top-led-kadr.webp 980w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="980" height="780" alt="Zadaszenie tarasu z oświetleniem LED wieczorem" style="object-position:45% 50%">
     </a>
   </div>
 </section>
@@ -619,16 +633,16 @@ footer a:hover{color:var(--cu-l)}
       <a href="#kontakt" class="btn btn-line">Chcę podobną <span class="arrow">→</span></a>
     </div>
     <div class="gal rv">
-      <figure class="g1"><img src="img/narozna.webp" alt="Zabudowa tarasu narożna" style="object-position:40% 60%"><figcaption>Zabudowa narożna</figcaption></figure>
-      <figure class="g2"><img src="img/zachod.webp" alt="Zabudowa tarasu o zachodzie słońca" style="object-position:50% 55%"><figcaption>Zabudowa z oknem szczytowym</figcaption></figure>
-      <figure><img src="img/led.webp" alt="Zadaszenie z oświetleniem LED"><figcaption>Zadaszenie + LED</figcaption></figure>
-      <figure><img src="img/noc.webp" alt="Zadaszenie wieczorem"><figcaption>Zadaszenie wieczorem</figcaption></figure>
-      <figure class="g5"><img src="img/top-gastro.webp" alt="Zadaszenie ogródka restauracyjnego"><figcaption>Ogródek restauracyjny</figcaption></figure>
-      <figure><img src="img/przesuwne.webp" alt="Ściany przesuwne"><figcaption>Ściany przesuwne</figcaption></figure>
-      <figure><img src="img/top-pergola.webp" alt="Pergola lamelowa przy domu" style="object-position:22% 50%"><figcaption>Pergola lamelowa</figcaption></figure>
-      <figure class="g5"><img src="img/wieniec-wieczor.webp" alt="Szklane zadaszenie w wieńcu wieczorem" style="object-position:50% 40%"><figcaption>Zadaszenie w wieńcu</figcaption></figure>
-      <figure><img src="img/drewno.webp" alt="Zabudowa w drewnie"><figcaption>Zabudowa z drewnem</figcaption></figure>
-      <figure><img src="img/screen.webp" alt="Zabudowa z osłoną Screen"><figcaption>Zabudowa + Screen</figcaption></figure>
+      <figure class="g1"><img src="img/narozna.webp" srcset="img/narozna-m.webp 900w, img/narozna.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zabudowa tarasu narożna" style="object-position:40% 60%"><figcaption>Zabudowa narożna</figcaption></figure>
+      <figure class="g2"><img src="img/zachod.webp" srcset="img/zachod-m.webp 900w, img/zachod.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zabudowa tarasu o zachodzie słońca" style="object-position:50% 55%"><figcaption>Zabudowa z oknem szczytowym</figcaption></figure>
+      <figure><img src="img/led.webp" srcset="img/led-m.webp 900w, img/led.webp 1412w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1412" height="1059" alt="Zadaszenie z oświetleniem LED"><figcaption>Zadaszenie + LED</figcaption></figure>
+      <figure><img src="img/noc.webp" srcset="img/noc-m.webp 900w, img/noc.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie wieczorem"><figcaption>Zadaszenie wieczorem</figcaption></figure>
+      <figure class="g5"><img src="img/top-gastro.webp" srcset="img/top-gastro-m.webp 900w, img/top-gastro.webp 1536w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1536" height="1024" alt="Zadaszenie ogródka restauracyjnego"><figcaption>Ogródek restauracyjny</figcaption></figure>
+      <figure><img src="img/przesuwne.webp" srcset="img/przesuwne-m.webp 900w, img/przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1204" alt="Ściany przesuwne"><figcaption>Ściany przesuwne</figcaption></figure>
+      <figure><img src="img/top-pergola.webp" loading="lazy" decoding="async" width="796" height="448" alt="Pergola lamelowa przy domu" style="object-position:22% 50%"><figcaption>Pergola lamelowa</figcaption></figure>
+      <figure class="g5"><img src="img/wieniec-wieczor.webp" srcset="img/wieniec-wieczor-m.webp 900w, img/wieniec-wieczor.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="860" alt="Szklane zadaszenie w wieńcu wieczorem" style="object-position:50% 40%"><figcaption>Zadaszenie w wieńcu</figcaption></figure>
+      <figure><img src="img/drewno.webp" srcset="img/drewno-m.webp 900w, img/drewno.webp 1564w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1564" height="1173" alt="Zabudowa w drewnie"><figcaption>Zabudowa z drewnem</figcaption></figure>
+      <figure><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Zabudowa z osłoną Screen"><figcaption>Zabudowa + Screen</figcaption></figure>
     </div>
   </div>
 </section>
