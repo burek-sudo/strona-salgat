@@ -2061,16 +2061,22 @@ window.build=function(){
        const zE=k0+cz+kl*ext;
        const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.075,zE-k0-cz+0.02),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.042,(k0+cz-0.02+zE)/2);roof.add(fab);
        const bb=ex(bar,mw-0.06);bb.rotation.y=-Math.PI/2;bb.position.set(x0+mw-0.03,gy+0.04,zE);roof.add(bb);}
-     const gs=rr(0.035,0.05,0.008);
+     // prowadnica pojedyncza 35×50 (profil C z rowkiem na tkaninę), w środku – podwójna (rowki z obu stron)
+     const vG=(L_,R_)=>{const s=new THREE.Shape(),m=v=>v/1000,W_=35,H=50;
+       s.moveTo(m(5),0);s.lineTo(m(W_-5),0);s.quadraticCurveTo(m(W_),0,m(W_),m(5));
+       if(R_){s.lineTo(m(W_),m(9));s.quadraticCurveTo(m(W_),m(12),m(W_-3),m(12));s.lineTo(m(W_-9),m(12));s.lineTo(m(W_-9),m(37));s.lineTo(m(W_-3),m(37));s.quadraticCurveTo(m(W_),m(37),m(W_),m(40));}
+       s.lineTo(m(W_),m(H-7));s.quadraticCurveTo(m(W_),m(H),m(W_-7),m(H));s.lineTo(m(7),m(H));s.quadraticCurveTo(0,m(H),0,m(H-7));
+       if(L_){s.lineTo(0,m(40));s.quadraticCurveTo(0,m(37),m(3),m(37));s.lineTo(m(9),m(37));s.lineTo(m(9),m(12));s.lineTo(m(3),m(12));s.quadraticCurveTo(0,m(12),0,m(9));}
+       s.lineTo(0,m(5));s.quadraticCurveTo(0,0,m(5),0);return s};
      for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.0175,Math.min(W/2-0.0175,-W/2+i*mw));
-       const g=ex(gs,k1-k0-cz);g.position.set(x-0.0175,gy,k0+cz);roof.add(g);}
+       const g=ex(vG(i>0,i<n),k1-k0-cz);g.position.set(x-0.0175,gy,k0+cz);roof.add(g);}
    }
    const zipM=fabM(0x3e4042,.8), cS=rr(0.126,0.126,0.006), gS=rr(0.031,0.062,0.004), bS=rr(0.034,0.05,0.012);
    // ZIP w płaszczyźnie (u = wzdłuż, v = w górę), lico kasety: fz = środek głębokości; f(u,v,w) mapuje do świata
-   const zip=(len,top,bottom,put)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
+   const zip=(len,top,bottom,put,eS,eE)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
      const g=new THREE.Group();
      const c=ex(cS,len);c.rotation.y=Math.PI/2;c.position.set(-len/2,top-ch,0.063);g.add(c);
-     [-1,1].forEach(q=>{const gd=ex(gS,h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031);g.add(gd)});
+     [-1,1].forEach(q=>{const e=(q>0?eE:eS)||0,gd=ex(rr(0.031,0.062+e,0.004),h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031+e);g.add(gd)});
      const f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.05,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);g.add(f);
      const bb=ex(bS,len-0.066);bb.rotation.y=Math.PI/2;bb.position.set(-(len-0.066)/2,top-ch-fh-0.025,0.017);g.add(bb);
      put(g);G.add(g)};
@@ -2078,8 +2084,8 @@ window.build=function(){
    if(O.zf)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.04,b=xs[k+1]-0.04;      // między słupami, w licu słupów, pod belką z rynną
      zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,postF-0.063))}
    const yFix=y0+HF+0.038;                                          // góra fixa okna szczytowego
-   const sideZ=q=>{const a=0.0,b=D-bW,len=b-a;                       // od ściany domu do słupa, na czole fixa
-     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.063),0,(a+b)/2)})};
+   const sideZ=q=>{const a=0.0,b=D-bW+0.031,len=b-a,e=(W/2+0.063-0.031)-(W/2-0.01);   // od ściany do słupa; prowadnica przykręcona do boku słupa, bez przerwy
+     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.063),0,(a+b)/2)},q>0?0:e,q>0?e:0)};
    if(O.zl)sideZ(-1);
    if(O.zr)sideZ(1);
   }
