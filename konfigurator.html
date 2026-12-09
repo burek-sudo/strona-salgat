@@ -2073,10 +2073,15 @@ window.build=function(){
    }
    const zipM=fabM(0x3e4042,.8), cS=rr(0.126,0.126,0.006), gS=rr(0.031,0.062,0.004), bS=rr(0.034,0.05,0.012);
    // ZIP w płaszczyźnie (u = wzdłuż, v = w górę), lico kasety: fz = środek głębokości; f(u,v,w) mapuje do świata
+   const zG=sl=>{const m=v=>v/1000,s=new THREE.Shape(),r=m(3),x0=sl?0:m(31),x1=sl?m(31):0,d=sl?1:-1;   // sl: szczelina po stronie x=0
+     s.moveTo(m(31)/2,0);s.lineTo(x1-d*r,0);s.quadraticCurveTo(x1,0,x1,r);s.lineTo(x1,m(62)-r);s.quadraticCurveTo(x1,m(62),x1-d*r,m(62));
+     s.lineTo(x0+d*r,m(62));s.quadraticCurveTo(x0,m(62),x0,m(62)-r);
+     s.lineTo(x0,m(37));s.lineTo(x0+d*m(5),m(36));s.lineTo(x0+d*m(5),m(33));s.lineTo(x0+d*m(14),m(33));s.lineTo(x0+d*m(14),m(29));s.lineTo(x0+d*m(5),m(29));s.lineTo(x0+d*m(5),m(26));s.lineTo(x0,m(25));
+     s.lineTo(x0,r);s.quadraticCurveTo(x0,0,x0+d*r,0);s.lineTo(m(31)/2,0);return s};
    const zip=(len,top,bottom,put,eS,eE)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
      const g=new THREE.Group();
      const c=ex(cS,len);c.rotation.y=Math.PI/2;c.position.set(-len/2,top-ch,0.063);g.add(c);
-     [-1,1].forEach(q=>{const e=(q>0?eE:eS)||0,gd=ex(rr(0.031,0.062+e,0.004),h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031+e);g.add(gd)});
+     [-1,1].forEach(q=>{const e=(q>0?eE:eS)||0,gd=ex(zG(q>0),h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031+e);g.add(gd)});
      const f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.05,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);g.add(f);
      const bb=ex(bS,len-0.066);bb.rotation.y=Math.PI/2;bb.position.set(-(len-0.066)/2,top-ch-fh-0.025,0.017);g.add(bb);
      put(g);G.add(g)};
@@ -2084,8 +2089,8 @@ window.build=function(){
    if(O.zf)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.04,b=xs[k+1]-0.04;      // między słupami, w licu słupów, pod belką z rynną
      zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,D-0.078+0.063))  /* przed przesuwką (nie cofamy jej), kaseta pod belką z rynną */}
    const yFix=y0+HF+0.038;                                          // góra fixa okna szczytowego
-   const sideZ=q=>{const a=0.0,b=D-bW+0.031,len=b-a,e=(W/2+0.063-0.031)-(W/2-0.01);   // od ściany do słupa; prowadnica przykręcona do boku słupa, bez przerwy
-     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.063),0,(a+b)/2)},q>0?0:e,q>0?e:0)};
+   const sideZ=q=>{const a=0.0,b=D-bW+0.031,len=b-a,e=0.011;   // od ściany do słupa; prowadnica przykręcona do boku słupa, bez przerwy
+     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.032),0,(a+b)/2)},q>0?0:e,q>0?e:0)};
    if(O.zl)sideZ(-1);
    if(O.zr)sideZ(1);
   }
