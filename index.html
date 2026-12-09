@@ -499,7 +499,7 @@ footer a:hover{color:var(--cu-l)}
     (function(){var v=document.getElementById('hv'),tel=matchMedia('(max-width:760px)').matches;
       v.poster=tel?'img/narozna-m.webp':'img/narozna.webp';
       if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-      v.addEventListener('error',function(){if(v.src.indexOf('-m.mp4')>0){v.src='img/salgat-film.mp4';v.play()}},true);
+      if(!v.canPlayType('video/mp4; codecs="avc1.640028"'))return;
       function start(){v.src=tel?'img/salgat-film-m.mp4':'img/salgat-film.mp4';v.preload='auto';var p=v.play();if(p)p.catch(function(){})}
       if(document.readyState==='complete')setTimeout(start,200);else addEventListener('load',function(){setTimeout(start,200)});
     })();
