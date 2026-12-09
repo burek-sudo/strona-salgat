@@ -79,6 +79,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:28px}
 .opt.on{border-color:var(--cu);background:#fbf5ee}
 .opt small{display:block;font-weight:500;color:var(--mid);font-size:12.5px}
 .opt.full{grid-column:span 2}
+.opt.lock{cursor:default;opacity:.85}
 .sw{width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
 .chk{width:20px;height:20px;border-radius:4px;border:1.5px solid #cdbfae;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
 .opt.on .chk{background:var(--cu);border-color:var(--cu)}
@@ -1494,8 +1495,8 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="opts" id="osl">
         <div class="opt full" data-v="ver"><span class="chk">✓</span><div>Roleta dachowa Veranda<small id="pVer">markiza na szklanym dachu – cień i chłód latem</small></div></div>
         <div class="opt full" data-v="zf"><span class="chk">✓</span><div>Screen ZIP z przodu<small id="pZf">tkanina w prowadnicach – osłania od słońca, wiatru i owadów</small></div></div>
-        <div class="opt" data-v="zl"><span class="chk">✓</span><div>ZIP lewy bok<small id="pZl"></small></div></div>
-        <div class="opt" data-v="zr"><span class="chk">✓</span><div>ZIP prawy bok<small id="pZr"></small></div></div>
+        <div class="opt" data-v="zl"><span class="chk">✓</span><div>ZIP lewy bok<small id="pZl"></small><small class="zsz">+ okno szczytowe nad ZIP-em (mocowanie)</small></div></div>
+        <div class="opt" data-v="zr"><span class="chk">✓</span><div>ZIP prawy bok<small id="pZr"></small><small class="zsz">+ okno szczytowe nad ZIP-em (mocowanie)</small></div></div>
       </div></div>
       <div class="nav"><button class="btn line" onclick="go(2)">←</button><button class="btn" onclick="go(4)">Dalej: wyślij →</button></div>
     </div>
@@ -1563,7 +1564,8 @@ const ZIP={c:[100,125,150,175,200,225,250,275,300,325,350,375,400,425,450,475,50
 const OSL_K=1.2;
 function selt(T,wmm,hmm){let ci=T.c.findIndex(c=>c>=wmm-1),ri=T.r.findIndex(r=>r>=hmm-1);if(ri<0||ci<0)return 0;
   if(T===VER){ri=T.r.findIndex(r=>r>=hmm-1);} while(ci<T.c.length&&!T.p[ri][ci])ci++;return ci<T.c.length?T.p[ri][ci]:0}
-function oslList(){const L=[];if(S.prod==='walls')return L;
+function oslList(){const L=[];
+  if(S.prod==='walls'){if(S.osl.zf){const w=S.w,c=selt(ZIP,w*100,S.hf*100);L.push({k:'zf',m:1,txt:`Screen ZIP na otworze ${n2(w)} × ${n2(S.hf)} m`,cat:c?c+(w>5?1358:1074):0});L.push({k:'pil',m:0,txt:'Pilot Somfy Situo 1 RTS',cat:214})}return L}
   const wy=Math.max(1500,S.d*1000);
   if(S.osl.ver){const n=Math.ceil(S.w/4.5),c=selt(VER,S.w*1000/n,wy);L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n>1?n+' moduły':''} ${n1(S.w)} × ${n1(S.d)} m`.replace('  ',' '),cat:c?n*(c+1533):0});}
   const zip=(k,txt,w,h)=>{const c=selt(ZIP,w*100,h*100);L.push({k,m:1,txt,cat:c?c+(w>5?1358:1074):0})};
@@ -1574,6 +1576,10 @@ function oslList(){const L=[];if(S.prod==='walls')return L;
   const mot=L.reduce((s,o)=>s+o.m,0);
   if(mot)L.push({k:'pil',m:0,txt:mot>1?`Pilot Somfy Situo 5 RTS${mot>5?' × '+Math.ceil(mot/5):''}`:'Pilot Somfy Situo 1 RTS',cat:mot>1?379*Math.ceil(mot/5):214});
   return L}
+// okno szczytowe jest konieczne na każdym zabudowanym boku (mocowanie przesuwki / ZIP-a); w zabudowie można je też dodać na oba boki
+function gab(){if(S.prod==='walls')return{l:0,r:0,need:0};const o=S.prod==='full'&&S.walls.gable,
+  nl=(S.prod==='full'&&S.walls.left)||S.osl.zl, nr=(S.prod==='full'&&S.walls.right)||S.osl.zr;
+  return{l:o||nl?1:0,r:o||nr?1:0,need:nl||nr?1:0}}
 function calc(){
   const rows=[],A=S.w*S.d;
   if(S.prod!=='walls'){
@@ -1591,9 +1597,9 @@ function calc(){
     if(S.walls.right){wa+=S.d*hw;parts.push('prawy bok')}
     if(wa>0){rows.push([`Ściany przesuwne: ${parts.join(', ')} (${n2(wa)} m²)`,wa*850]);
       if(S.gWall!=='clear')rows.push([`Szkło ścian: ${GN[S.gWall]}`,wa*80]);}
-    if(S.walls.gable&&S.prod==='full')rows.push(['Okna szczytowe (komplet)',3200]);
   }
   if(S.led&&S.prod!=='walls')rows.push([`Oświetlenie LED (${n1(S.w)} mb)`,500+S.w*150]);
+  {const g=gab(),n=g.l+g.r;if(n)rows.push([n===2?'Okna szczytowe (2 szt.)':'Okno szczytowe (1 szt.)',1600*n]);}
   const ind=[];oslList().forEach(o=>{if(o.cat)rows.push([o.txt,o.cat*OSL_K]);else ind.push(o.txt)});
   const net=rows.reduce((s,r)=>s+r[1],0);
   return{rows,net,br:net*1.08,ind};
@@ -1625,11 +1631,15 @@ function render(){
   document.getElementById('dFld').style.display=wo?'none':'';
   document.getElementById('wallsOnlyNote').style.display=wo?'':'none';
   if(wo){document.getElementById('walls').style.display='none';document.getElementById('dimTxt').textContent=`${n2(S.w)} × ${n2(S.hf)} m`;document.getElementById('areaTxt').textContent=n2(S.w*S.hf)+' m²';}
-  document.querySelector('#walls [data-v=gable]').style.display=S.prod==='full'?'':'none';
+  {const ge=document.querySelector('#walls [data-v=gable]'),g=gab();ge.style.display=S.prod==='full'?'':'none';
+   const sideW=S.prod==='full'&&(S.walls.left||S.walls.right);ge.classList.toggle('on',!!(S.walls.gable||sideW));ge.classList.toggle('lock',sideW);
+   ge.querySelector('small').textContent=sideW?'konieczne przy zabudowanym boku – do nich mocujemy system':'trójkąty nad bokami';}
   document.getElementById('roofGlass').style.display=S.prod==='walls'?'none':'';
   document.getElementById('wallGlass').style.display=roofOnly?'none':'';
   document.getElementById('ledOpt').style.display=S.prod==='walls'?'none':'';
-  document.getElementById('oslBox').style.display=S.prod==='walls'?'none':'';
+  {const wo=S.prod==='walls';['ver','zl','zr'].forEach(k=>document.querySelector('#osl [data-v='+k+']').style.display=wo?'none':'');
+   document.querySelector('#osl [data-v=zf] div').firstChild.textContent=wo?'Screen ZIP na otworze altany':'Screen ZIP z przodu';
+   if(wo){const a=oslList(),sv=S.osl.zf;S.osl.zf=1;const b=oslList();S.osl.zf=sv;document.getElementById('pZf').textContent='tkanina w prowadnicach – słońce, wiatr, owady · '+(b[0].cat?'+ '+zl(b[0].cat*OSL_K*1.08)+' z montażem':'wycena indywidualna');}}
   if(S.prod!=='walls'){const sv=S.osl;S.osl={ver:1,zf:1,zl:1,zr:1};const all=oslList();S.osl=sv;
     const pr=k=>{const a=all.filter(o=>o.k===k);return a.some(o=>!o.cat)?'wycena indywidualna':'+ '+zl(a.reduce((s,o)=>s+o.cat,0)*OSL_K*1.08)+' z montażem'};
     document.getElementById('pVer').textContent='markiza na szklanym dachu – cień i chłód latem · '+pr('ver');
@@ -1657,7 +1667,7 @@ function single(id,fn){document.querySelectorAll('#'+id+' .opt').forEach(o=>o.on
 single('ral',o=>{S.ral=o.dataset.v;S.ralN=o.dataset.n});
 single('gRoof',o=>S.gRoof=o.dataset.v);
 single('gWall',o=>S.gWall=o.dataset.v);
-document.querySelectorAll('#walls .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S.walls[o.dataset.v]=o.classList.contains('on')?1:0;render()});
+document.querySelectorAll('#walls .opt').forEach(o=>o.onclick=()=>{if(o.classList.contains('lock'))return;o.classList.toggle('on');S.walls[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('#osl .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S.osl[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('#extras .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.view=b.dataset.m;render()});
@@ -1676,8 +1686,10 @@ function summary(){
   if(S.prod!=='walls')t+=` · szkło dachu: ${GN[S.gRoof]}`;
   if(S.prod==='walls')t+=` · szkło: ${GN[S.gWall]}`;
   else if(S.prod!=='roof'){const w=[['front','front'],['left','lewy bok'],['right','prawy bok']].filter(x=>S.walls[x[0]]).map(x=>x[1]);
-    t+=`\nŚciany przesuwne: ${w.join(', ')||'brak'} · szkło: ${GN[S.gWall]}${S.walls.gable&&S.prod==='full'?' · okna szczytowe':''}`}
-  const ex=[];if(S.led&&S.prod!=='walls')ex.push('LED');{const o=S.osl;if(S.prod!=='walls'){if(o.ver)ex.push('roleta Veranda');const z=[o.zf&&'front',o.zl&&'lewy bok',o.zr&&'prawy bok'].filter(Boolean);if(z.length)ex.push('ZIP: '+z.join(', '))}}
+    t+=`\nŚciany przesuwne: ${w.join(', ')||'brak'} · szkło: ${GN[S.gWall]}`}
+  {const g=gab();if(g.l||g.r)t+=`
+Okna szczytowe: ${g.l&&g.r?'oba boki':(g.l?'lewy bok':'prawy bok')}`}
+  const ex=[];if(S.led&&S.prod!=='walls')ex.push('LED');{const o=S.osl;{if(o.ver&&S.prod!=='walls')ex.push('roleta Veranda');const z=[o.zf&&'front',o.zl&&'lewy bok',o.zr&&'prawy bok'].filter(Boolean);if(z.length)ex.push('ZIP: '+z.join(', '))}}
   if(ex.length)t+=`\nDodatki: ${ex.join(', ')}`;
   return t+`\nCena orientacyjna: od ${zl(br)} brutto (${zl(net)} netto)`;
 }
@@ -1976,6 +1988,11 @@ window.build=function(){
     if(!casc){const uh=H-th-bh, uy=fl+bh+uh/2, uz=tz(n-1);                                               // profil zamykający U
       const ub=box(0.002,uh,0.0202,al);ub.position.set(W/2-0.001,uy,uz);SG.add(ub);
       [-1,1].forEach(s=>{const f2=box(0.032,uh,0.002,al);f2.position.set(W/2-0.016,uy,uz+s*0.0091);SG.add(f2)});}
+    if(S.osl.zf){const oM=new THREE.MeshStandardMaterial({color:new THREE.Color(S.ral),roughness:.45,metalness:.35}),ch=0.12,fh=(H-ch)*0.62,zz=Dg+0.11;
+      const cas=rbox(W+0.06,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,zz);G.add(cas);
+      [-1,1].forEach(q=>{const g=box(0.045,H-ch,0.055,oM);g.position.set(q*(W/2+0.008),fl+(H-ch)/2,zz);G.add(g)});
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(W-0.04,fh),new THREE.MeshStandardMaterial({color:0x3e4042,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:.8,map:tech?null:TR('fabric',6,6),depthWrite:false}));f.position.set(0,top-ch-fh/2,zz);G.add(f);
+      const b=rbox(W-0.02,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,zz);G.add(b);}
     relax(W,Dg,fl,0.25,false);
     if(tech){const f=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' m';
       G.add(dimLine(new THREE.Vector3(-W/2,fl+H-0.25,Dg+0.15),new THREE.Vector3(W/2,fl+H-0.25,Dg+0.15),f(W)));
@@ -2053,8 +2070,8 @@ window.build=function(){
    if(O.zl)sideZ(-W/2-0.07);
    if(O.zr)sideZ(W/2+0.07);
   }
-  // ściany przesuwne
-  if(S.prod!=='roof'){
+  // ściany przesuwne + okna szczytowe
+  {
     const wg=tech?glassM('clear'):glassM(S.gWall);
     const edgeM=new THREE.LineBasicMaterial({color:tech?0x8a9096:0x9aa4ab,transparent:true,opacity:.5});
     const slide=(len,h,place)=>{
@@ -2064,7 +2081,7 @@ window.build=function(){
         const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);e.position.copy(g.position);e.rotation.copy(g.rotation);G.add(e);}
     };
     const span=W-0.2;
-    if(S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)})}  // każde pole między słupami osobno
+    if(S.prod!=='roof'&&S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)})}  // każde pole między słupami osobno
     const side=sx=>{
       const len=zP-0.041-0.014;  /* tory od profilu ramowego przy ścianie */
       slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)});
@@ -2087,9 +2104,9 @@ window.build=function(){
     // profil okna szczytowego przy ścianie domu (pionowo, od szyny do przyściennego)
     const gableWall=sx=>{const hh=(yA-0.035)-(y0+HF); if(hh<=0)return; const gm2=roofM.clone();gm2.side=THREE.DoubleSide;
       const m=prof(PR.oknoSzczyt,hh,gm2);m.rotation.x=-Math.PI/2;const gr=new THREE.Group();gr.add(m);gr.scale.z=-1;gr.position.set(sx,y0+HF,0.001);  /* fix przylega do ściany */G.add(gr)};
-    if(S.prod==='full'&&S.walls.gable){gableWall(-W/2+0.05);gableWall(W/2-0.05);gable(-W/2+0.05);gable(W/2-0.05);}  // komplet = oba boki
-    if(S.walls.left)side(-W/2+0.05);
-    if(S.walls.right)side(W/2-0.05);
+    {const g=gab();if(g.l){gableWall(-W/2+0.05);gable(-W/2+0.05)}if(g.r){gableWall(W/2-0.05);gable(W/2-0.05)}}
+    if(S.prod!=='roof'&&S.walls.left)side(-W/2+0.05);
+    if(S.prod!=='roof'&&S.walls.right)side(W/2-0.05);
   }
   if(tech){
     const f=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' m';
