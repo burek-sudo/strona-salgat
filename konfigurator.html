@@ -2008,7 +2008,7 @@ window.build=function(){
   relax(W,D,y0,0.12,false);
 
   // --- konstrukcja na profilach Salgat ---
-  const bW=PR.belkaRynna.w/1000,bH=PR.belkaRynna.h/1000, zB=D-bW/2, zP=D-(S.osl.zf?0.19:0.13);   // belka z rynną (rynna na zewnątrz)
+  const bW=PR.belkaRynna.w/1000,bH=PR.belkaRynna.h/1000, zB=D-bW/2, zP=D-0.13;   // belka z rynną (rynna na zewnątrz)
   // słupy (> 5 m → 3 słupy)
   const nP=Math.max(2,Math.ceil(W/5)+1), xs=[...Array(nP)].map((_,i)=>-W/2+0.05+i*(W-0.1)/(nP-1));
   xs.forEach(x=>{const p=postS(HF,roofM);p.position.set(Math.max(-W/2+0.04,Math.min(W/2-0.04,x)),y0,D-bW+0.146);  /* tył słupa w licu belki z rynną */G.add(p)});  // Słup 146 + maskownica (przodem do ogrodu)
@@ -2082,7 +2082,7 @@ window.build=function(){
      put(g);G.add(g)};
    const postF=D-bW+0.158;                                         // lico słupa (z maskownicą)
    if(O.zf)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.04,b=xs[k+1]-0.04;      // między słupami, w licu słupów, pod belką z rynną
-     zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,postF-0.063))}
+     zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,D-0.078+0.063))  /* przed przesuwką (nie cofamy jej), kaseta pod belką z rynną */}
    const yFix=y0+HF+0.038;                                          // góra fixa okna szczytowego
    const sideZ=q=>{const a=0.0,b=D-bW+0.031,len=b-a,e=(W/2+0.063-0.031)-(W/2-0.01);   // od ściany do słupa; prowadnica przykręcona do boku słupa, bez przerwy
      zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.063),0,(a+b)/2)},q>0?0:e,q>0?e:0)};
@@ -2109,7 +2109,7 @@ window.build=function(){
     };
     // okno szczytowe (trójkąt nad bokiem) – działa także bez przesuwki pod spodem: fix dolny idzie wtedy od ściany do słupa
     const gable=sx=>{
-      const len=zP-0.041-0.014;
+      const len=D-bW-0.001;   // okno szczytowe dochodzi do samej belki z rynną (bez szpary)
       {
         const fh=0.038, tA=Math.tan(ang), yU=z=>yA-(z-0.02)*tA+0.002, hb=y0+HF, gb=hb+fh, z0=0.039+fh, z1=0.001+len;
         const ht=z=>Math.max(0.02,yU(z)-fh-gb), zf=z1-fh;
