@@ -120,11 +120,6 @@ header.solid .topbar{height:0}
 .news-card .tag{position:absolute;top:20px;left:20px;background:var(--cu);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:100px}
 .news-card .where{margin:0 0 26px;padding:14px 18px;background:var(--sand);border-radius:12px;font-size:15px}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
-.slides{min-height:460px;overflow:hidden}
-.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
-.slides img.on{opacity:1}
-.slides button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--graf);font-size:26px;line-height:1;cursor:pointer;z-index:2;opacity:.85;transition:.2s}
-.slides button:hover{opacity:1;background:#fff}
 .sl-prev{left:16px}.sl-next{right:16px}
 .sl-dots{position:absolute;right:20px;top:31px;display:flex;gap:7px;z-index:2}
 .sl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s}
@@ -347,6 +342,20 @@ footer a:hover{color:var(--cu-l)}
 .hero{padding-left:28px;padding-right:28px}
 .hero-card{max-width:calc(var(--max) - 56px)}
 @media(max-width:900px){.hero{padding-left:20px;padding-right:20px}}
+/* Animacje (10.12): refleks na kartach oferty, linia etapów */
+.card .ph{position:relative}
+.fx{position:absolute;inset:0;pointer-events:none;display:block}
+.glint{background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-110%)}
+.card:hover .glint,.card.act .glint{transform:translateX(110%);transition:transform 1.3s cubic-bezier(.3,.1,.2,1)}
+.step .ico{transition:background .5s,border-color .5s}.step .ico svg{transition:stroke .5s}
+.steps.js-line .step:not(.lit) .ico{background:var(--sand);border-color:var(--cu)}
+.steps.js-line .step:not(.lit) .ico svg{stroke:var(--cu)}
+.step:not(:last-child)::after{display:none}
+.seg{position:absolute;top:41px;left:calc(50% + 52px);width:calc(100% - 64px);height:2px;background:rgba(184,115,47,.22)}
+.seg::before{content:"";position:absolute;inset:0;background:var(--cu);transform-origin:left;transform:scaleX(var(--f,1))}
+.seg::after{content:"";position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-top:2px solid var(--cu);border-right:2px solid var(--cu);transform:rotate(45deg);opacity:calc(var(--f,1)*1.6 - .6)}
+@media(max-width:1080px){.seg{display:none}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -567,23 +576,23 @@ footer a:hover{color:var(--cu-l)}
     </div>
     <div class="grid6">
       <a href="#kontakt" class="card big rv">
-        <div class="ph"><img src="img/top-zabudowa-kadr.webp" loading="lazy" decoding="async" width="740" height="555" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
+        <div class="ph"><img src="img/top-zabudowa-kadr.webp" loading="lazy" decoding="async" width="740" height="555" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"><i class="fx glint" aria-hidden="true"></i></div>
         <div class="tx"><h3>Zabudowy tarasów i ogrody zimowe</h3><p>Szklany dach i przesuwne ściany chronią taras przed deszczem, wiatrem i chłodem. Szkło laminowane i hartowane, solidna aluminiowa konstrukcja. Sprawdzi się przy domu, a także jako ogródek kawiarni czy restauracji.</p><span class="more">Zapytaj o wycenę <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-dom.webp" srcset="img/top-dom-m.webp 900w, img/top-dom.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
+        <div class="ph"><img src="img/top-dom.webp" srcset="img/top-dom-m.webp 900w, img/top-dom.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"><i class="fx glint" aria-hidden="true"></i></div>
         <div class="tx"><h3>Zadaszenia tarasów</h3><p>Chronią meble i sprzęt ogrodowy, a konstrukcja nie wymaga konserwacji. Taras staje się przedłużeniem salonu.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-pergola-kadr.webp" loading="lazy" decoding="async" width="600" height="448" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
+        <div class="ph"><img src="img/top-pergola-kadr.webp" loading="lazy" decoding="async" width="600" height="448" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"><i class="fx glint" aria-hidden="true"></i></div>
         <div class="tx"><h3>Pergole</h3><p>Obrotowe lamele sterowane pilotem regulują ilość światła i przepływ powietrza. Woda spływa systemem ukrytym w profilach nośnych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/top-przesuwne.webp" srcset="img/top-przesuwne-m.webp 900w, img/top-przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1067" alt="Bezramowe szklane ściany przesuwne"></div>
+        <div class="ph"><img src="img/top-przesuwne.webp" srcset="img/top-przesuwne-m.webp 900w, img/top-przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1067" alt="Bezramowe szklane ściany przesuwne"><i class="fx glint" aria-hidden="true"></i></div>
         <div class="tx"><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła są prawie niewidoczne, więc z zamkniętego tarasu dalej widać cały ogród. Montujemy je pod zadaszeniem, pod pergolą, w altanach i na opaskach betonowych.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
       <a href="#kontakt" class="card rv">
-        <div class="ph"><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Osłony boczne Screen"></div>
+        <div class="ph"><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Osłony boczne Screen"><i class="fx glint" aria-hidden="true"></i></div>
         <div class="tx"><h3>Screen i Veranda</h3><p>Veranda osłania szklany dach, Screen pionowe ściany. Zawsze z silnikiem i pilotem w standardzie.</p><span class="more">Więcej <span class="arrow">→</span></span></div>
       </a>
     </div>
@@ -668,17 +677,17 @@ footer a:hover{color:var(--cu-l)}
   <div class="wrap">
     <div class="rv"><h2>Jak pracujemy</h2><p class="sub">Etapy realizacji projektu</p></div>
     <div class="steps">
-      <div class="step rv">
+      <div class="step rv"><span class="seg" aria-hidden="true"></span>
         <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h6l2 7-4 2.5a18 18 0 0 0 9.5 9.5L27 21l7 2v6a3 3 0 0 1-3 3C18 32 8 22 8 9a3 3 0 0 1 3-3z"/><path d="M24 6a10 10 0 0 1 10 10M24 11a5 5 0 0 1 5 5"/></svg></div>
         <span class="et">Etap 1</span><h3>Kontakt z naszym specjalistą</h3>
         <p>Wyślij nam wymiary albo złóż zabudowę w konfiguratorze 3D. Po krótkiej rozmowie telefonicznej lub mailowej przygotujemy bezpłatną wstępną wycenę i odpowiemy na Twoje pytania.</p>
       </div>
-      <div class="step rv">
+      <div class="step rv"><span class="seg" aria-hidden="true"></span>
         <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h24l4 4v22H6z"/><path d="M6 14h28"/><path d="M13 30V22l7-5 7 5v8z"/><path d="M18 30v-4h4v4"/></svg></div>
         <span class="et">Etap 2</span><h3>Spotkanie i pomiar</h3>
         <p>Gdy wstępne warunki Ci odpowiadają, przyjeżdżamy na miejsce. Omawiamy szczegóły, robimy dokładny pomiar i przygotowujemy ostateczną wycenę. Po akceptacji podpisujemy umowę.</p>
       </div>
-      <div class="step rv">
+      <div class="step rv"><span class="seg" aria-hidden="true"></span>
         <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 6l15 12"/><path d="M9 15v19h22V15"/><path d="M15 34V24h10v10"/><path d="M14 18h4v3h-4zM22 18h4v3h-4z"/></svg></div>
         <span class="et">Etap 3</span><h3>Realizacja zlecenia</h3>
         <p>Materiał przygotowujemy w naszej hali w Orzeszu: cięcie, malowanie, kompletacja. Po sprawdzeniu wszystkich elementów ustalamy termin, dowozimy materiał i montujemy.</p>
@@ -790,6 +799,19 @@ document.querySelectorAll('.slides').forEach(sl=>{
   sl.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?k+1:k-1);x0=null});
   go(0);
 });
+// animacje (10.12)
+(()=>{const red=matchMedia('(prefers-reduced-motion:reduce)').matches;if(red)return;
+const C=v=>Math.max(0,Math.min(1,v));
+const st=document.querySelector('.steps'),ss=st?[...st.querySelectorAll('.step')]:[];
+if(st)st.classList.add('js-line');
+let q=0;const tick=()=>{q=0;const vh=innerHeight;
+ if(st){if(innerWidth>1080){const r=st.getBoundingClientRect(),p=C((vh*.8-r.top)/(vh*.45))*3;
+   ss.forEach((s,i)=>{s.classList.toggle('lit',p>0&&p>=i-.02);const g=s.querySelector('.seg');if(g)g.style.setProperty('--f',C(p-i).toFixed(3))})}
+  else ss.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top<vh*.75))}};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+if(matchMedia('(hover:none)').matches){const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
+ document.querySelectorAll('.grid6 .card').forEach(c=>io2.observe(c))}
+})();
 </script>
 </body>
 </html>
