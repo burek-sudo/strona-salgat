@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mid);fon
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.tiles{grid-template-columns:1fr}.wrap{padding:0 20px}.tile{padding:26px 22px}}
 </style>
-<style id="sg-menu">
+<style id="sg-css">
 .sg-h{position:sticky;top:0;z-index:60;background:#faf8f5;box-shadow:0 1px 0 #e4ded6;font-family:Archivo,"Segoe UI",Arial,sans-serif;color:#24282c;line-height:1.4}
 .sg-h a{color:inherit;text-decoration:none}
 .sg-in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:76px;position:relative}
@@ -68,6 +68,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .sg-menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:#faf8f5;padding:24px 28px 32px;gap:18px;font-size:19px;box-shadow:0 20px 40px -20px rgba(0,0,0,.2)}}
 @media(max-width:680px){.sg-btn{display:none}.sg-logo img{height:44px}.sg-in{height:68px;padding:0 18px}.sg-menu.open{top:68px}.sg-sub .sg-in{height:44px;gap:18px}}
 @media print{.sg-h{display:none!important}}
+.sg-sub b{flex:none}.sg-sl{display:flex;gap:24px}
+@media(max-width:680px){.sg-sl{gap:18px}}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <button class="sg-bg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sg-menu" onclick="const o=document.getElementById('sg-menu').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
   </div>
 </div>
-<nav class="sg-sub" aria-label="Strefa montera"><div class="sg-in"><b>Strefa montera</b><a href="index.html" aria-current="page">Start</a><a href="instrukcje.html">Instrukcje montażu</a><a href="przekroje.html">Przekroje profili</a><a href="kalkulator-szyb.html">Kalkulator szyb</a></div></nav>
+<nav class="sg-sub" aria-label="Strefa montera"><div class="sg-in"><b>Strefa montera</b><span class="sg-sl"><a href="index.html" aria-current="page">Start</a><a href="instrukcje.html">Instrukcje montażu</a><a href="przekroje.html">Przekroje profili</a><a href="kalkulator-szyb.html">Kalkulator szyb</a></span></div></nav>
 </div>
 
 <section class="hero"><div class="wrap">
@@ -131,5 +133,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </main>
 
 <footer><div class="wrap"><span>© 2026 SALGAT · Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span></div></footer>
+<script>(function sgAlign(){const m=document.getElementById("sg-menu"),l=document.querySelector(".sg-sl"),b=document.querySelector(".sg-sub b");if(!m||!l)return;const f=()=>{l.style.marginLeft="";const r=m.getBoundingClientRect();if(getComputedStyle(m).display==="none"||m.classList.contains("open"))return;const d=r.left-l.getBoundingClientRect().left;if(d>0)l.style.marginLeft=d+"px"};f();addEventListener("resize",f);document.fonts&&document.fonts.ready.then(f)})()</script>
 </body>
 </html>
