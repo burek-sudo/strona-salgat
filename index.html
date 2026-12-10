@@ -120,6 +120,11 @@ header.solid .topbar{height:0}
 .news-card .tag{position:absolute;top:20px;left:20px;background:var(--cu);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:100px}
 .news-card .where{margin:0 0 26px;padding:14px 18px;background:var(--sand);border-radius:12px;font-size:15px}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
+.slides{min-height:460px;overflow:hidden}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.slides img.on{opacity:1}
+.slides button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--graf);font-size:26px;line-height:1;cursor:pointer;z-index:2;opacity:.85;transition:.2s}
+.slides button:hover{opacity:1;background:#fff}
 .sl-prev{left:16px}.sl-next{right:16px}
 .sl-dots{position:absolute;right:20px;top:31px;display:flex;gap:7px;z-index:2}
 .sl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s}
