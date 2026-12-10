@@ -135,12 +135,11 @@ header.solid .topbar{height:0}
 .card .tx{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
 .card h3{font-size:23px;margin:8px 0 10px}
 .card p{color:var(--graf2);font-size:15.5px;flex:1}
-.card .more{margin-top:18px;align-self:flex-start;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;padding:11px 18px;border-radius:3px;background:var(--cu);color:#fff;position:relative;overflow:hidden;animation:pulsMore 2.8s ease-in-out infinite}
-.card .more::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:blyskMore 2.8s ease-in-out infinite}
-.card:hover .more{background:var(--cu-d)}
-@keyframes pulsMore{0%,100%{box-shadow:0 0 0 0 rgba(184,115,47,.5)}50%{box-shadow:0 0 0 8px rgba(184,115,47,0)}}
-@keyframes blyskMore{0%,55%{left:-60%}85%,100%{left:130%}}
-@media(prefers-reduced-motion:reduce){.card .more,.card .more::after{animation:none}}
+.card .more{margin-top:18px;align-self:flex-start;font-weight:700;font-size:15px;color:var(--cu-d);padding-bottom:4px;background:linear-gradient(var(--cu),var(--cu)) 0 100%/34px 2px no-repeat;transition:background-size .35s,color .35s}
+.card:hover .more{background-size:100% 2px;color:var(--cu)}
+.card .ile{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:3px;background:rgba(36,40,44,.78);color:#fff;font-size:13.5px;font-weight:700;backdrop-filter:blur(4px)}
+.card .ile svg{width:17px;height:17px;flex:none}
+.card:hover .ile{background:var(--cu)}
 .card.big{grid-column:span 2;flex-direction:row}
 .card.big .ph{aspect-ratio:auto;flex:2.1}
 .card.big .tx{flex:1;justify-content:center;padding:36px 30px}
@@ -648,23 +647,23 @@ footer li{margin-bottom:2px}
     </div>
     <div class="grid6">
       <a href="zabudowy-tarasow.html" class="card big rv">
-        <div class="ph"><img src="img/top-zabudowa-kadr.webp" loading="lazy" decoding="async" width="740" height="555" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
+        <div class="ph"><span class="ile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>22 zdjęcia</span><img src="img/top-zabudowa-kadr.webp" loading="lazy" decoding="async" width="740" height="555" alt="Zabudowa tarasu – ogród zimowy w kolorze antracytu" style="object-position:68% 50%"></div>
         <div class="tx"><h3><span class="nw">Zabudowy tarasów</span><br><span class="nw">i ogrody zimowe</span></h3><p>Szklany dach i przesuwne ściany chronią taras przed deszczem, wiatrem i chłodem. Szkło laminowane i hartowane, solidna aluminiowa konstrukcja. Sprawdzi się przy domu, a także jako ogródek kawiarni czy restauracji.</p><span class="more">Zobacz nasze realizacje</span></div>
       </a>
       <a href="zadaszenia.html" class="card rv">
-        <div class="ph"><img src="img/top-dom.webp" srcset="img/top-dom-m.webp 900w, img/top-dom.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
+        <div class="ph"><span class="ile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>14 zdjęć</span><img src="img/top-dom.webp" srcset="img/top-dom-m.webp 900w, img/top-dom.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Zadaszenie tarasu ze szkłem i szklaną balustradą" style="object-position:50% 60%"></div>
         <div class="tx"><h3>Zadaszenia tarasów</h3><p>Chronią meble i sprzęt ogrodowy, a konstrukcja nie wymaga konserwacji. Taras staje się przedłużeniem salonu.</p><span class="more">Zobacz nasze realizacje</span></div>
       </a>
       <a href="pergole.html" class="card rv">
-        <div class="ph"><img src="img/top-pergola-kadr.webp" loading="lazy" decoding="async" width="600" height="448" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
+        <div class="ph"><span class="ile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>4 zdjęcia</span><img src="img/top-pergola-kadr.webp" loading="lazy" decoding="async" width="600" height="448" alt="Pergola lamelowa przy domu" style="object-position:40% 50%"></div>
         <div class="tx"><h3>Pergole</h3><p>Obrotowe lamele sterowane pilotem regulują ilość światła i przepływ powietrza. Woda spływa systemem ukrytym w profilach nośnych.</p><span class="more">Zobacz nasze realizacje</span></div>
       </a>
       <a href="systemy-przesuwne.html" class="card rv">
-        <div class="ph"><img src="img/top-przesuwne.webp" srcset="img/top-przesuwne-m.webp 900w, img/top-przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1067" alt="Bezramowe szklane ściany przesuwne"></div>
+        <div class="ph"><span class="ile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>24 zdjęcia</span><img src="img/top-przesuwne.webp" srcset="img/top-przesuwne-m.webp 900w, img/top-przesuwne.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1600" height="1067" alt="Bezramowe szklane ściany przesuwne"></div>
         <div class="tx"><h3>Systemy przesuwne</h3><p>Bezramowe tafle szkła są prawie niewidoczne, więc z zamkniętego tarasu dalej widać cały ogród. Montujemy je pod zadaszeniem, pod pergolą, w altanach i na opaskach betonowych.</p><span class="more">Zobacz nasze realizacje</span></div>
       </a>
       <a href="screen-veranda.html" class="card rv">
-        <div class="ph"><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Osłony boczne Screen"></div>
+        <div class="ph"><span class="ile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>8 zdjęć</span><img src="img/screen.webp" srcset="img/screen-m.webp 900w, img/screen.webp 1229w" sizes="(max-width:760px) 100vw, 60vw" loading="lazy" decoding="async" width="1229" height="922" alt="Osłony boczne Screen"></div>
         <div class="tx"><h3>Screen i Veranda</h3><p>Veranda osłania szklany dach, Screen pionowe ściany. Zawsze z silnikiem i pilotem w standardzie.</p><span class="more">Zobacz nasze realizacje</span></div>
       </a>
     </div>
