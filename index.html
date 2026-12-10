@@ -356,6 +356,29 @@ footer a:hover{color:var(--cu-l)}
 .seg::after{content:"";position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-top:2px solid var(--cu);border-right:2px solid var(--cu);transform:rotate(45deg);opacity:calc(var(--f,1)*1.6 - .6)}
 @media(max-width:1080px){.seg{display:none}}
 @media (prefers-reduced-motion:reduce){.fx{display:none}}
+/* Animacje (10.12 cd.): powolne przybliżanie zdjęć, pasek opinii, pasek zalet */
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes kb2{from{transform:scale(1.08) translate(1.2%,0)}to{transform:scale(1) translate(0,0)}}
+.pk-sys{overflow:hidden;border-radius:4px}
+.kb .pk-sys img,.kb .konf-box img{animation:kb 22s ease-in-out infinite alternate}
+.kb .slides img.on{animation:kb2 9s ease-out both}
+@keyframes mq{to{transform:translateX(calc(-50% - 11px))}}
+.op-grid.mq{display:block;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.op-grid.mq .op-track{display:flex;gap:22px;width:max-content;animation:mq 60s linear infinite}
+.op-grid.mq:hover .op-track,.op-grid.mq.hold .op-track{animation-play-state:paused}
+.op-grid.mq .op{width:340px;flex:none}
+@media(max-width:640px){.op-grid.mq .op{width:280px}.op-grid.mq .op-track{animation-duration:48s}}
+.trust{border-top:0;position:relative}
+.trust::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.trust div{position:relative;padding:30px 28px 6px 26px;border-left:1px solid var(--line)}
+.trust div:first-child{border-left:0;padding-left:0}
+.trust div::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--cu);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.trust div:first-child::before{left:0}.trust div:not(:first-child)::before{left:26px}
+.trust.on div::before{transform:scaleX(1)}
+.trust.on div:nth-child(2)::before{transition-delay:.15s}.trust.on div:nth-child(3)::before{transition-delay:.3s}.trust.on div:nth-child(4)::before{transition-delay:.45s}
+.trust svg{display:block;width:30px;height:30px;margin-bottom:14px;fill:none;stroke:var(--cu);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1080px){.trust div{border-left:0;padding-left:0}.trust div:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}.trust div:not(:first-child)::before{left:0}.trust div:nth-child(even)::before{left:24px}}
+@media (prefers-reduced-motion:reduce){.kb .pk-sys img,.kb .konf-box img,.kb .slides img.on{animation:none}.trust div::before{transform:none}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -526,10 +549,10 @@ footer a:hover{color:var(--cu-l)}
   </div>
   <div class="wrap">
     <div class="trust rv">
-      <div><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas – na profilach tłoczonych w Polsce.</span></div>
-      <div><b>Sprawny montaż</b><span>Profesjonalne i doświadczone ekipy monterskie.</span></div>
-      <div><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru – dopasujemy zabudowę do Twoich oczekiwań.</span></div>
-      <div><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis.</span></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14l7 4v-4l7 4v-4l7 4V6h3v22z"/><path d="M4 28h24"/><path d="M10 23h3M17 23h3"/></svg><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas – na profilach tłoczonych w Polsce.</span></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.5a6 6 0 0 0-7.6 7.6L5 21l-.5 4 2.5 2.5 4-.5 7.9-7.9a6 6 0 0 0 7.6-7.6l-3.7 3.7-3.4-.6-.6-3.4z"/></svg><b>Sprawny montaż</b><span>Profesjonalne i doświadczone ekipy monterskie.</span></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="8" height="24" rx="1"/><path d="M13 9.5l6-3.5 6.5 3.7L13 27"/><path d="M13 19l10-2 3 7-13 4"/><circle cx="9" cy="23.5" r="1.2"/></svg><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru – dopasujemy zabudowę do Twoich oczekiwań.</span></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V8z"/><path d="M11.5 16l3 3 6-6"/></svg><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis.</span></div>
     </div>
   </div>
 </section>
@@ -811,6 +834,16 @@ let q=0;const tick=()=>{q=0;const vh=innerHeight;
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
 if(matchMedia('(hover:none)').matches){const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
  document.querySelectorAll('.grid6 .card').forEach(c=>io2.observe(c))}
+// powolne przybliżanie zdjęć
+document.body.classList.add('kb');
+// opinie: pasek przesuwający się w poziomie (zatrzymuje się po najechaniu / dotknięciu)
+const og=document.querySelector('.op-grid');
+if(og){const tr=document.createElement('div');tr.className='op-track';
+ const ops=[...og.querySelectorAll('.op')];ops.forEach(o=>tr.appendChild(o));
+ ops.forEach(o=>{const c=o.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c)});
+ og.appendChild(tr);og.classList.add('mq');
+ og.addEventListener('touchstart',()=>og.classList.add('hold'),{passive:true});
+ og.addEventListener('touchend',()=>setTimeout(()=>og.classList.remove('hold'),1500))}
 })();
 </script>
 </body>
