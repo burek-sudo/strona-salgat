@@ -1510,7 +1510,7 @@ textarea.inp{min-height:90px;resize:vertical}
       <p class="sub">Dokładnych wymiarów nie musisz znać – przed produkcją i tak mierzymy taras.</p>
       <div class="fld"><div class="fl"><span id="wLab">Szerokość (wzdłuż ściany domu)</span> <span id="wv"></span></div><input type="range" id="w" aria-labelledby="wLab" min="2" max="14" step="0.1" value="5"><div class="rl"><span>2 m</span><span>14 m</span></div></div>
       <div class="fld" id="dFld"><div class="fl">Wysięg (od ściany domu) <span id="dv"></span></div><input type="range" id="d" aria-label="Wysięg od ściany domu" min="2" max="6" step="0.1" value="3"><div class="rl"><span>2 m</span><span>6 m</span></div></div>
-      <div class="fld"><div class="fl"><span id="hLab">Wysokość z przodu</span> <span id="hv"></span></div><input type="range" id="h" aria-labelledby="hLab" min="2.1" max="3" step="0.05" value="2.3"><div class="rl"><span>2,1 m</span><span>3 m</span></div></div>
+      <div class="fld"><div class="fl"><span id="hLab">Wysokość z przodu</span> <span id="hv"></span></div><input type="range" id="h" aria-labelledby="hLab" min="2.1" max="3" step="0.05" value="2.2"><div class="rl"><span>2,1 m</span><span>3 m</span></div></div>
       <div class="note">Taras większy niż 14 × 6 m, narożny albo o nietypowym kształcie? Takie zabudowy wyceniamy indywidualnie – <a href="index.html#nietypowy">opisz swój taras</a>.</div>
       <div class="nav"><button class="btn line" onclick="go(0)">Wstecz</button><button class="btn" onclick="go(2)">Dalej</button></div>
     </div>
@@ -1608,7 +1608,7 @@ textarea.inp{min-height:90px;resize:vertical}
 
 <script>
 // ---------------- stan i ceny (netto, z montażem – cennik Salgat) ----------------
-const S={prod:'full',w:5,d:3,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:{ver:0,zf:0,zl:0,zr:0},odd:0,view:'render'};
+const S={prod:'full',w:5,d:3,hf:2.2,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:{ver:0,zf:0,zl:0,zr:0},odd:0,view:'render'};
 const GN={clear:'bezbarwne',graf:'grafit',milk:'mleczne',bronze:'brąz'};
 const PN={full:'Zabudowa tarasu',roof:'Zadaszenie tarasu',walls:'Same ściany przesuwne'};
 const HW=()=>S.hf+0.45;
