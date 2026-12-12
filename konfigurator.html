@@ -130,6 +130,21 @@ textarea.inp{min-height:90px;resize:vertical}
   .hr .back{display:none}
 }
 @media(min-width:1001px){.est.m{display:none}}
+/* poprawki z testu na telefonie (12.12) */
+.badge{display:flex;gap:12px}
+.step-now{display:none}
+.wym{font-weight:600;color:var(--mid)}
+.err{color:#a3261b;font-weight:600;font-size:14px;margin:8px 0 0}
+.st.off{opacity:.45;pointer-events:none;cursor:default}
+.est .foot{line-height:1.6}
+@media(max-width:1000px){
+  .steps{display:flex;gap:6px;overflow:visible}
+  .st{flex:1;justify-content:center;padding:8px 0}
+  .st span,.st.on span{display:none}
+  .step-now{display:block;max-width:1440px;margin:8px auto 0;padding:0 24px;font-weight:700;font-size:15px}
+  .left{transition:top .3s cubic-bezier(.2,.7,.2,1)}
+  .sg-h.ukryj~.app .left{top:0}
+}
 @media(max-width:560px){
   .panel{padding:22px 18px}
   .two{grid-template-columns:1fr}
@@ -1404,6 +1419,16 @@ textarea.inp{min-height:90px;resize:vertical}
 @media(max-width:680px){.sg-btn{display:none}.sg-logo img{height:44px}.sg-in{height:68px;padding:0 18px}.sg-menu.open{top:68px}.sg-sub .sg-in{height:44px;gap:18px}}
 @media print{.sg-h{display:none!important}}
 .sg-in{height:68px}.sg-logo img{height:44px}.sg-menu.open{top:68px}.sg-menu a[aria-current]::after{width:100%}
+
+/* 12.12: menu nad paskiem strefy montera; pasek strefy na telefonie w dwóch wierszach */
+.sg-menu.open{z-index:70}
+@media(max-width:1240px){.sg-tel{display:none}}
+@media(max-width:680px){
+.sg-sub .sg-in{height:auto;flex-wrap:wrap;white-space:normal;overflow:visible;padding:8px 18px 6px;gap:0 18px}
+.sg-sub b{width:100%;padding:2px 0}
+.sg-sl{flex-wrap:wrap;gap:0 18px!important;margin-left:0!important}
+.sg-sub a{padding:7px 0}
+}
 </style>
 </head>
 <body>
@@ -1411,7 +1436,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <div class="sg-h" role="banner"><div class="sg-in">
   <a href="index.html" class="sg-logo"><img src="img/logo-salgat.png" alt="Salgat – strona główna"></a>
   <nav class="sg-menu" id="sg-menu" aria-label="Menu główne">
-    <a href="index.html#oferta">Oferta</a><a href="zabudowy-tarasow.html">Realizacje</a><a href="index.html#pakiet">Co jest w cenie</a><a href="konfigurator.html" class="k" aria-current="page">Konfigurator 3D</a><a href="index.html#etapy">Jak pracujemy</a><a href="index.html#kontakt">Kontakt</a>
+    <a href="index.html#oferta">Oferta</a><a href="zabudowy-tarasow.html">Realizacje</a><a href="index.html#pakiet">Co jest w cenie</a><a href="konfigurator.html" class="k" aria-current="page">Konfigurator 3D</a><a href="index.html#etapy">Jak pracujemy</a><a href="index.html#faq">Częste pytania</a><a href="index.html#kontakt">Kontakt</a>
   </nav>
   <div class="sg-r">
     <div class="sg-tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+48795670760"><small>Salgat Studio</small>795 670 760</a></div>
@@ -1434,12 +1459,13 @@ textarea.inp{min-height:90px;resize:vertical}
   <div class="st" data-s="3"><i>4</i><span>Kolor i szkło</span></div>
   <div class="st" data-s="4"><i>5</i><span>Wyślij</span></div>
 </nav>
+<p class="step-now" id="stepNow" aria-live="polite">Krok 1 z 5: Produkt</p>
 
 <div class="app">
   <div class="left">
     <div class="view" id="view">
       <canvas id="c"></canvas>
-      <div class="badge"><b id="dimTxt">5 × 3,5 m</b> · <span id="areaTxt">17,5 m²</span></div>
+      <div class="badge"><b id="dimTxt">5 × 3,5 m</b><span id="areaTxt">17,5 m²</span></div>
       <div class="vt"><button class="on" data-m="render">Wizualizacja</button><button data-m="tech">Wymiary</button></div>
       <div class="zoom"><button onclick="zoomDetail()">🔍 Detal profilu</button><button onclick="zoomAll()">Cała zabudowa</button></div>
       <div class="concept">Model na profilach Salgat</div>
@@ -1478,7 +1504,7 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="fld"><div class="fl"><span id="wLab">Szerokość (wzdłuż ściany domu)</span> <span id="wv"></span></div><input type="range" id="w" aria-labelledby="wLab" min="2" max="14" step="0.1" value="5"><div class="rl"><span>2 m</span><span>14 m</span></div></div>
       <div class="fld" id="dFld"><div class="fl">Wysięg (od ściany domu) <span id="dv"></span></div><input type="range" id="d" aria-label="Wysięg od ściany domu" min="2" max="6" step="0.1" value="3.5"><div class="rl"><span>2 m</span><span>6 m</span></div></div>
       <div class="fld"><div class="fl"><span id="hLab">Wysokość z przodu</span> <span id="hv"></span></div><input type="range" id="h" aria-labelledby="hLab" min="2.1" max="3" step="0.05" value="2.3"><div class="rl"><span>2,1 m</span><span>3 m</span></div></div>
-      <div class="note">Taras większy niż 14 × 6 m, narożny albo o nietypowym kształcie? <a onclick="openOdd()">Opisz go i dołącz zdjęcia – wycenimy indywidualnie</a></div>
+      <div class="note">Taras większy niż 14 × 6 m, narożny albo o nietypowym kształcie? Takie zabudowy wyceniamy indywidualnie – <a href="index.html#nietypowy">opisz swój taras</a>.</div>
       <div class="nav"><button class="btn line" onclick="go(0)">Wstecz</button><button class="btn" onclick="go(2)">Dalej</button></div>
     </div>
 
@@ -1494,7 +1520,7 @@ textarea.inp{min-height:90px;resize:vertical}
       </div>
       <div class="note" id="wallsOnlyNote" style="display:none">System przesuwny (zimny) zamyka istniejącą zabudowę – altanę, wiatę, zadaszenie. Podaj wymiar otworu w świetle: między słupami i pod belką. System dobieramy sam: do 3,1 m – 3 tory, od 3,1 m – 4 tory, od 4,3 m – 5 torów (tyle samo skrzydeł). Powyżej 6 m – kaskada otwierana na dwie strony (2 × 3–5 skrzydeł). Masz kilka otworów albo nietypowy kształt? Opisz je w ostatnim kroku.</div>
       <div class="note" id="roofOnlyNote" style="display:none">Wybrałeś samo zadaszenie – ściany możesz dobudować w każdej chwili. Jeśli chcesz zobaczyć wersję ze ścianami, <a onclick="setProd('full')">przełącz na zabudowę</a></div>
-      <div id="oslBox"><div class="gt" style="margin-top:18px">Osłony: roleta dachowa i screeny ZIP <small style="font-weight:500;color:var(--mid)">· silnik Somfy + pilot</small></div>
+      <div id="oslBox"><div class="gt" style="margin-top:18px">Osłony: roleta dachowa i screeny ZIP <small style="font-weight:500;color:var(--mid);letter-spacing:0;text-transform:none">z silnikiem Somfy i pilotem</small></div>
       <div class="opts" id="osl">
         <div class="opt full" data-v="ver"><span class="chk">✓</span><div>Roleta dachowa Veranda<small id="pVer">markiza na szklanym dachu – cień i chłód latem</small></div></div>
         <div class="opt full" data-v="zf"><span class="chk">✓</span><div>Screen ZIP z przodu<small id="pZf">tkanina w prowadnicach – osłania od słońca, wiatru i owadów</small></div></div>
@@ -1546,16 +1572,17 @@ textarea.inp{min-height:90px;resize:vertical}
         <form id="f" onsubmit="return sendF(event)">
           <div class="two">
             <div><label class="l" for="k-imie">Imię i nazwisko *</label><input class="inp" id="k-imie" name="imie" autocomplete="name" required placeholder="Jan Kowalski"></div>
-            <div><label class="l" for="k-tel">Telefon *</label><input class="inp" id="k-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000"></div>
+            <div><label class="l" for="k-tel">Telefon <span class="wym">(telefon lub e-mail)</span></label><input class="inp" id="k-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
           </div>
           <div class="two">
-            <div><label class="l" for="k-mail">E-mail</label><input class="inp" id="k-mail" name="email" type="email" autocomplete="email" placeholder="adres@email.pl"></div>
+            <div><label class="l" for="k-mail">E-mail <span class="wym">(telefon lub e-mail)</span></label><input class="inp" id="k-mail" name="email" type="email" autocomplete="email" placeholder="adres@email.pl"></div>
             <div><label class="l" for="k-miasto">Miejscowość</label><input class="inp" id="k-miasto" name="miejscowosc" autocomplete="address-level2" placeholder="np. Katowice"></div>
           </div>
           <label class="l" for="k-uwagi">Uwagi (np. numer koloru RAL, podłoże, termin)</label>
           <textarea class="inp" id="k-uwagi" name="uwagi" placeholder="Opcjonalnie"></textarea>
           <label class="l" for="k-zdj">Dodatkowe zdjęcia tarasu (opcjonalnie)</label>
-          <input class="inp" id="k-zdj" name="zdjecia" type="file" accept="image/*,.pdf" multiple>
+          <input class="inp" id="k-zdj" name="zdjecia" type="file" accept="image/*" multiple data-zdjecia>
+          <p class="err" id="k-blad" role="alert" hidden></p>
           <div class="nav"><button type="button" class="btn line" onclick="go(3)">Wstecz</button><button class="btn" type="submit">Wyślij zapytanie</button></div>
           <p class="small">Wysłanie zapytania nie jest zamówieniem. Decyzję podejmujesz po rozmowie i pomiarze. Administratorem danych jest Salgat Sp. z o.o. – szczegóły w <a href="polityka-prywatnosci.html" target="_blank" style="color:var(--cu);text-decoration:underline">polityce prywatności</a>.</p>
         </form>
@@ -1571,19 +1598,6 @@ textarea.inp{min-height:90px;resize:vertical}
   </div>
 </div>
 
-<!-- MODAL: na wejściu -->
-<div class="ov" id="intro">
-  <div class="md">
-    <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
-    <h2>Konfigurator zabudowy 3D</h2>
-    <p>Ustaw wymiary, kolor i szkło – od razu zobaczysz model i orientacyjną cenę z montażem.</p>
-    <p><b>Jeżeli Twoja zabudowa ma nietypowy kształt – opisz nam ją oraz doślij zdjęcia. Wycenimy indywidualnie.</b></p>
-    <div class="acts">
-      <button class="btn" onclick="closeM()">Przejdź do konfiguratora</button>
-      <button class="btn line" onclick="closeM();openOdd()">Mam nietypowy kształt – opiszę go</button>
-    </div>
-  </div>
-</div>
 
 <script>
 // ---------------- stan i ceny (netto, z montażem – cennik Salgat) ----------------
@@ -1645,7 +1659,7 @@ function estHTML(){
   return `<div class="k">Cena orientacyjna z montażem</div>
   <div class="big">od ${zl(br)}</div><div class="net">${zl(net)} netto + VAT 8%</div>
   <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${calc().ind.map(x=>`<tr><td>${x}</td><td>indywidualnie</td></tr>`).join('')}</table>
-  <p class="foot">${PN[S.prod]} · pomiar, materiał, malowanie w dowolnym RAL, transport i montaż w cenie. Cena brutto z VAT 8% dla budynków mieszkalnych. Wiążącą cenę podajemy po pomiarze.</p>
+  <p class="foot">W cenie: pomiar, materiał, malowanie w dowolnym kolorze RAL, transport i montaż.<br>Cena brutto z VAT 8% (zabudowa przy domu mieszkalnym).<br>Wiążącą cenę podajemy po bezpłatnym pomiarze.</p>
   <button type="button" class="btn line pdfb" onclick="pdfViz()">Pobierz PDF z wizualizacją</button>`;
 }
 function render(){
@@ -1681,15 +1695,18 @@ function render(){
   if(window.build)window.build();
 }
 // ---------------- kroki ----------------
-let cur=0;
+let cur=0,doszedl=0;
+const NAZWY=['Produkt','Wymiary','Ściany','Kolor i szkło','Wyślij'];
 function go(i){
-  cur=i;
+  if(i>doszedl+1)i=doszedl+1;
+  cur=i;doszedl=Math.max(doszedl,i);
+  document.getElementById('stepNow').textContent='Krok '+(i+1)+' z 5: '+NAZWY[i];
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
-  document.querySelectorAll('.st').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});
-  if(i===4&&!S.odd){document.getElementById('sumBox').textContent=summary()}
+  document.querySelectorAll('.st').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===i);s.classList.toggle('done',k<i);s.classList.toggle('off',k>doszedl);s.setAttribute('aria-disabled',k>doszedl?'true':'false')});
+  if(i===4){document.getElementById('sumBox').textContent=summary()}
   if(innerWidth<1000)scrollTo({top:0,behavior:'smooth'});
 }
-document.querySelectorAll('.st').forEach(s=>s.onclick=()=>go(+s.dataset.s));
+document.querySelectorAll('.st').forEach(s=>s.onclick=()=>{const k=+s.dataset.s;if(k<=doszedl)go(k)});
 // ---------------- UI ----------------
 const bindR=(id,k)=>document.getElementById(id).oninput=e=>{S[k]=+e.target.value;render()};
 bindR('w','w');bindR('d','d');bindR('h','hf');
@@ -1703,53 +1720,74 @@ document.querySelectorAll('#walls .opt').forEach(o=>o.onclick=()=>{if(o.classLis
 document.querySelectorAll('#osl .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S.osl[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('#extras .opt').forEach(o=>o.onclick=()=>{o.classList.toggle('on');S[o.dataset.v]=o.classList.contains('on')?1:0;render()});
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.view=b.dataset.m;render()});
-function closeM(){document.getElementById('intro').classList.add('hide')}
-function openOdd(){
-  S.odd=1;go(4);
-  document.querySelector('#formWrap h2').textContent='Nietypowy kształt – wycenimy indywidualnie';
-  document.querySelector('#formWrap .sub').textContent='Opisz zabudowę (kształt, wymiary, podłoże) i koniecznie dołącz zdjęcia miejsca. Odezwiemy się z wyceną.';
-  document.getElementById('sumBox').style.display='none';
-  document.querySelector('#f textarea').placeholder='Opisz kształt tarasu, wymiary, podłoże, Twoje pomysły…';
-  document.querySelector('#f textarea').required=true;
-}
 function summary(){
   const {br,net}=calc();
-  let t=S.prod==='walls'?`${PN[S.prod]} · otwór w świetle ${n2(S.w)} × ${n2(S.hf)} m · ${(()=>{const hW=S.w>6?S.w/2:S.w,n=hW>=4.3?5:(hW>=3.1?4:3);return S.w>6?`kaskada ${2*n} skrzydeł (${n}T)`:`${n}T`})()}\nKolor: ${S.ralN}`:`${PN[S.prod]} · ${n1(S.w)} × ${n1(S.d)} m · wys. z przodu ${n2(S.hf)} m\nKolor: ${S.ralN}`;
-  if(S.prod!=='walls')t+=` · szkło dachu: ${GN[S.gRoof]}`;
-  if(S.prod==='walls')t+=` · szkło: ${GN[S.gWall]}`;
+  let t=S.prod==='walls'?`${PN[S.prod]}\nOtwór w świetle: ${n2(S.w)} × ${n2(S.hf)} m, ${(()=>{const hW=S.w>6?S.w/2:S.w,n=hW>=4.3?5:(hW>=3.1?4:3);return S.w>6?`kaskada ${2*n} skrzydeł (${n}T)`:`${n}T`})()}\nKolor: ${S.ralN}`:`${PN[S.prod]}\nWymiary: ${n1(S.w)} × ${n1(S.d)} m, wysokość z przodu ${n2(S.hf)} m\nKolor: ${S.ralN}`;
+  if(S.prod!=='walls')t+=`\nSzkło dachu: ${GN[S.gRoof]}`;
+  if(S.prod==='walls')t+=`\nSzkło: ${GN[S.gWall]}`;
   else if(S.prod!=='roof'){const w=[['front','front'],['left','lewy bok'],['right','prawy bok']].filter(x=>S.walls[x[0]]).map(x=>x[1]);
-    t+=`\nŚciany przesuwne: ${w.join(', ')||'brak'} · szkło: ${GN[S.gWall]}`}
+    t+=`\nŚciany przesuwne: ${w.join(', ')||'brak'}, szkło ${GN[S.gWall]}`}
   {const g=gab();if(g.l||g.r)t+=`
 Okna szczytowe: ${g.l&&g.r?'oba boki':(g.l?'lewy bok':'prawy bok')}`}
   const ex=[];if(S.led&&S.prod!=='walls')ex.push('LED');{const o=S.osl;{if(o.ver&&S.prod!=='walls')ex.push('roleta Veranda');const z=[o.zf&&'front',o.zl&&'lewy bok',o.zr&&'prawy bok'].filter(Boolean);if(z.length)ex.push('ZIP: '+z.join(', '))}}
   if(ex.length)t+=`\nDodatki: ${ex.join(', ')}`;
   return t+`\nCena orientacyjna: od ${zl(br)} brutto (${zl(net)} netto)`;
 }
-function pdfViz(){
-  const img=window._shot?window._shot():'', {rows,net,br}=calc(), d=new Date().toLocaleDateString('pl-PL');
-  const opis=summary().split('\n').slice(0,-1).map(l=>`<p>${l}</p>`).join('');
-  const w=window.open('','_blank');if(!w){alert('Zezwól na wyskakujące okna, aby pobrać PDF.');return}
-  w.document.write(`<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Salgat – wizualizacja ${n1(S.w)}×${n1(S.d)} m</title><style>
-  @page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#24282c;margin:0}
-  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #b8732f;padding-bottom:8px}
-  .top b{font-size:24px;letter-spacing:.08em}.top span{font-size:12px;color:#6b7278}
-  h1{font-size:19px;margin:16px 0 4px}.op p{margin:2px 0;font-size:13px;color:#3b4248}
-  img{width:100%;border:1px solid #e4ded6;border-radius:4px;margin:12px 0}
-  table{width:100%;border-collapse:collapse;font-size:13px}td{padding:6px 0;border-top:1px solid #e4ded6}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-  .sum td{border-top:2px solid #24282c;font-size:15px}.foot{font-size:11px;color:#6b7278;margin-top:14px;line-height:1.5}
-  .kon{margin-top:16px;padding:10px 12px;background:#f4efe9;font-size:12.5px;border-radius:4px}
-  </style></head><body>
-  <div class="top"><b>SALGAT</b><span>Wizualizacja z konfiguratora · ${d}</span></div>
-  <h1>${PN[S.prod]}</h1><div class="op">${opis}</div>
-  ${img?`<img src="${img}">`:''}
-  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1]*1.08)}</td></tr>`).join('')}${calc().ind.map(x=>`<tr><td>${x}</td><td>indywidualnie</td></tr>`).join('')}
-  <tr class="sum"><td>Cena orientacyjna brutto (VAT 8%)</td><td>od ${zl(br)}</td></tr><tr><td>netto</td><td>${zl(net)}</td></tr></table>
-  <p class="foot">W cenie: pomiar, materiał, szkło bezpieczne, malowanie w wybranym RAL, transport i montaż. VAT 8% dotyczy zabudów przy budynkach mieszkalnych. Wizualizacja poglądowa – wiążącą cenę podajemy na piśmie po bezpłatnym pomiarze.</p>
-  <div class="kon"><b>Salgat</b> · tel. 795 670 760 · biuro@salgat.pl · salgat.pl<br>Showroom Salgat Studio: Home Concept, al. Roździeńskiego 191, Katowice · produkcja: ul. Przyjaźni 69, Orzesze</div>
-  <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-  w.document.close();
+// PDF: strona A4 rysowana na płótnie i zapisywana od razu jako plik (bez okna drukowania)
+async function pdfViz(){
+  const btns=document.querySelectorAll('.pdfb');btns.forEach(x=>{x.disabled=true;x.textContent='Przygotowuję PDF…'});
+  try{
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const shot=window._shot?window._shot():'', {rows,net,br,ind}=calc(), d=new Date().toLocaleDateString('pl-PL');
+  const W=1240,H=1754,M=96,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const F=(w,s)=>x.font=w+' '+s+'px Archivo, Arial, sans-serif';
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const lines=(t,maxW)=>{const out=[];t.split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){out.push(l);l=w}else l=tt});out.push(l)});return out};
+  const kp=(rows.length+ind.length)>8,RH=kp?37:48;
+  let y=M;
+  x.fillStyle='#24282c';F(800,44);x.fillText('SALGAT',M,y+40);
+  F(500,22);x.fillStyle='#6b7278';x.textAlign='right';x.fillText('Wizualizacja z konfiguratora, '+d,W-M,y+38);x.textAlign='left';
+  y+=62;x.fillStyle='#b8732f';x.fillRect(M,y,W-2*M,4);y+=56;
+  x.fillStyle='#24282c';F(700,36);x.fillText(PN[S.prod],M,y);y+=20;
+  F(400,22);x.fillStyle='#3b4248';
+  summary().split('\n').slice(1,-1).forEach(t=>lines(t,W-2*M).forEach(l=>{y+=32;x.fillText(l,M,y)}));
+  y+=28;
+  if(shot){const im=new Image();im.src=shot;await im.decode();const zostaje=(H-M-150)-y-30-((rows.length+ind.length+2)*RH+40)-120;let iw=W-2*M,ih=Math.round(iw*im.height/im.width);if(ih>zostaje){ih=Math.max(260,zostaje);iw=Math.round(ih*im.width/im.height)}const ix=Math.round((W-iw)/2);x.drawImage(im,ix,y,iw,ih);x.strokeStyle='#e4ded6';x.lineWidth=2;x.strokeRect(ix,y,iw,ih);y+=ih+30}
+  const row=(l,r,bold,line)=>{x.strokeStyle=line||'#e4ded6';x.lineWidth=line?3:2;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();
+    F(bold?700:400,bold?26:21);x.fillStyle='#24282c';const ll=lines(l,W-2*M-260);ll.forEach((t,i)=>x.fillText(t,M,y+(kp?28:34)+i*(kp?25:28)));
+    F(700,bold?26:21);x.textAlign='right';x.fillText(r,W-M,y+(kp?28:34));x.textAlign='left';y+=(kp?12:20)+ll.length*(kp?25:28)};
+  rows.forEach(r=>row(r[0],zl(r[1]*1.08)));ind.forEach(t=>row(t,'indywidualnie'));
+  y+=6;row('Cena orientacyjna brutto (VAT 8%)','od '+zl(br),1,'#24282c');row('netto',zl(net));
+  y+=24;F(400,18);x.fillStyle='#6b7278';
+  lines('W cenie: pomiar, materiał, szkło bezpieczne, malowanie w wybranym kolorze RAL, transport i montaż. VAT 8% dotyczy zabudów przy budynkach mieszkalnych. Wizualizacja poglądowa – wiążącą cenę podajemy na piśmie po bezpłatnym pomiarze.',W-2*M).forEach(l=>{y+=26;x.fillText(l,M,y)});
+  const by=H-M-120;x.fillStyle='#f4efe9';x.fillRect(M,by,W-2*M,120);x.fillStyle='#24282c';
+  F(700,21);x.fillText('Salgat, tel. 795 670 760, biuro@salgat.pl, salgat.pl',M+24,by+44);
+  F(400,19);x.fillText('Showroom Salgat Studio: Home Concept, al. Roździeńskiego 191, Katowice',M+24,by+76);x.fillText('Produkcja: ul. Przyjaźni 69, Orzesze',M+24,by+104);
+  F(400,17);x.fillStyle='#6b7278';x.textAlign='right';x.fillText('Opracował: Marcin Burek',W-M,H-M+34);x.textAlign='left';
+  // JPEG w jednostronicowym pliku PDF
+  const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),ch=>ch.charCodeAt(0));
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=p=>{const u=typeof p==='string'?enc.encode(p):p;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{offs[n]=len;put(n+' 0 obj\n');(Array.isArray(body)?body:[body]).forEach(put);put('\nendobj\n')};
+  const cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+  put('%PDF-1.4\n%\xE2\xE3\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  obj(4,['<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n',jpg,'\nendstream']);
+  obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  const xr=len;put('xref\n0 6\n0000000000 65535 f \n');for(let n=1;n<=5;n++)put(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+  const blob=new Blob(parts,{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download='Salgat-'+PN[S.prod].toLowerCase().replace(/ /g,'-')+'-'+n1(S.w).replace(',','_')+'x'+n1(S.d).replace(',','_')+'m.pdf';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  }catch(e){alert('Nie udało się przygotować PDF. Spróbuj ponownie albo zadzwoń: 795 670 760.')}
+  finally{document.querySelectorAll('.pdfb').forEach(x=>{x.disabled=false;x.textContent='Pobierz PDF z wizualizacją'})}
 }
-function sendF(e){e.preventDefault();document.getElementById('formWrap').style.display='none';document.getElementById('ok').style.display='block';return false}
+go(0);
+function sendF(e){e.preventDefault();
+  const f=document.getElementById('f'),b=document.getElementById('k-blad'),tel=f.telefon.value.trim(),mail=f.email.value.trim(),okM=!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+  if((!tel&&!mail)||!okM){b.textContent=!okM?'Sprawdź adres e-mail – brakuje w nim „@” albo domeny.':'Podaj telefon albo e-mail – inaczej nie będziemy mogli odpowiedzieć.';b.hidden=false;(tel||!mail?f.email:f.telefon).focus();return false}
+  b.hidden=true;document.getElementById('formWrap').style.display='none';document.getElementById('ok').style.display='block';return false}
 render();
 </script>
 
@@ -2187,5 +2225,7 @@ window._G=G;window._shot=()=>{const s=new THREE.Vector2();R.getSize(s);const pr=
 (function loop(){ctl.update();R.render(scene,cam);requestAnimationFrame(loop)})();
 })();
 </script>
+<script src="zdjecia.js"></script>
+<script src="wspolne.js"></script>
 </body>
 </html>

@@ -403,6 +403,7 @@ legend{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(
 .types input:focus-visible+label{outline:2px solid var(--cu-t);outline-offset:2px}
 .types label{min-height:44px;display:inline-flex;align-items:center}
 input:focus,select:focus,textarea:focus{border-color:var(--cu-t);box-shadow:0 0 0 3px rgba(143,86,32,.35)}
+.wym{font-weight:600;color:var(--mid)}
 .err{color:#a3261b;font-weight:600;font-size:14.5px;margin:4px 0 6px}
 /* palec: większe cele w FAQ i stopce */
 .qa details{padding:10px 0}.qa summary{padding:6px 0;font-size:17px}.qa p{margin-top:6px;margin-bottom:6px}
@@ -439,6 +440,49 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
 .lb p{color:#fff;font-weight:700;margin-top:10px}
 .lb-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:3px;background:rgba(18,20,23,.7);color:#fff;font-size:26px;cursor:pointer}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
+/* === Poprawki z testu na telefonie (12.12) === */
+@media(max-width:1240px){.tel{display:none}}
+/* FAQ: plus/krzyżyk zawsze w tym samym miejscu */
+.qa summary::after{flex:none;width:24px;height:24px;display:grid;place-items:center;transform-origin:50% 50%}
+/* konfigurator na głównej: spokojne, jednolite tło */
+.konf-box{background:#fff}
+/* nietypowy kształt – osobna sekcja */
+.odd{padding:56px 0 0}
+.odd-box{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;padding:32px 36px;background:var(--sand)}
+.odd-box h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 8px}
+.odd-box p{color:var(--graf2);max-width:640px}
+/* kontakt: biuro i faktury jako osobna karta */
+.k-biuro{margin-top:14px}
+.person.biuro{margin-top:14px}
+/* menu – lista rozwijana zawsze pod paskiem, nie na logo */
+@media(max-width:1080px){.menu.open{position:absolute;top:100%}}
+@media(max-width:680px){
+  /* nagłówek: stała wysokość, bez przeskoków; chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę */
+  header{background:#faf8f5;box-shadow:0 1px 0 var(--line);transition:transform .3s var(--ease)}
+  header .nav,header.solid .nav{height:64px;transition:none}
+  header .logo img,header.solid .logo img{height:44px;transition:none}
+  .topbar,header.solid .topbar{height:36px;transition:none}
+  header.ukryj{transform:translateY(-100%)}
+  html{scroll-padding-top:110px}
+  .hero{padding-top:114px}
+  .hero-card{height:calc(100svh - 196px)}
+  /* jednolite odstępy między sekcjami */
+  section{padding:56px 0}
+  .news{padding:56px 0 0}
+  .oferta{padding-top:56px}
+  .konf{padding:56px 0 0}
+  .odd{padding-top:20px}
+  .odd-box{padding:26px 22px}
+  .hero .trust{margin-top:28px}
+  .trust div,.trust div:nth-child(even){padding:22px 0 4px;border-left:0}
+  .trust div:nth-child(even){padding-left:16px}
+  .trust div::before,.trust div:nth-child(even)::before{left:0}.trust div:nth-child(even)::before{left:16px}
+  /* showroom: bez kropek, przewijanie palcem i strzałkami */
+  .sl-dots{display:none}
+  .head-row{margin-bottom:24px}
+  .steps{margin-top:36px;gap:32px}
+  .people2{gap:14px}
+}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -573,6 +617,7 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
       <a href="#pakiet">Co jest w cenie</a>
       <a href="konfigurator.html" class="b2b">Konfigurator 3D</a>
       <a href="#etapy">Jak pracujemy</a>
+      <a href="#faq">Częste pytania</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="nav-r">
@@ -721,6 +766,19 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
   </div>
 </section>
 
+<!-- NIETYPOWY KSZTAŁT -->
+<section class="odd" id="nietypowy">
+  <div class="wrap">
+    <div class="odd-box rv">
+      <div>
+        <h2>Nietypowy kształt tarasu?</h2>
+        <p>Taras narożny, na dwóch ścianach, ze skosami albo większy niż 14 × 6 m? Opisz go i dołącz zdjęcia – wycenimy indywidualnie.</p>
+      </div>
+      <a href="#formularz" class="btn btn-cu" onclick="var o=document.getElementById('o');if(o&&!o.value)o.placeholder='Opisz kształt tarasu, wymiary i podłoże. Dołącz zdjęcia miejsca – bardzo nam pomogą.'">Opisz swój taras</a>
+    </div>
+  </div>
+</section>
+
 
 <!-- OPINIE -->
 <section class="opinie" id="opinie">
@@ -781,7 +839,7 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
       <details><summary>Jak długo czeka się na realizację?</summary><p>Termin ustalamy indywidualnie przy umowie – zależy od zakresu, koloru RAL i rodzaju szkła. Konkretny termin podajemy na piśmie.</p></details>
       <details><summary>Jakie szkło stosujecie?</summary><p>Wyłącznie szkło bezpieczne: na dachu klejone VSG, w ścianach hartowane lub klejone. Do wyboru bezbarwne, grafitowe, brązowe i mleczne.</p></details>
       <details><summary>Czy zadaszenie wytrzyma śnieg?</summary><p>Tak – konstrukcję dobieramy do strefy śniegowej, w której stoi Twój dom. Przy szerszych tarasach stosujemy dodatkowy słup, żeby belka się nie uginała.</p></details>
-      <details><summary>Czy mój taras ma nietypowy kształt – dacie radę?</summary><p>Tak. Robimy zabudowy narożne, na dwóch ścianach, ze skosami i przy różnicach poziomów. Opisz nam taras i dołącz zdjęcia – wycenimy indywidualnie.</p></details>
+      <details><summary>Czy mój taras ma nietypowy kształt – dacie radę?</summary><p>Tak. Robimy zabudowy narożne, na dwóch ścianach, ze skosami i przy różnicach poziomów. <a href="#nietypowy">Opisz nam taras i dołącz zdjęcia</a> – wycenimy indywidualnie.</p></details>
       <details><summary>Czy mogę zobaczyć konstrukcje na żywo?</summary><p>Tak – w naszym showroomie Salgat Studio w Centrum Wnętrz Home Concept w Katowicach (al. Roździeńskiego 191).</p></details>
     </div>
   </div>
@@ -801,7 +859,8 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
         <div class="person"><b>Marcin Burek</b><span class="role">Sprzedaż i B2B</span><a href="tel:+48723128045">723 128 045</a><a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></div>
         <div class="person"><b>Błażej Orzechowski</b><span class="role">Sprzedaż i produkcja</span><a href="tel:+48603430555">603 430 555</a><a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></div>
       </div>
-      <p class="k-biuro"><b>Biuro i faktury:</b> Anna Opozda, <a href="tel:+48508865266">508 865 266</a>, <a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></p>
+      <p class="k-sub">Biuro i faktury</p>
+      <div class="person"><b>Anna Opozda</b><span class="role">Biuro, faktury i płatności</span><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></div>
     </div>
     <form id="formularz" novalidate onsubmit="return wyslij(event,this)">
       <h3>Bezpłatna wycena</h3>
@@ -817,15 +876,15 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
       </fieldset>
       <div class="f2">
         <div class="fld"><label for="n">Imię / nazwa firmy</label><input id="n" name="imie" autocomplete="name" placeholder="Jan Kowalski"></div>
-        <div class="fld"><label for="p">Telefon</label><input id="p" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" aria-describedby="kontakt-blad"></div>
+        <div class="fld"><label for="p">Telefon <span class="wym">(telefon lub e-mail)</span></label><input id="p" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" aria-describedby="kontakt-blad"></div>
       </div>
       <div class="f2">
-        <div class="fld"><label for="e">E-mail</label><input id="e" name="email" type="email" autocomplete="email" placeholder="adres@email.pl" aria-describedby="kontakt-blad"></div>
+        <div class="fld"><label for="e">E-mail <span class="wym">(telefon lub e-mail)</span></label><input id="e" name="email" type="email" autocomplete="email" placeholder="adres@email.pl" aria-describedby="kontakt-blad"></div>
         <div class="fld"><label for="m">Miejscowość realizacji</label><input id="m" name="miejscowosc" autocomplete="address-level2" placeholder="np. Katowice"></div>
       </div>
       <div class="fld"><label for="w">Orientacyjne wymiary (szer. × wysięg)</label><input id="w" name="wymiary" placeholder="np. 5 × 3,5 m"></div>
       <div class="fld"><label for="o">Opis lub pytanie</label><textarea id="o" name="opis" placeholder="Napisz kilka słów o projekcie – kształt, podłoże, Twoje pomysły."></textarea></div>
-      <div class="fld"><label for="f">Zdjęcia miejsca montażu (bardzo nam pomogą)</label><input id="f" name="zdjecia" type="file" accept="image/*,.pdf" multiple></div>
+      <div class="fld"><label for="f">Zdjęcia miejsca montażu (bardzo nam pomogą)</label><input id="f" name="zdjecia" type="file" accept="image/*" multiple data-zdjecia></div>
       <p class="err" id="kontakt-blad" role="alert" hidden>Podaj telefon albo e-mail – inaczej nie będziemy mogli odpowiedzieć.</p>
       <button class="btn btn-cu" type="submit">Wyślij zapytanie</button>
       <p class="small">Twoje dane wykorzystamy wyłącznie do przygotowania wyceny. Administratorem danych jest Salgat Sp. z o.o. – szczegóły w <a href="polityka-prywatnosci.html" style="text-decoration:underline">polityce prywatności</a>.</p>
@@ -839,8 +898,8 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
     <div class="ft">
       <div><img src="img/logo-salgat-biale.png" alt="Salgat" loading="lazy" decoding="async"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole – z pomiarem, produkcją i montażem w jednej cenie.</p></div>
       <div><h4>Oferta</h4><ul><li><a href="zabudowy-tarasow.html">Zabudowy tarasów</a></li><li><a href="zadaszenia.html">Zadaszenia</a></li><li><a href="pergole.html">Pergole</a></li><li><a href="systemy-przesuwne.html">Systemy przesuwne</a></li><li><a href="screen-veranda.html">Screen i Veranda</a></li></ul></div>
-      <div><h4>Firma</h4><ul><li><a href="zabudowy-tarasow.html">Realizacje</a></li><li><a href="#opinie">Opinie</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="poradnik.html">Poradnik</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul class="fk2"><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><span class="fp"><em>Kamil Czarniecki</em><small>właściciel, salon</small><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></span><span class="fp"><em>Anna Opozda</em><small>biuro i faktury</small><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></span></li><li class="fk"><b>Produkcja i B2B</b><span>Hala produkcyjna</span><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><span class="fp"><em>Marcin Burek</em><small>sprzedaż i B2B</small><a href="tel:+48723128045">723 128 045</a><a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></span><span class="fp"><em>Błażej Orzechowski</em><small>sprzedaż i produkcja</small><a href="tel:+48603430555">603 430 555</a><a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></span></li></ul></div>
+      <div><h4>Firma</h4><ul><li><a href="zabudowy-tarasow.html">Realizacje</a></li><li><a href="#opinie">Opinie</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#faq">Częste pytania</a></li><li><a href="poradnik.html">Poradnik</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul class="fk2"><li class="fk"><b>Showroom Salgat Studio</b><span>Home Concept</span><span>al. Roździeńskiego 191</span><span>40-315 Katowice</span><span class="fp"><em>Kamil Czarniecki</em><small>właściciel, salon</small><a href="tel:+48795670760">795 670 760</a><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></span></li><li class="fk"><b>Produkcja i B2B</b><span>Hala produkcyjna</span><span>ul. Przyjaźni 69</span><span>43-180 Orzesze</span><span class="fp"><em>Marcin Burek</em><small>sprzedaż i B2B</small><a href="tel:+48723128045">723 128 045</a><a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></span><span class="fp"><em>Błażej Orzechowski</em><small>sprzedaż i produkcja</small><a href="tel:+48603430555">603 430 555</a><a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></span></li><li class="fk"><b>Biuro i faktury</b><span class="fp"><em>Anna Opozda</em><small>faktury i płatności</small><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></span></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 SALGAT Aluminium &amp; Glass Constructions</span><span>Opracowanie i wizualizacja: Marcin Burek</span><span class="cp-l"><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="polityka-prywatnosci.html#cookies">Cookies</a></span></div>
   </div>
@@ -849,11 +908,19 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
 <div class="mcta"><a href="tel:+48795670760" class="btn btn-line">Zadzwoń</a><a href="#formularz" class="btn btn-cu">Bezpłatna wycena</a></div>
 
 <script>
-const h=document.querySelector('header');
-const onS=()=>h.classList.toggle('solid',scrollY>30);onS();addEventListener('scroll',onS);
+const h=document.querySelector('header'),mnu=document.getElementById('menu'),brg=document.querySelector('.burger');
+const zamknijMenu=()=>{mnu.classList.remove('open');brg.setAttribute('aria-expanded','false')};
+// telefon: pasek chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
+let lastY=scrollY;
+const onS=()=>{const y=scrollY;h.classList.toggle('solid',y>30);
+  if(innerWidth<=680){if(mnu.classList.contains('open')){if(Math.abs(y-lastY)>40)zamknijMenu();else return}
+    h.classList.toggle('ukryj',y>lastY&&y>140);}else h.classList.remove('ukryj');
+  lastY=y};
+onS();addEventListener('scroll',onS,{passive:true});
+document.addEventListener('click',e=>{if(mnu.classList.contains('open')&&!h.contains(e.target))zamknijMenu()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',zamknijMenu));
 // pokaz slajdów showroomu: 7 s, pauza po najechaniu / zaznaczeniu, bez autoodtwarzania przy ograniczeniu ruchu
 const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.slides').forEach(sl=>{
@@ -900,5 +967,7 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:tru
 document.body.classList.add('kb');
 })();
 </script>
+<script src="zdjecia.js"></script>
+<script src="wspolne.js"></script>
 </body>
 </html>

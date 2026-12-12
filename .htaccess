@@ -1,0 +1,51 @@
+# Salgat – ustawienia serwera dla nowej strony (działa na serwerze salgat.pl / cyber_Folks, GitHub Pages go pomija)
+# Przygotowane 12.12.2026: przekierowania 301 ze starych adresów strony (Joomla) i własna strona 404.
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# https i bez www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://salgat.pl%{REQUEST_URI} [L,R=301]
+
+# stara strona główna Joomli
+RewriteRule ^index\.php$ / [L,R=301]
+
+# oferta
+RewriteRule ^oferta/zabudowy-tarasow/?$ /zabudowy-tarasow.html [L,R=301]
+RewriteRule ^zabudowa-szklana-tarasu/?$ /zabudowy-tarasow.html [L,R=301]
+RewriteRule ^zabudowa-tarasu-z-poliweglanu/?$ /zabudowy-tarasow.html [L,R=301]
+RewriteRule ^galeria/?$ /zabudowy-tarasow.html [L,R=301]
+
+RewriteRule ^oferta/zadaszenia-aluminiowo-szklane(/daszki-szklane)?/?$ /zadaszenia.html [L,R=301]
+RewriteRule ^zadaszenia-tarasow(-slask)?/?$ /zadaszenia.html [L,R=301]
+RewriteRule ^zadaszenia-tarasu-(na-wymiar|poznan|z-poliweglanu)/?$ /zadaszenia.html [L,R=301]
+RewriteRule ^zadaszenie-tarasu-opole/?$ /zadaszenia.html [L,R=301]
+
+RewriteRule ^oferta/pergole/?$ /pergole.html [L,R=301]
+RewriteRule ^pergole000/?$ /pergole.html [L,R=301]
+
+RewriteRule ^oferta/szklane-sciany-przesuwne/?$ /systemy-przesuwne.html [L,R=301]
+RewriteRule ^scianki-caloszklane/?$ /systemy-przesuwne.html [L,R=301]
+
+RewriteRule ^oferta/system-veranda/?$ /screen-veranda.html [L,R=301]
+RewriteRule ^(oferta/)?markizy-i-zaslony-panoramiczne/?$ /screen-veranda.html [L,R=301]
+RewriteRule ^oferta/refleksole/?$ /screen-veranda.html [L,R=301]
+
+# balustrad nie ma w nowej ofercie – na stronę główną (do potwierdzenia przez Marcina)
+RewriteRule ^oferta/balustrady(/.*)?$ / [L,R=301]
+RewriteRule ^balustrady-(katowice|krakow|opole|wroclaw)/?$ / [L,R=301]
+
+# firma i kontakt
+RewriteRule ^o-firmie/?$ / [L,R=301]
+RewriteRule ^montaz/?$ /#etapy [NE,L,R=301]
+RewriteRule ^kontakt/?$ /#kontakt [NE,L,R=301]
+RewriteRule ^polityka-prywatnosci/?$ /polityka-prywatnosci.html [L,R=301]
+
+# blog → poradnik
+RewriteRule ^blog(/.*)?$ /poradnik.html [L,R=301]
+</IfModule>
