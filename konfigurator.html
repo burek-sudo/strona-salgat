@@ -1487,11 +1487,11 @@ textarea.inp{min-height:90px;resize:vertical}
       <h2>Wybierz produkt</h2>
       <p class="sub">Kliknij jedną z opcji – możesz ją zmienić w każdej chwili.</p>
       <div class="prod" id="prod">
-        <div class="card" data-v="full">
+        <div class="card on" data-v="full">
           <svg viewBox="0 0 124 78"><polygon points="8,74 102,74 122,60 28,60" fill="#ebe4da"/><rect x="30" y="3" width="90" height="57" rx="1" fill="#f2ede6"/><polygon points="20,34 100,34 116,21 36,21" fill="#c6d9e3" stroke="#24282c" stroke-width="1.6" stroke-linejoin="round"/><g stroke="#24282c" stroke-width="1"><line x1="36" y1="34" x2="52" y2="21"/><line x1="52" y1="34" x2="68" y2="21"/><line x1="68" y1="34" x2="84" y2="21"/><line x1="84" y1="34" x2="100" y2="21"/></g><polygon points="100,34 116,21 116,60 100,72" fill="#d3e5ee" stroke="#24282c" stroke-width="1.4" stroke-linejoin="round"/><line x1="108" y1="27.5" x2="108" y2="66" stroke="#24282c" stroke-width=".9"/><rect x="20" y="34" width="80" height="38" fill="#e2eef4" stroke="#24282c" stroke-width="1.4"/><g stroke="#24282c" stroke-width=".9"><line x1="40" y1="34" x2="40" y2="72"/><line x1="60" y1="34" x2="60" y2="72"/><line x1="80" y1="34" x2="80" y2="72"/></g><g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"><line x1="25" y1="64" x2="33" y2="44"/><line x1="65" y1="64" x2="73" y2="44"/><line x1="103" y1="60" x2="106" y2="44"/></g><line x1="19" y1="34.5" x2="101" y2="34.5" stroke="#24282c" stroke-width="3.4"/><g stroke="#24282c" stroke-width="3" stroke-linecap="square"><line x1="21" y1="35" x2="21" y2="72"/><line x1="99" y1="35" x2="99" y2="72"/></g></svg>
           <div><b>Zabudowa tarasu</b><small>Dach ze szkła + szklane ściany przesuwne. Taras na cały rok.</small></div>
         </div>
-        <div class="card on" data-v="roof">
+        <div class="card" data-v="roof">
           <svg viewBox="0 0 124 78"><polygon points="8,74 102,74 122,60 28,60" fill="#ebe4da"/><rect x="30" y="3" width="90" height="57" rx="1" fill="#f2ede6"/><polygon points="20,72 100,72 116,60 36,60" fill="#ddd3c5"/><polygon points="20,34 100,34 116,21 36,21" fill="#c6d9e3" stroke="#24282c" stroke-width="1.6" stroke-linejoin="round"/><g stroke="#24282c" stroke-width="1"><line x1="36" y1="34" x2="52" y2="21"/><line x1="52" y1="34" x2="68" y2="21"/><line x1="68" y1="34" x2="84" y2="21"/><line x1="84" y1="34" x2="100" y2="21"/></g><line x1="19" y1="34.5" x2="101" y2="34.5" stroke="#24282c" stroke-width="3.4"/><g stroke="#24282c" stroke-width="3" stroke-linecap="square"><line x1="21" y1="35" x2="21" y2="72"/><line x1="99" y1="35" x2="99" y2="72"/></g></svg>
           <div><b>Zadaszenie tarasu</b><small>Szklany dach na słupach. Ściany możesz dobudować później.</small></div>
         </div>
@@ -1608,7 +1608,7 @@ textarea.inp{min-height:90px;resize:vertical}
 
 <script>
 // ---------------- stan i ceny (netto, z montażem – cennik Salgat) ----------------
-const S={prod:'roof',w:5,d:3,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:{ver:0,zf:0,zl:0,zr:0},odd:0,view:'render'};
+const S={prod:'full',w:5,d:3,hf:2.3,walls:{front:1,left:1,right:1,gable:1},ral:'#383e42',ralN:'RAL 7016 antracyt',gRoof:'clear',gWall:'clear',led:0,osl:{ver:0,zf:0,zl:0,zr:0},odd:0,view:'render'};
 const GN={clear:'bezbarwne',graf:'grafit',milk:'mleczne',bronze:'brąz'};
 const PN={full:'Zabudowa tarasu',roof:'Zadaszenie tarasu',walls:'Same ściany przesuwne'};
 const HW=()=>S.hf+0.45;
