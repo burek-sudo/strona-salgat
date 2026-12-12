@@ -490,6 +490,13 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
 .ft ul.fk2{row-gap:26px}
 .grid6,.op-grid{scrollbar-width:none}.grid6::-webkit-scrollbar,.op-grid::-webkit-scrollbar{display:none}
 .mcta.ukryj-k{transform:translateY(140%)}
+/* Co jest w cenie: ciemna karta w marginesach strony, jak pozostałe bloki (12.12) */
+.pakiet{background:none;overflow:visible}
+.pakiet::after{display:none}
+.pakiet>.wrap{background:var(--graf);color:#fff;border-radius:4px;max-width:1184px;width:calc(100% - 56px);padding:64px 56px;position:relative;overflow:hidden}
+.pakiet>.wrap::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;border:1px solid rgba(240,196,147,.18);pointer-events:none}
+@media(max-width:1080px){.pakiet>.wrap{padding:48px 36px}}
+@media(max-width:680px){.pakiet>.wrap{width:calc(100% - 40px);padding:28px 20px}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -779,7 +786,7 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
     <div class="odd-box rv">
       <div>
         <h2>Nietypowy kształt tarasu?</h2>
-        <p>Taras narożny, na dwóch ścianach, ze skosami albo większy niż 14 × 6 m? Opisz go i dołącz zdjęcia – wycenimy indywidualnie.</p>
+        <p>Taras narożny, wykusze, albo uskoki? Opisz go i dołącz zdjęcia – wycenimy indywidualnie.</p>
       </div>
       <a href="#formularz" class="btn btn-cu" onclick="var o=document.getElementById('o');if(o&&!o.value)o.placeholder='Opisz kształt tarasu, wymiary i podłoże. Dołącz zdjęcia miejsca – bardzo nam pomogą.'">Opisz swój taras</a>
     </div>
