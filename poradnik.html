@@ -227,16 +227,19 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:10px 0 14px;font-wei
 section{padding-top:22px;scroll-margin-top:14px}
 h2{font-size:clamp(22px,2.6vw,28px);margin:34px 0 10px;line-height:1.25;letter-spacing:-.01em}
 p,li{color:var(--graf2)}ul{padding-left:22px}li{margin:6px 0}b{color:var(--graf)}
-.up{font-size:13.5px;color:var(--mid);text-decoration:none}.up:hover{color:var(--cu)}
+.up{font-size:13.5px;color:var(--mid);text-decoration:none;display:inline-block;padding:10px 0}.up:hover{color:var(--cu)}
 .cta{display:flex;gap:22px;align-items:center;justify-content:space-between;background:var(--graf);color:#fff;border-radius:4px;padding:26px 28px;margin:40px 0 10px}
 .cta b{display:block;color:#fff;font-size:20px;margin-bottom:4px}.cta span{color:#d9d3cb;font-size:15px}
-.btn{background:var(--cu);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px;white-space:nowrap}.btn:hover{background:var(--cu-d)}
+.btn{background:var(--cu);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px;white-space:nowrap}
+@media(max-width:400px){.btn{white-space:normal;display:inline-block;text-align:center;max-width:100%}}
+footer a{display:inline-block;padding:6px 0}.btn:hover{background:var(--cu-d)}
 .kontakt{background:var(--sand);border-radius:4px;padding:26px 28px;margin:50px 0 0}
 .kontakt h2{margin-top:0}
 main{padding-bottom:70px}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mid);font-size:13.5px}
 footer .wrap{max-width:1240px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:700px){.wrap{padding:0 20px}.spis ol{columns:1}.cta{flex-direction:column;align-items:flex-start}.top a.tel{display:none}}
+@media(max-width:760px){.hero{background-image:linear-gradient(rgba(20,22,24,.55),rgba(20,22,24,.7)),url(img/zachod-m.webp)!important}}
 </style>
 <style id="sg-css">
 .sg-h{position:sticky;top:0;z-index:60;background:#faf8f5;box-shadow:0 1px 0 #e4ded6;font-family:Archivo,"Segoe UI",Arial,sans-serif;color:#24282c;line-height:1.4}
@@ -291,7 +294,6 @@ footer .wrap{max-width:1240px;display:flex;justify-content:space-between;flex-wr
 
 </div>
 <div class="hero"><div class="wrap">
-  <div class="k">Poradnik Salgat</div>
   <h1>Zadaszenie i zabudowa tarasu ze szkła – co warto wiedzieć</h1>
   <p>Zebraliśmy tu odpowiedzi na pytania, które słyszymy przy każdej wycenie. Konkretnie i bez marketingowych sloganów, tak jak tłumaczymy to klientom na pomiarze.</p>
 </div></div>

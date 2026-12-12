@@ -482,7 +482,14 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
   .head-row{margin-bottom:24px}
   .steps{margin-top:36px;gap:32px}
   .people2{gap:14px}
+  form{padding:26px 20px}
 }
+/* pełny test 12.12: karta showroomu na telefonie, odstępy w stopce, bez paska przewijania pod kartami */
+@media(max-width:1080px){.news-card .tx{padding:32px 24px}}
+@media(max-width:680px){.news-card .tx{padding:26px 20px}}
+.ft ul.fk2{row-gap:26px}
+.grid6,.op-grid{scrollbar-width:none}.grid6::-webkit-scrollbar,.op-grid::-webkit-scrollbar{display:none}
+.mcta.ukryj-k{transform:translateY(140%)}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -943,6 +950,8 @@ links.forEach(a=>{const el=document.querySelector(a.getAttribute('href'));if(el)
 // pasek na telefonie dopiero po filmie
 const hc=document.querySelector('.hero-card'),mc=document.querySelector('.mcta');
 if(hc&&mc)new IntersectionObserver(es=>mc.classList.toggle('show',!es[0].isIntersecting)).observe(hc);
+// przy formularzu kontaktowym pasek „Zadzwoń / Bezpłatna wycena” nie jest potrzebny – nie zasłania przycisku Wyślij
+const kt=document.getElementById('kontakt');if(kt&&mc)new IntersectionObserver(es=>mc.classList.toggle('ukryj-k',es[0].isIntersecting),{rootMargin:'0px 0px -30% 0px'}).observe(kt);
 // formularz: telefon albo e-mail
 function wyslij(e,f){e.preventDefault();const blad=f.querySelector('#kontakt-blad'),tel=f.telefon.value.trim(),mail=f.email.value.trim();
   const okMail=!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
