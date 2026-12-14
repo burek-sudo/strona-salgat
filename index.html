@@ -516,6 +516,28 @@ footer img{height:64px;margin-bottom:14px}
 .pakiet>.wrap::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;border:1px solid rgba(240,196,147,.18);pointer-events:none}
 @media(max-width:1080px){.pakiet>.wrap{padding:48px 36px}}
 @media(max-width:680px){.pakiet>.wrap{width:calc(100% - 40px);padding:28px 20px}}
+/* Co jest w cenie – mniejsza wersja: lista w 2 kolumnach, niższe zdjęcie (14.12) */
+.pakiet{padding:64px 0}
+.pakiet>.wrap{padding:44px 48px}
+.pk-grid{grid-template-columns:.85fr 1.4fr;gap:48px;align-items:stretch}
+.pk-grid>.rv:first-child,.pakiet .pk-sys{height:100%}
+.pakiet .pk-sys img{height:100%;min-height:260px;object-fit:cover}
+.pakiet h2{margin-bottom:10px}
+.pakiet .lead{font-size:17px}
+.pk-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:22px;border-top:0}
+.pk-list li{display:block;padding:12px 0;border-bottom:0;border-top:1px solid rgba(255,255,255,.14)}
+.pk-list b{display:block;font-size:16px;margin-bottom:3px}
+.pk-list span{font-size:14px}
+@media(max-width:1080px){.pk-grid{grid-template-columns:1fr;gap:28px}.pakiet .pk-sys img{height:220px;min-height:0}.pakiet>.wrap{padding:40px 36px}}
+@media(max-width:680px){.pakiet{padding:44px 0}.pakiet>.wrap{padding:24px 20px}.pakiet .pk-sys img{height:150px}.pakiet .lead{font-size:15.5px}.pk-list{column-gap:16px}.pk-list li{padding:10px 0}.pk-list b{font-size:15px}.pk-list span{font-size:13px;line-height:1.4}}
+/* Częste pytania – ciaśniej (14.12) */
+.faq{padding:72px 0}
+.faq-grid{gap:56px}
+.qa details{padding:6px 0}
+.qa summary{font-size:16.5px;padding:7px 0}
+.qa p{margin:4px 0 8px;font-size:15px;line-height:1.55}
+@media(max-width:1080px){.faq-grid{gap:20px}}
+@media(max-width:680px){.faq{padding:48px 0}.qa summary{font-size:16px}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -691,8 +713,8 @@ footer img{height:64px;margin-bottom:14px}
   <div class="wrap">
     <div class="trust rv">
       <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14l7 4v-4l7 4v-4l7 4V6h3v22z"/><path d="M4 28h24"/><path d="M10 23h3M17 23h3"/></svg><b>Własna produkcja</b><span>Każda zabudowa powstaje u nas – na profilach tłoczonych w Polsce.</span></div>
-      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.5a6 6 0 0 0-7.6 7.6L5 21l-.5 4 2.5 2.5 4-.5 7.9-7.9a6 6 0 0 0 7.6-7.6l-3.7 3.7-3.4-.6-.6-3.4z"/></svg><b>Sprawny montaż</b><span>Profesjonalne i doświadczone ekipy monterskie.</span></div>
       <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="8" height="24" rx="1"/><path d="M13 9.5l6-3.5 6.5 3.7L13 27"/><path d="M13 19l10-2 3 7-13 4"/><circle cx="9" cy="23.5" r="1.2"/></svg><b>Dowolny kolor RAL</b><span>Ponad 200 kolorów do wyboru – dopasujemy zabudowę do Twoich oczekiwań.</span></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.5a6 6 0 0 0-7.6 7.6L5 21l-.5 4 2.5 2.5 4-.5 7.9-7.9a6 6 0 0 0 7.6-7.6l-3.7 3.7-3.4-.6-.6-3.4z"/></svg><b>Sprawny montaż</b><span>Profesjonalne i doświadczone ekipy monterskie.</span></div>
       <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.5-4.3 11.3-10 13-5.7-1.7-10-6.5-10-13V8z"/><path d="M11.5 16l3 3 6-6"/></svg><b>Gwarancja i serwis</b><span>Na każdą zabudowę dajemy gwarancję i zapewniamy serwis.</span></div>
     </div>
   </div>
@@ -772,14 +794,14 @@ footer img{height:64px;margin-bottom:14px}
     </div>
     <div class="rv">
       <h2>Co jest w cenie</h2>
-      <p class="lead">Nasza oferta to gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co naprawdę jest w środku.</p>
+      <p class="lead">Gotowy taras, nie „sam materiał”. Porównując wyceny, sprawdź, co jest w środku.</p>
       <ul class="pk-list">
-        <li><b>Pomiar u Ciebie</b><span>Dokładne wymiary, możliwości montażu, poziomy i podłoże – przed umową.</span></li>
+        <li><b>Pomiar u Ciebie</b><span>Wymiary, poziomy i podłoże sprawdzamy przed umową.</span></li>
         <li><b>Rozwiązania systemowe</b><span>Własne profile aluminiowe, szkło VSG&nbsp;/&nbsp;ESG.</span></li>
-        <li><b>Malowanie w RAL</b><span>Malujemy proszkowo w dowolnym kolorze RAL, dobranym do Twoich okien, drzwi i elewacji.</span></li>
-        <li><b>Transport</b><span>Dowozimy cały materiał na miejsce montażu.</span></li>
-        <li><b>Montaż dwuetapowy</b><span>Najpierw konstrukcja, potem szkło i wykończenie.</span></li>
-        <li><b>Obsługa posprzedażowa</b><span>Gwarancja i serwis także po latach. Jeśli coś wymaga regulacji, przyjeżdżamy.</span></li>
+        <li><b>Malowanie w RAL</b><span>Dowolny kolor, dobrany do okien i elewacji.</span></li>
+        <li><b>Transport</b><span>Dowozimy cały materiał na miejsce.</span></li>
+        <li><b>Montaż dwuetapowy</b><span>Najpierw konstrukcja, potem szkło.</span></li>
+        <li><b>Obsługa posprzedażowa</b><span>Gwarancja i serwis także po latach.</span></li>
       </ul>
     </div>
   </div>
@@ -867,7 +889,7 @@ footer img{height:64px;margin-bottom:14px}
       <a href="poradnik.html" class="btn btn-line" style="margin-top:18px">Poradnik: 17 tematów</a>
     </div>
     <div class="qa">
-      <details open><summary>Ile kosztuje zabudowa tarasu?</summary><p>Zależy od wymiarów, rodzaju szkła i dodatków. Orientacyjną cenę z montażem sprawdzisz w kilka minut w naszym <a href="konfigurator.html">konfiguratorze 3D</a>. Ostateczną kwotę podajemy na piśmie po bezpłatnym pomiarze.</p></details>
+      <details><summary>Ile kosztuje zabudowa tarasu?</summary><p>Zależy od wymiarów, rodzaju szkła i dodatków. Orientacyjną cenę z montażem sprawdzisz w kilka minut w naszym <a href="konfigurator.html">konfiguratorze 3D</a>. Ostateczną kwotę podajemy na piśmie po bezpłatnym pomiarze.</p></details>
       <details><summary>Co jest w cenie?</summary><p>Wszystko, czego potrzeba do gotowego tarasu: pomiar, materiał, szkło bezpieczne, malowanie w wybranym kolorze RAL, transport i montaż. Nie doliczamy ukrytych opłat.</p></details>
       <details><summary>Jak długo czeka się na realizację?</summary><p>Termin ustalamy indywidualnie przy umowie – zależy od zakresu, koloru RAL i rodzaju szkła. Konkretny termin podajemy na piśmie.</p></details>
       <details><summary>Jakie szkło stosujecie?</summary><p>Wyłącznie szkło bezpieczne: na dachu klejone VSG, w ścianach hartowane lub klejone. Do wyboru bezbarwne, grafitowe, brązowe i mleczne.</p></details>
