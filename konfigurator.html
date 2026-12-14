@@ -1621,10 +1621,19 @@ const ZIP={c:[100,125,150,175,200,225,250,275,300,325,350,375,400,425,450,475,50
 const OSL_K=1.2;
 function selt(T,wmm,hmm){let ci=T.c.findIndex(c=>c>=wmm-1),ri=T.r.findIndex(r=>r>=hmm-1);if(ri<0||ci<0)return 0;
   if(T===VER){ri=T.r.findIndex(r=>r>=hmm-1);} while(ci<T.c.length&&!T.p[ri][ci])ci++;return ci<T.c.length?T.p[ri][ci]:0}
+// krokwie: rozstaw 75–85 cm, skrajne 3 cm od krawędzi dachu (to samo w modelu 3D)
+function krokNR(W){let b=2,bd=9;for(let n=1;n<40;n++){const s=(W-0.06)/n,d=s<0.75?0.75-s:(s>0.85?s-0.85:0);if(d<bd-1e-9){bd=d;b=n+1}}return Math.max(2,b)}
+const krokX=(W,i,nR)=>-W/2+0.03+i*(W-0.06)/(nR-1);
+// Veranda: wspólna prowadnica zawsze na krokwi; moduły mogą być nierówne, każdy max 4,5 m
+function verPodzial(W){const nR=krokNR(W);
+  for(let n=Math.ceil(W/4.5);n<=12;n++){const js=[];for(let k=1;k<n;k++){const j=Math.round(k*(nR-1)/n);if(j>0&&j<nR-1&&!js.includes(j))js.push(j)}
+    if(js.length!==n-1)continue;const b=[-W/2,...js.map(j=>krokX(W,j,nR)),W/2],ws=b.slice(1).map((x,i)=>x-b[i]);
+    if(ws.every(w=>w<=4.5+1e-6))return {b,ws}}
+  const n=Math.ceil(W/4.5),b=[...Array(n+1)].map((_,i)=>-W/2+i*W/n);return {b,ws:b.slice(1).map((x,i)=>x-b[i])}}
 function oslList(){const L=[];
   if(S.prod==='walls'){if(S.osl.zf){const w=S.w,c=selt(ZIP,w*100,S.hf*100);L.push({k:'zf',m:1,txt:`Screen ZIP na otworze ${n2(w)} × ${n2(S.hf)} m`,cat:c?c+(w>5?1358:1074):0});L.push({k:'pil',m:0,txt:'Pilot Somfy Situo 1 RTS',cat:214})}return L}
   const wy=Math.max(1500,S.d*1000);
-  if(S.osl.ver){const n=Math.ceil(S.w/4.5),c=selt(VER,S.w*1000/n,wy);L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n>1?n+' moduły':''} ${n1(S.w)} × ${n1(S.d)} m`.replace('  ',' '),cat:c?n*(c+1533):0});}
+  if(S.osl.ver){const ws=verPodzial(S.w).ws,n=ws.length,cs=ws.map(w=>selt(VER,w*1000,wy));L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n1(S.w)} × ${n1(S.d)} m${n>1?`, ${n} moduły: ${ws.map(n2).join(' + ')} m`:''}`,cat:cs.every(c=>c)?cs.reduce((s,c)=>s+c+1533,0):0});}
   const zip=(k,txt,w,h)=>{const c=selt(ZIP,w*100,h*100);L.push({k,m:1,txt,cat:c?c+(w>5?1358:1074):0})};
   const hz=S.hf, nP=Math.max(2,Math.ceil(S.w/5)+1), bay=S.w/(nP-1);
   if(S.osl.zf)for(let i=0;i<nP-1;i++)zip('zf',`Screen ZIP front${nP>2?' '+(i+1)+'/'+(nP-1):''} ${n2(bay)} × ${n2(hz)} m`,bay,hz);
@@ -2107,7 +2116,7 @@ window.build=function(){
   // krokwie + szkło w układzie dachu (pochylonym)
   const yB=y0+HF+bH, run=(D-bW)-0.02, ang=Math.atan2(yA-yB,run), zEnd=D-bW*0.3, L=(zEnd-0.02)/Math.cos(ang);  // koniec krokwi = połowa rynny
   const roof=new THREE.Group();roof.position.set(0,yA,0.02);roof.rotation.x=ang;G.add(roof);
-  const nR=(()=>{let b=2,bd=9;for(let n=1;n<40;n++){const s=(W-0.06)/n,d=s<0.75?0.75-s:(s>0.85?s-0.85:0);if(d<bd-1e-9){bd=d;b=n+1}}return Math.max(2,b)})(), /* rozstaw krokwi 75-85 cm */ kW=PR.krokiew.w/1000, kH=PR.krokiew.h/1000;
+  const nR=krokNR(W), /* rozstaw krokwi 75-85 cm */ kW=PR.krokiew.w/1000, kH=PR.krokiew.h/1000;
   const rx=i=>-W/2+0.03+i*(W-0.06)/(nR-1);
   for(let i=0;i<nR;i++){
     const edge=i===0||i===nR-1, p=edge?PR.krokiewZew:PR.krokiew;
@@ -2141,8 +2150,8 @@ window.build=function(){
      const cas=new THREE.Shape(),R=0.073;cas.moveTo(0.1885,0.004);cas.quadraticCurveTo(0.1885,0,0.184,0);cas.lineTo(R,0);
      cas.absarc(R,R,R,-Math.PI/2,-Math.PI*1.58,true);cas.lineTo(0.204,0.05);cas.quadraticCurveTo(0.208,0.046,0.204,0.042);cas.lineTo(0.19,0.035);cas.lineTo(0.1885,0.004);
      const bar=new THREE.Shape();bar.absellipse(0,0,0.0513,0.0387,0,Math.PI*2,false,0);
-     const n=Math.ceil(W/4.5), mw=W/n, gy=kH+0.004, ext=0.78, k0=0.05, cz=0.206, k1=L-0.05, kl=k1-k0-cz;
-     for(let i=0;i<n;i++){const x0=-W/2+i*mw, xc=x0+mw/2;
+     const vp=verPodzial(W), n=vp.ws.length, gy=kH+0.004, ext=0.78, k0=0.05, cz=0.206, k1=L-0.05, kl=k1-k0-cz;
+     for(let i=0;i<n;i++){const x0=vp.b[i], mw=vp.ws[i], xc=x0+mw/2;
        const c=ex(cas,mw-0.006);c.rotation.y=-Math.PI/2;c.position.set(x0+mw-0.003,gy,k0);roof.add(c);
        const zE=k0+cz+kl*ext;
        const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.075,zE-k0-cz+0.02),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.042,(k0+cz-0.02+zE)/2);roof.add(fab);
@@ -2154,7 +2163,7 @@ window.build=function(){
        s.lineTo(m(W_),m(H-7));s.quadraticCurveTo(m(W_),m(H),m(W_-7),m(H));s.lineTo(m(7),m(H));s.quadraticCurveTo(0,m(H),0,m(H-7));
        if(L_){s.lineTo(0,m(40));s.quadraticCurveTo(0,m(37),m(3),m(37));s.lineTo(m(9),m(37));s.lineTo(m(9),m(12));s.lineTo(m(3),m(12));s.quadraticCurveTo(0,m(12),0,m(9));}
        s.lineTo(0,m(5));s.quadraticCurveTo(0,0,m(5),0);return s};
-     for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.0175,Math.min(W/2-0.0175,-W/2+i*mw));
+     for(let i=0;i<=n;i++){const x=Math.max(-W/2+0.0175,Math.min(W/2-0.0175,vp.b[i]));
        const g=ex(vG(i>0,i<n),k1-k0-cz);g.position.set(x-0.0175,gy,k0+cz);roof.add(g);}
    }
    const zipM=fabM(0x3e4042,.8), cS=rr(0.126,0.126,0.006), gS=rr(0.031,0.062,0.004), bS=rr(0.034,0.05,0.012);
