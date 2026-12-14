@@ -1649,7 +1649,7 @@ function gab(){if(S.prod==='walls')return{l:0,r:0,need:0};const o=S.prod==='full
 function calc(){
   const rows=[],A=S.w*S.d;
   if(S.prod!=='walls'){
-    const rate=A<=10?1450:(A<=40?1150:1100);
+    const rate=A<=10?1450:(A<=40?1200:1100);
     rows.push([`Dach szklany ${n1(S.w)} × ${n1(S.d)} m (${n2(A)} m²)`,A*rate]);
     if(S.gRoof!=='clear')rows.push([`Szkło dachu: ${GN[S.gRoof]}`,A*80]);
   }
