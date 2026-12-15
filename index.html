@@ -788,7 +788,14 @@ section,.news,.oferta,.opinie,.etapy,.faq,.kontakt{padding:72px 0}
 .konf-box{grid-template-columns:1fr}.konf-box img{height:220px}.konf-box>div{padding:28px 22px}.konf .odd-box{padding:24px 22px}}
 .types input:checked+label,form .types input:checked+label{background:#fff!important;border-color:#fff!important;color:#24282c!important}
 /* bez sekcji Co jest w cenie: konfigurator z normalnym odstępem */
-.konf{padding-top:72px!important}@media(max-width:1100px){.konf{padding-top:60px!important}}@media(max-width:680px){.konf{padding-top:48px!important}}
+.konf{padding-top:0!important;border-top:0!important}.oferta{padding-bottom:24px!important}@media(max-width:680px){.oferta{padding-bottom:16px!important}}
+/* oferta na telefonie: pierwsza karta w linii z resztą strony; zdjęcie konfiguratora w całości */
+.grid6{scroll-padding-left:20px}
+.konf-box img{height:100%;min-height:340px}
+@media(max-width:900px){.konf-box{grid-template-columns:1fr}.konf-box img{height:auto;min-height:0;aspect-ratio:4/3;object-position:50% 40%!important}}
+@media(max-width:900px){.konf-box img{max-height:none!important}}
+/* Jak pracujemy: na wąskim ekranie dwa kroki obok siebie, w pionie dopiero na telefonie */
+@media(min-width:480px) and (max-width:680px){.steps{grid-template-columns:1fr 1fr!important;gap:32px 22px!important}.step .ico,.steps.js-line .step:not(.lit) .ico{width:56px;height:56px}.step .ico svg,.steps.js-line .step:not(.lit) .ico svg{width:26px;height:26px}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
