@@ -26,3 +26,30 @@
   document.addEventListener('click',function(e){if(m&&m.classList.contains('open')&&!h.contains(e.target))zamknij()});
   if(m)m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',zamknij)});
 })();
+
+// 3. Płynne przewijanie kółkiem myszy (komputer). Telefon, gładzik z dotykiem i ograniczenie ruchu – bez zmian.
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(pointer:coarse)').matches)return;
+  var cel=scrollY,poz=scrollY,leci=false,ost=0;
+  var max=function(){return document.documentElement.scrollHeight-innerHeight};
+  var przewijalny=function(el){for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){
+    if(el.tagName==='DIALOG'||el.tagName==='CANVAS'||el.tagName==='IFRAME'||el.tagName==='TEXTAREA'||el.tagName==='SELECT')return true;
+    var c=getComputedStyle(el);if(/(auto|scroll)/.test(c.overflowY)&&el.scrollHeight>el.clientHeight+1)return true}return false};
+  var krok=function(){poz+=(cel-poz)*.11;if(Math.abs(cel-poz)<.5){poz=cel;leci=false}
+    scrollTo({top:poz,behavior:'instant'});if(leci)requestAnimationFrame(krok)};
+  addEventListener('wheel',function(e){
+    if(e.defaultPrevented||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(document.documentElement.classList.contains('menu-blok')||document.documentElement.classList.contains('intro'))return;
+    if(przewijalny(e.target))return;
+    // gładzik daje drobne, częste kroki – zostawiamy go przeglądarce
+    if(e.deltaMode===0&&Math.abs(e.deltaY)<40&&performance.now()-ost<60){ost=performance.now();if(!leci){cel=poz=scrollY}return}
+    ost=performance.now();e.preventDefault();
+    if(!leci){cel=poz=scrollY}
+    var d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    cel=Math.max(0,Math.min(max(),cel+d*1.1));
+    if(!leci){leci=true;requestAnimationFrame(krok)}
+  },{passive:false});
+  // kliknięcie, klawiatura, link do sekcji – przerywa i bierze aktualną pozycję
+  ['mousedown','keydown','touchstart'].forEach(function(t){addEventListener(t,function(){leci=false;cel=poz=scrollY},{passive:true})});
+  addEventListener('scroll',function(){if(!leci){cel=poz=scrollY}},{passive:true});
+})();

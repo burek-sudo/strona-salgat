@@ -876,6 +876,18 @@ html.intro #intro{display:grid;position:fixed;inset:0;z-index:9999;background:#1
 @keyframes inBar{to{transform:scaleX(1)}}
 @keyframes inOut{to{opacity:0;visibility:hidden}}
 html.intro .hero-in>*{animation-delay:1.15s!important}
+/* plansza: pasek ładuje się do końca, strona wyłania się z ciemności */
+html.intro #intro{animation:inOut .95s cubic-bezier(.45,0,.25,1) 1.2s forwards}
+#intro .in-line::after{animation-duration:1.05s}
+#intro .in-box{animation:inBoxOut .5s ease-in 1.15s forwards}
+@keyframes inBoxOut{to{opacity:0;transform:scale(.97)}}
+html.intro .hero-card video,html.intro .hero-card img{animation:zCienia 1.8s cubic-bezier(.2,.7,.2,1) 1.2s both}
+@keyframes zCienia{from{transform:scale(1.06)}to{transform:scale(1)}}
+html.intro .hero-in>*{animation-delay:1.6s!important}
+/* płynność przewijania: bez filtrów na filmie (kolor wpalony w plik) i bez nakładki mieszania */
+.hero-card video{filter:none!important;transform:none!important;will-change:auto}
+.hero-card .grade{display:none!important}
+#intro .in-line{display:none}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -1000,8 +1012,8 @@ html.intro .hero-in>*{animation-delay:1.15s!important}
 <script>try{if(!sessionStorage.getItem("sgIntro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("sgIntro","1")}}catch(e){}</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in-box"><img src="img/logo-salgat-biale.png" alt="" width="220"><span class="in-line"></span></div></div>
-<script>(function(){var i=document.getElementById("intro");if(!document.documentElement.classList.contains("intro")){i.remove();return}setTimeout(function(){i.remove();document.documentElement.classList.remove("intro")},1700)})()</script>
+<div id="intro" aria-hidden="true"><div class="in-box"><img src="img/logo-salgat-biale.png" alt="" width="220"></div></div>
+<script>(function(){var i=document.getElementById("intro");if(!document.documentElement.classList.contains("intro")){i.remove();return}setTimeout(function(){i.remove();document.documentElement.classList.remove("intro")},2400)})()</script>
 
 <header id="top">
   <div class="wrap nav">
