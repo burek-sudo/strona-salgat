@@ -75,3 +75,4 @@ footer a{color:var(--t2)!important}footer a:hover{color:#fff!important}
 .fig{border-color:var(--dln)!important;border-radius:0!important}
 .st h3{color:#fff}
 @media print{.hero{background:none!important;color:#24282c!important}.hero h1{color:#24282c}}
+.intro .cta,.koniec .cta{background:none!important;padding:0!important}
