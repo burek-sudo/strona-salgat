@@ -841,6 +841,30 @@ section.oferta{padding-bottom:16px!important}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
 .where .adr{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
 .where .adr:hover{text-decoration-color:#fff}
+/* menu na telefonie: pełny ekran, pełne tło, duże pozycje z liniami, telefon i wycena na dole */
+.menu-extra{display:none}
+@media(max-width:1080px){
+  .nav-r{position:relative;z-index:3}
+  header.menu-on{background:#1c1f22!important;box-shadow:0 1px 0 var(--dln)!important;transform:none!important}
+  html.menu-blok,html.menu-blok body{overflow:hidden}
+  .menu.open{position:fixed!important;top:var(--hh,64px)!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;justify-self:stretch!important;
+    display:flex!important;flex-direction:column;gap:0!important;padding:8px 24px 28px!important;background:#1c1f22!important;overflow-y:auto;z-index:2;box-shadow:none!important}
+  .menu.open>a{font-size:26px!important;font-weight:300!important;letter-spacing:-.01em;color:#fff!important;padding:17px 0!important;border-bottom:1px solid var(--dln);display:block}
+  .menu.open>a::after{display:none!important}
+  .menu.open>a:active{color:var(--t2)!important}
+  .menu.open .menu-extra{display:flex;flex-direction:column;gap:16px;margin-top:auto;padding-top:28px}
+  .me-tel{color:#fff;font-size:24px;font-weight:400}
+  .me-tel small{display:block;font-size:13px;color:var(--t2);margin-bottom:2px}
+  .menu-extra .btn{justify-content:center;width:100%}
+}
+.menu-extra .btn{display:inline-flex!important}
+.burger span{transition:transform .3s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)!important}.burger[aria-expanded="true"] span:nth-child(2){opacity:0!important}.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)!important}
+.menu.open .menu-extra .btn{color:#24282c!important}
+/* showroom: Wyznacz trasę i Zadzwoń zawsze obok siebie */
+.news-cta{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.news-cta .btn{justify-content:center;width:100%;padding-left:10px;padding-right:10px;text-align:center;white-space:nowrap}
+@media(max-width:400px){.news-cta .btn{font-size:14px}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -975,11 +999,12 @@ section.oferta{padding-bottom:16px!important}
       <a href="#etapy">Jak pracujemy</a>
       <a href="#faq">Częste pytania</a>
       <a href="#kontakt">Kontakt</a>
+      <div class="menu-extra"><a href="tel:+48795670760" class="me-tel"><small>Salgat Studio, Katowice</small>795 670 760</a><a href="#formularz" class="btn btn-cu">Bezpłatna wycena</a></div>
     </nav>
     <div class="nav-r">
       <div class="tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a class="tel1" href="tel:+48795670760"><small>Salgat Studio</small>795 670 760</a></div>
       <a href="#formularz" class="btn btn-cu">Bezpłatna wycena</a>
-      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="const o=document.getElementById('menu').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="const h=document.getElementById('top');document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().bottom+'px');const o=document.getElementById('menu').classList.toggle('open');this.setAttribute('aria-expanded',o);h.classList.toggle('menu-on',o);document.documentElement.classList.toggle('menu-blok',o)"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -1048,7 +1073,7 @@ section.oferta{padding-bottom:16px!important}
           <li>Wycena i doradztwo na miejscu</li>
         </ul>
         <p class="where"><b>Centrum Wnętrz Home Concept</b><br><a href="https://www.google.com/maps/place/Centrum+Wn%C4%99trz+Home+Concept/@50.2767274,19.0733441,17z/data=!3m1!5s0x4716d02113c0a0f7:0xf654ceaee332b3a!4m10!1m2!2m1!1sCentrum+Wn%C4%99trz+Home+Concept+Ro%C5%BAdzie%C5%84skiego+191+Katowice!3m6!1s0x4716d023f8c6b5ed:0x58c93a35501755f7!8m2!3d50.276713!4d19.0725064!15sCjpDZW50cnVtIFduxJl0cnogSG9tZSBDb25jZXB0IFJvxbpkemllxYRza2llZ28gMTkxIEthdG93aWNlIgOIAQFaPCI6Y2VudHJ1bSB3bsSZdHJ6IGhvbWUgY29uY2VwdCByb8W6ZHppZcWEc2tpZWdvIDE5MSBrYXRvd2ljZZIBD2Z1cm5pdHVyZV9zdG9yZZoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOcWRVOHpTbTFuUlJBQuABAPoBBAgAEEU!16s%2Fg%2F11dylxb6wh!5m1!1e4" target="_blank" rel="noopener" class="adr">al. Walentego Roździeńskiego 191, 40-315 Katowice</a><br>Tel. <a href="tel:+48795670760" style="font-weight:700">795 670 760</a> (Kamil Czarniecki)<br><a href="mailto:biuro@salgat.pl">biuro@salgat.pl</a></p>
-        <div class="news-cta"><a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Centrum+Wn%C4%99trz+Home+Concept%2C+al.+Walentego+Ro%C5%BAdzie%C5%84skiego+191%2C+40-315+Katowice">Wyznacz trasę</a><a class="btn btn-line" href="tel:+48795670760">Zadzwoń do showroomu</a></div>
+        <div class="news-cta"><a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Centrum+Wn%C4%99trz+Home+Concept%2C+al.+Walentego+Ro%C5%BAdzie%C5%84skiego+191%2C+40-315+Katowice">Wyznacz trasę</a><a class="btn btn-line" href="tel:+48795670760">Zadzwoń</a></div>
         </div>
     </div>
   </div>
@@ -1242,7 +1267,7 @@ section.oferta{padding-bottom:16px!important}
 
 <script>
 const h=document.querySelector('header'),mnu=document.getElementById('menu'),brg=document.querySelector('.burger');
-const zamknijMenu=()=>{mnu.classList.remove('open');brg.setAttribute('aria-expanded','false')};
+const zamknijMenu=()=>{mnu.classList.remove('open');brg.setAttribute('aria-expanded','false');h.classList.remove('menu-on');document.documentElement.classList.remove('menu-blok')};
 // telefon: pasek chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
 let lastY=scrollY;
 const onS=()=>{const y=scrollY;h.classList.toggle('solid',y>30);
