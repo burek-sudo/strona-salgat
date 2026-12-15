@@ -137,6 +137,7 @@ lb.addEventListener('touchmove',e=>{if(e.touches.length===1)e.preventDefault()},
 document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')pokaz(cur-1);if(e.key==='ArrowRight')pokaz(cur+1)});
 let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)pokaz(cur+(d<0?1:-1));x0=null});
 </script>
+<script src="galeria.js"></script>
 <script src="wspolne.js"></script>
 </body>
 </html>
