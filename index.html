@@ -810,6 +810,33 @@ section.oferta{padding-bottom:16px!important}
 @media(max-width:680px){section:not(.hero),.news,.oferta,.opinie,.etapy,.faq,.kontakt{padding-top:32px!important;padding-bottom:32px!important}#studio{padding-top:12px!important}section.oferta{padding-bottom:12px!important}}
 /* przycisk z obrysem po najechaniu tylko lekko się rozjaśnia – nie wygląda jak główny */
 .btn-glass:hover,.btn-line:hover,.btn-ghost:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:#fff!important}
+/* === 15.12 premium: ruch zdjęć, Detal, duża opinia === */
+/* zdjęcia wchodzą z lekkim przybliżeniem, po najechaniu powoli się powiększają */
+.card .ph,.konf-box,.det-ph{overflow:hidden}
+.rv .ph img,.konf-box.rv img,.det.rv img{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.rv.on .ph img,.konf-box.rv.on img,.det.rv.on img{transform:scale(1)}
+.rv.on.card:hover .ph img,.konf-box.rv.on:hover img,.det.rv.on:hover img{transform:scale(1.045);transition-duration:1.2s}
+@media (prefers-reduced-motion:reduce){.rv .ph img,.konf-box.rv img,.det.rv img{transform:none!important;transition:none!important}}
+/* Detal */
+.det-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.det{margin:0;background:var(--blk)}
+.det-ph{aspect-ratio:1/1;background:#d9d9d9}
+.det-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.det figcaption{padding:26px 28px 30px}
+.det h3{font-size:22px;font-weight:400;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+.det p{color:var(--t2);font-size:15.5px;line-height:1.6;margin:0}
+.det.rv:nth-child(2){transition-delay:.12s}.det.rv:nth-child(3){transition-delay:.24s}
+@media(max-width:900px){.det-grid{grid-template-columns:1fr 1fr}.det:last-child{grid-column:span 2}.det:last-child .det-ph{aspect-ratio:2/1}}
+@media(max-width:560px){.det-grid{grid-template-columns:1fr;gap:16px}.det:last-child{grid-column:auto}.det:last-child .det-ph{aspect-ratio:1/1}.det figcaption{padding:20px 20px 24px}}
+/* duża opinia */
+.op-big{margin:8px 0 0;padding:44px 0 40px;border-top:1px solid var(--dln);border-bottom:1px solid var(--dln)}
+.op-big .st{color:var(--acc);letter-spacing:4px;font-size:15px;margin-bottom:18px}
+.op-big blockquote{margin:0;font-weight:300;font-size:clamp(24px,2.6vw,38px);line-height:1.3;letter-spacing:-.02em;color:#fff;max-width:1050px}
+.op-big cite{display:block;margin-top:22px;font-style:normal;color:var(--t2);font-size:15px}
+.op-big cite b{color:#fff;font-weight:500}
+.op-big+.op-grid{margin-top:28px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.op-big+.op-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.op-big{padding:28px 0}.op-big+.op-grid{display:flex}}
 </style>
 <link rel="canonical" href="https://salgat.pl/">
 <meta property="og:type" content="website">
@@ -1084,8 +1111,8 @@ section.oferta{padding-bottom:16px!important}
       <div><h2>Opinie klientów</h2><p class="g-note"><b>4,5</b><span>na 5 – średnia z 51 opinii w Google</span></p></div>
       <a href="https://www.google.com/maps/place/?q=place_id:ChIJVe8wtIPDD0cRmwlQeAVJfMs" class="btn btn-line" target="_blank" rel="noopener">Wszystkie opinie</a>
     </div>
+    <figure class="op-big rv"><div class="st">★★★★★</div><blockquote>„Kontaktowaliśmy się z około 16 różnymi firmami i to właśnie tutaj jako jedyni zaproponowano nam rozwiązanie, które w pełni odpowiadało naszym oczekiwaniom. Efekt końcowy jest dokładnie taki, jakiego oczekiwaliśmy.”</blockquote><cite><b>Mateusz K.</b> · zabudowa tarasu</cite></figure>
     <div class="op-grid rv">
-      <figure class="op"><div class="st">★★★★★</div><blockquote>Kontaktowaliśmy się z około 16 różnymi firmami i to właśnie tutaj jako jedyni zaproponowano nam rozwiązanie, które w pełni odpowiadało naszym oczekiwaniom. Efekt końcowy jest dokładnie taki, jakiego oczekiwaliśmy.</blockquote><cite><b>Mateusz K.</b>zabudowa tarasu</cite></figure>
       <figure class="op"><div class="st">★★★★★</div><blockquote>Szukałem systemu, który mógłbym sam zamontować. Fantastyczny i profesjonalny kontakt. Elementy drzwi przesuwnych wysłane w bardzo dobrej cenie, wszystko w bardzo dobrej jakości.</blockquote><cite><b>Marek K.</b>drzwi przesuwne do samodzielnego montażu</cite></figure>
       <figure class="op"><div class="st">★★★★★</div><blockquote>Zestaw szyb przesuwnych dotarł w umówionym terminie i był bardzo dobrze zabezpieczony. Montaż przebiegł bez problemu, wszystko pasowało zgodnie z opisem.</blockquote><cite><b>Krzysztof C.</b>system przesuwny</cite></figure>
       <figure class="op"><div class="st">★★★★★</div><blockquote>Firma Salgat wykonała oszklenie mojego tarasu. Początkowo nie wszystko poszło gładko, jednak sprawa została załatwiona z wielką klasą i świetnym podejściem do klienta.</blockquote><cite><b>Jakub S.</b>oszklenie tarasu</cite></figure>
