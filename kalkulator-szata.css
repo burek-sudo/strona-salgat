@@ -1,0 +1,8 @@
+/* Kalkulator szyb – styl nowej strony (15.12), tylko ekran; wydruk/PDF bez zmian */
+@media screen{
+html:root{--bg:#24282c;--panel:#1c1f22;--line:rgba(255,255,255,.14);--fg:#fff;--muted:rgba(255,255,255,.62);
+  --accent:#fff;--accent-ink:#24282c;--row:#2a2f33;--frame:#d6d6d6;color-scheme:dark}
+.panel,.btn,.seg,.seg button,input,select,.partsbox,.tablewrap,.toast,.mbar{border-radius:0!important}
+h1{font-weight:300!important;letter-spacing:-.02em}
+.panel h2{font-weight:400}
+}

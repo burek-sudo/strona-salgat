@@ -1,0 +1,56 @@
+/* Konfigurator – styl nowej strony głównej (15.12): antracyt, białe przyciski, bez miedzi */
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12);
+  --graf:#fff;--graf2:rgba(255,255,255,.75);--mid:rgba(255,255,255,.6);--line:rgba(255,255,255,.14);
+  --cu:#fff;--cu-d:#fff;--cu-l:#fff;--bg:#24282c;--sand:#2c3135}
+html,body{background:var(--ink)!important;color:#fff}
+:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+.serif{color:#fff}
+.intro-line h1{font-weight:300;letter-spacing:-.03em;font-size:clamp(30px,3.4vw,48px)}
+.pane h2,.md h2{font-weight:300;letter-spacing:-.03em}
+.st{background:transparent;border:1px solid var(--dln);border-radius:0;color:var(--t2);font-weight:500}
+.st i{background:rgba(255,255,255,.1);color:#fff}
+.st.on{background:#fff;border-color:#fff;color:#24282c}
+.st.on i{background:#24282c;color:#fff}
+.st.done i{background:#fff;color:#24282c}
+.view{border-radius:0}
+.vt,.zoom button{border-radius:0}
+.vt{background:#24282c;box-shadow:none}
+.vt button{color:var(--t2);border-radius:0}
+.vt button.on{background:#fff;color:#24282c}
+.zoom button{background:#24282c;color:#fff;box-shadow:none}
+.zoom button:hover{background:#fff;color:#24282c}
+.badge{background:#24282c;border-radius:0}
+.badge b{color:#fff}
+.concept{background:rgba(36,40,44,.85);color:#fff;border-radius:0}
+.est,.panel,.md{background:var(--blk)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.est .k,.gt{color:var(--t2)!important;font-weight:500}
+.est .big{font-weight:300}
+.card,.opt{border:1px solid var(--dln);border-radius:0}
+.card:hover,.opt:hover{border-color:rgba(255,255,255,.4)}
+.card.on,.opt.on{border-color:#fff;background:rgba(255,255,255,.06);box-shadow:none}
+.card svg{border-radius:0}
+.chk{border-color:rgba(255,255,255,.4);border-radius:0;color:#24282c}
+.opt.on .chk{background:#fff;border-color:#fff}
+.fl span{color:#fff}
+input[type=range]{accent-color:#fff}
+.note,.sum{background:#24282c;border-radius:0;color:var(--t2)}
+.note b{color:#fff}.note a{color:#fff;text-decoration:underline}
+.btn{background:#fff;color:#24282c;border:1px solid #fff;border-radius:0;font-weight:500}
+.btn:hover{background:transparent;color:#fff}
+.btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn.line:hover{background:#fff;color:#24282c;border-color:#fff}
+.md .btn.line{border-color:rgba(255,255,255,.5)}
+.drop{border:1px dashed rgba(255,255,255,.4);border-radius:0;background:transparent;color:var(--t2)}
+.drop:hover{border-color:#fff}.drop b{color:#fff}
+.inp{background:#24282c;border:1px solid var(--dln);border-radius:0;color:#fff}
+.inp::placeholder{color:rgba(255,255,255,.35)}
+.inp:focus{border-color:#fff;box-shadow:none}
+select.inp option{background:#24282c;color:#fff}
+.ok .ic{background:#fff;color:#24282c}
+.md .ic{background:#24282c;color:#fff;border-radius:0}
+.err{color:#ff9b8f}
+@media(max-width:1000px){.left{background:var(--ink)}}
+.pl-dodaj{border:1px dashed rgba(255,255,255,.45)!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-weight:500!important}
+.pl-dodaj:hover{border-color:#fff!important}
+.pl-ukryty:focus-visible+.pl-dodaj{outline-color:#fff!important}
+.pl-info{color:var(--t2)!important}.pl-info.zle{color:#ff9b8f!important}

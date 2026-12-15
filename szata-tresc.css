@@ -1,0 +1,77 @@
+/* Salgat – antracytowa treść podstron (15.12). Nie podpinać do konfiguratora i kalkulatora szyb. */
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12);
+  --graf:#fff;--graf2:rgba(255,255,255,.66);--mid:rgba(255,255,255,.66);--line:rgba(255,255,255,.12);
+  --cu:#fff;--cu-d:#fff;--cu-t:#fff;--cu-l:#fff;--bg:#24282c;--sand:#1c1f22}
+html,body{background:var(--ink)!important;color:#fff}
+::selection{background:#fff;color:var(--ink)}
+:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+h1,h2,h3,h4{color:#fff;letter-spacing:-.03em}
+h1{font-weight:300!important;line-height:1.02!important}
+h2{font-weight:300}
+h3,h4{font-weight:400}
+p,li,dd,td{color:var(--t2)}
+b,strong,th{color:#fff;font-weight:500}
+a{color:#fff}
+.serif{color:#fff}
+
+/* przyciski – biały i biały obrys */
+.btn,.nf .btn{border-radius:0!important;font-weight:500!important;border:1px solid #fff!important;transition:background .2s,color .2s}
+.btn,.btn-cu,.nf .btn-cu,.btn.primary{background:#fff!important;color:#24282c!important}
+.btn:hover,.btn-cu:hover,.nf .btn-cu:hover{background:transparent!important;color:#fff!important}
+.btn-line,.nf .btn-line{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+.btn-line:hover,.nf .btn-line:hover{background:#fff!important;color:#24282c!important}
+
+/* galerie */
+.intro h1{font-size:clamp(40px,5.2vw,76px)}
+.intro p{color:var(--t2)}
+.kat{border-bottom-color:var(--dln)!important}
+.kat a{background:transparent!important;border:1px solid var(--dln)!important;border-radius:0!important;color:var(--t2)!important;font-weight:400!important}
+.kat a:hover{border-color:#fff!important;color:#fff!important}
+.kat a[aria-current]{background:#fff!important;color:#24282c!important;border-color:#fff!important}
+.gal button{background:var(--blk)!important;border-radius:0!important}
+.licz{color:var(--t2)!important}
+.koniec{background:var(--blk)!important;border-top:1px solid var(--dln)}
+.koniec h2{font-weight:300}
+.koniec p{color:var(--t2)!important}
+.lb button{border-radius:0!important}
+
+/* poradnik */
+.top{background:var(--blk)!important;color:#fff!important}
+.hero .k,.kick{color:var(--t2)!important;letter-spacing:.12em}
+.spis{background:var(--blk)!important;border:0!important;border-radius:0!important}
+.spis b{color:var(--t2)!important}
+.spis a{color:#fff!important}.spis li{color:var(--t2)!important}
+.up{color:var(--t2)!important}.up:hover{color:#fff!important}
+.cta{background:var(--blk)!important;border-radius:0!important}
+.cta span{color:var(--t2)!important}
+.kontakt{background:var(--blk)!important;border-radius:0!important}
+
+/* polityka */
+.box{background:var(--blk)!important;border:0!important;border-radius:0!important}
+.upd{color:var(--t2)!important}
+
+/* 404 */
+.nf ul a{color:#fff!important;border-color:var(--dln)!important;background:var(--blk)!important;border-radius:0!important}
+
+/* strefa montera */
+.tile,.person,.pc,.board div,.doc,.n,.note,.parts,.panel{background:var(--blk)!important;border-color:var(--dln)!important;border-radius:0!important;color:#fff}
+.tile .num,.gh .num{color:var(--t2)!important}
+.av{background:#fff!important;color:#24282c!important}
+.fig,.fig img,.board img,.pv{background:#fff;border-radius:0}
+.n.uwaga{border-left:3px solid #ff9b8f!important}.n.wsk{border-left:3px solid #fff!important}
+
+/* stopka */
+footer{background:var(--blk)!important;color:var(--t2)!important;border-top:1px solid var(--dln)!important}
+footer a{color:var(--t2)!important}footer a:hover{color:#fff!important}
+
+/* poprawki 15.12: tło górnych bloków (zmienna --graf jest teraz kolorem tekstu) */
+.hero{background-color:var(--ink)!important;color:#fff!important}
+.hero h1{color:#fff}
+.hero .lead{color:var(--t2)!important}
+.skip{background:#fff!important;color:#24282c!important}
+.nav:not(.gal-h .nav) a,.st,.board,.pc{background:var(--blk)!important;border-radius:0!important;box-shadow:none!important;color:#fff}
+.tile{box-shadow:none!important}
+.pc:hover{border-color:rgba(255,255,255,.4)!important}
+.fig{border-color:var(--dln)!important;border-radius:0!important}
+.st h3{color:#fff}
+@media print{.hero{background:none!important;color:#24282c!important}.hero h1{color:#24282c}}

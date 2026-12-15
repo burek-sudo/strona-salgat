@@ -1,0 +1,36 @@
+/* Salgat – wspólny wygląd podstron (15.12): nagłówek, stopka, przyciski. Paleta jak na głównej. */
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12)}
+
+/* ===== nagłówek (galerie: .gal-h, pozostałe: .sg-h) ===== */
+.gal-h,.sg-h{background:var(--ink)!important;box-shadow:0 1px 0 var(--dln)!important;color:#fff!important}
+.gal-h .nav,.sg-h>.sg-in{max-width:none;padding:0 40px;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.gal-h .logo,.sg-logo{justify-self:start}
+.gal-h .logo img,.sg-logo img{height:46px}
+.gal-h .menu,.sg-menu{justify-self:center;font-weight:400;font-size:15px;gap:30px}
+.gal-h .menu a,.gal-h .menu .b2b,.sg-menu a,.sg-menu .k{color:rgba(255,255,255,.66)}
+.gal-h .menu a:hover,.gal-h .menu a.cur,.sg-menu a:hover,.sg-menu a.cur,.sg-menu a[aria-current]{color:#fff}
+.gal-h .menu a::after,.sg-menu a::after{height:1px;background:#fff}
+.gal-h .nav-r,.sg-r{justify-self:end}
+.gal-h .tel,.sg-tel{font-weight:500;color:#fff}
+.gal-h .tel small,.sg-tel small{color:rgba(255,255,255,.66);font-weight:400}
+.gal-h .tel svg,.sg-tel svg{color:#fff}
+.gal-h .nav .btn,.sg-btn{background:#fff!important;border:1px solid #fff!important;color:#24282c!important;border-radius:0!important;font-weight:500!important;font-size:14px!important;padding:12px 20px!important}
+.gal-h .nav .btn:hover,.sg-btn:hover{background:transparent!important;color:#fff!important}
+.gal-h .burger span,.sg-bg span{background:#fff;height:1.5px}
+.gal-h :focus-visible,.sg-h :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sg-sub{background:var(--blk)!important;border-top:1px solid var(--dln)}
+.sg-sub b{color:#fff!important;font-weight:500}
+.sg-sub a{color:rgba(255,255,255,.66)!important}.sg-sub a:hover,.sg-sub a[aria-current]{color:#fff!important}
+@media(max-width:1280px){.gal-h .menu,.sg-menu{gap:20px}}
+@media(max-width:1180px){.gal-h .nav,.sg-h>.sg-in{grid-template-columns:auto 1fr auto}.gal-h .menu,.sg-menu{gap:14px;font-size:14.5px}}
+@media(max-width:1080px){
+  .gal-h .nav,.sg-h>.sg-in{display:flex;justify-content:space-between}
+  .gal-h .menu.open,.sg-menu.open{justify-self:stretch;left:0;right:0;width:auto;background:var(--ink)!important;box-shadow:0 1px 0 var(--dln)!important;font-weight:300;font-size:22px;padding:24px 40px 36px;top:76px}
+  .gal-h .menu.open a,.sg-menu.open a{color:#fff}
+}
+@media(max-width:680px){
+  .gal-h .nav,.sg-h>.sg-in{padding:0 20px;height:64px}
+  .gal-h .logo img,.sg-logo img{height:40px}
+  .gal-h .menu.open,.sg-menu.open{top:64px;padding:20px 20px 30px}
+}
+.amp{font-family:"Segoe UI",Arial,sans-serif;font-weight:400}
