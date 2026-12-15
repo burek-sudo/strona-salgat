@@ -54,3 +54,4 @@ select.inp option{background:#24282c;color:#fff}
 .pl-dodaj:hover{border-color:#fff!important}
 .pl-ukryty:focus-visible+.pl-dodaj{outline-color:#fff!important}
 .pl-info{color:var(--t2)!important}.pl-info.zle{color:#ff9b8f!important}
+.btn.line:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}

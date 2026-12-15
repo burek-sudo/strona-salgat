@@ -79,3 +79,4 @@ footer a{color:var(--t2)!important}footer a:hover{color:#fff!important}
 /* galerie: kategorie na samej górze, zawsze w tym samym miejscu; płynne przejście między stronami */
 main>.kat:first-child{padding:28px 0 24px;margin-bottom:0}
 @view-transition{navigation:auto}
+.btn-line:hover,.nf .btn-line:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:#fff!important}
