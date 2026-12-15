@@ -1,6 +1,6 @@
 /* Salgat – antracytowa treść podstron (15.12). Nie podpinać do konfiguratora i kalkulatora szyb. */
-:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12);
-  --graf:#fff;--graf2:rgba(255,255,255,.66);--mid:rgba(255,255,255,.66);--line:rgba(255,255,255,.12);
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.78);--dln:rgba(255,255,255,.12);
+  --graf:#fff;--graf2:rgba(255,255,255,.78);--mid:rgba(255,255,255,.78);--line:rgba(255,255,255,.12);
   --cu:#fff;--cu-d:#fff;--cu-t:#fff;--cu-l:#fff;--bg:#24282c;--sand:#1c1f22}
 html,body{background:var(--ink)!important;color:#fff}
 ::selection{background:#fff;color:var(--ink)}

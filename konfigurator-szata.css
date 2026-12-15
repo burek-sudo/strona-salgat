@@ -1,6 +1,6 @@
 /* Konfigurator – styl nowej strony głównej (15.12): antracyt, białe przyciski, bez miedzi */
-:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12);
-  --graf:#fff;--graf2:rgba(255,255,255,.75);--mid:rgba(255,255,255,.6);--line:rgba(255,255,255,.14);
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.78);--dln:rgba(255,255,255,.12);
+  --graf:#fff;--graf2:rgba(255,255,255,.82);--mid:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);
   --cu:#fff;--cu-d:#fff;--cu-l:#fff;--bg:#24282c;--sand:#2c3135}
 html,body{background:var(--ink)!important;color:#fff}
 :focus-visible{outline:2px solid #fff!important;outline-offset:3px}

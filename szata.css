@@ -1,5 +1,5 @@
 /* Salgat – wspólny wygląd podstron (15.12): nagłówek, stopka, przyciski. Paleta jak na głównej. */
-:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.66);--dln:rgba(255,255,255,.12)}
+:root{--ink:#24282c;--blk:#1c1f22;--t2:rgba(255,255,255,.78);--dln:rgba(255,255,255,.12)}
 
 /* ===== nagłówek (galerie: .gal-h, pozostałe: .sg-h) ===== */
 .gal-h,.sg-h{background:var(--ink)!important;box-shadow:0 1px 0 var(--dln)!important;color:#fff!important}
