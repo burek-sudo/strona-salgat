@@ -35,3 +35,23 @@
 }
 .amp{font-family:"Segoe UI",Arial,sans-serif;font-weight:400}
 @view-transition{navigation:auto}
+
+/* menu na telefonie – jak na stronie głównej: pełny ekran, duże pozycje, telefon i wycena na dole */
+.menu-extra{display:none!important}
+@media(max-width:1080px){
+  .gal-h .nav-r,.sg-r{position:relative;z-index:3}
+  .gal-h.menu-on,.sg-h.menu-on{background:#1c1f22!important;transform:none!important}
+  html.menu-blok,html.menu-blok body{overflow:hidden}
+  .gal-h .menu.open,.sg-menu.open{position:fixed!important;top:var(--hh,64px)!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;justify-self:stretch!important;
+    display:flex!important;flex-direction:column!important;gap:0!important;padding:8px 24px 28px!important;background:#1c1f22!important;overflow-y:auto;z-index:2;box-shadow:none!important}
+  .gal-h .menu.open>a,.sg-menu.open>a{font-size:26px!important;font-weight:300!important;letter-spacing:-.01em;color:#fff!important;padding:17px 0!important;border-bottom:1px solid rgba(255,255,255,.12);display:block}
+  .gal-h .menu.open>a::after,.sg-menu.open>a::after{display:none!important}
+  .gal-h .menu.open .menu-extra,.sg-menu.open .menu-extra{display:flex!important;flex-direction:column;gap:16px;margin-top:auto;padding-top:28px}
+  .me-tel{color:#fff!important;font-size:24px;font-weight:400;padding:0!important;border:0!important}
+  .me-tel small{display:block;font-size:13px;color:rgba(255,255,255,.78);margin-bottom:2px}
+  .menu-extra .me-btn{display:flex!important;justify-content:center;width:100%;min-height:52px;align-items:center;background:#fff!important;color:#24282c!important;border:1px solid #fff!important;border-radius:0!important;font-weight:500;font-size:16px;padding:14px 20px!important}
+  .burger span,.sg-bg span{transition:transform .3s,opacity .2s}
+  .burger[aria-expanded="true"] span:nth-child(1),.sg-bg[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)!important}
+  .burger[aria-expanded="true"] span:nth-child(2),.sg-bg[aria-expanded="true"] span:nth-child(2){opacity:0!important}
+  .burger[aria-expanded="true"] span:nth-child(3),.sg-bg[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)!important}
+}
