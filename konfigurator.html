@@ -1642,7 +1642,7 @@ function verPodzial(W){const nR=krokNR(W);
 function oslList(){const L=[];
   if(S.prod==='walls'){if(S.osl.zf){const w=S.w,c=selt(ZIP,w*100,S.hf*100);L.push({k:'zf',m:1,txt:`Screen ZIP na otworze ${n2(w)} × ${n2(S.hf)} m`,cat:c?c+(w>5?1358:1074):0});L.push({k:'pil',m:0,txt:'Pilot Somfy Situo 1 RTS',cat:214})}return L}
   const wy=Math.max(1500,S.d*1000);
-  if(S.osl.ver){const ws=verPodzial(S.w).ws,n=ws.length,cs=ws.map(w=>selt(VER,w*1000,wy));L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n1(S.w)} × ${n1(S.d)} m${n>1?`, ${n} moduły: ${ws.map(n2).join(' + ')} m`:''}`,cat:cs.every(c=>c)?cs.reduce((s,c)=>s+c+1533,0):0});}
+  if(S.osl.ver){const ws=verPodzial(S.w).ws,n=ws.length,cs=ws.map(w=>selt(VER,w*1000,Math.min(wy,5000)))  /* Veranda FTS ponad 5 m – cena jak za 5 m */;L.push({k:'ver',m:n,txt:`Roleta dachowa Veranda ${n1(S.w)} × ${n1(S.d)} m${n>1?`, ${n} moduły: ${ws.map(n2).join(' + ')} m`:''}`,cat:cs.every(c=>c)?cs.reduce((s,c)=>s+c+1533,0):0});}
   const zip=(k,txt,w,h)=>{const c=selt(ZIP,w*100,h*100);L.push({k,m:1,txt,cat:c?c+(w>5?1358:1074):0})};
   const hz=S.hf, nP=Math.max(2,Math.ceil(S.w/5)+1), bay=S.w/(nP-1);
   if(S.osl.zf)for(let i=0;i<nP-1;i++)zip('zf',`Screen ZIP front${nP>2?' '+(i+1)+'/'+(nP-1):''} ${n2(bay)} × ${n2(hz)} m`,bay,hz);
