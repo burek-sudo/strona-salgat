@@ -1685,7 +1685,7 @@ function render(){
   document.getElementById('estM').innerHTML=estHTML();
   document.getElementById('wv').textContent=n1(S.w)+' m';
   document.getElementById('dv').textContent=n1(S.d)+' m';
-  document.getElementById('hv').textContent=n2(S.hf)+' m';window.syncKrok&&syncKrok();
+  document.getElementById('hv').textContent=n2(S.hf)+' m';
   document.getElementById('dimTxt').textContent=`${n2(S.w)} × ${n2(S.d)} m`;
   document.getElementById('areaTxt').textContent=n2(S.w*S.d)+' m²';
   const roofOnly=S.prod==='roof';
@@ -1728,18 +1728,6 @@ document.querySelectorAll('.st').forEach(s=>s.onclick=()=>{const k=+s.dataset.s;
 // ---------------- UI ----------------
 const bindR=(id,k)=>document.getElementById(id).oninput=e=>{S[k]=+e.target.value;render()};
 bindR('w','w');bindR('d','d');bindR('h','hf');
-(function(){const K=[];const fmt=(v,st)=>(st<0.1?n2(v):n1(v))+' m';
-['w','d','h'].forEach(id=>{const r=document.getElementById(id),st=+r.step;const k=document.createElement('div');k.className='krok';
- k.innerHTML='<button type="button" aria-label="Mniej">−</button><input inputmode="decimal" aria-label="'+(r.getAttribute('aria-label')||document.getElementById(r.getAttribute('aria-labelledby')).textContent)+'"><button type="button" aria-label="Więcej">+</button>';
- const z=document.createElement('div');z.className='krok-zak';r.after(k,z);const[bm,inp,bp]=k.children;
- const ustaw=v=>{v=Math.min(+r.max,Math.max(+r.min,Math.round(v/st)*st));v=+v.toFixed(2);if(v!==+r.value){r.value=v;r.dispatchEvent(new Event('input'))}else syncKrok()};
- let tm;const trzymaj=d=>{ustaw(+r.value+d*st);let n=0;tm=setTimeout(function f(){ustaw(+r.value+d*st);n++;tm=setTimeout(f,n>8?40:90)},420)};const stop=()=>clearTimeout(tm);
- [[bm,-1],[bp,1]].forEach(([b,d])=>{b.addEventListener('pointerdown',e=>{e.preventDefault();trzymaj(d)});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ustaw(+r.value+d*st)}})});
- inp.addEventListener('focus',()=>{inp.value=String(+r.value).replace('.',',');inp.select()});
- const zatw=()=>{const v=parseFloat(inp.value.replace(',','.').replace(/[^0-9.]/g,''));if(!isNaN(v))ustaw(v);else syncKrok()};
- inp.addEventListener('change',zatw);inp.addEventListener('blur',zatw);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){inp.blur()}if(e.key==='ArrowUp'){e.preventDefault();ustaw(+r.value+st);inp.value=String(+r.value).replace('.',',')}if(e.key==='ArrowDown'){e.preventDefault();ustaw(+r.value-st);inp.value=String(+r.value).replace('.',',')}});
- K.push(()=>{if(document.activeElement!==inp)inp.value=fmt(+r.value,st);bm.disabled=+r.value<=+r.min+1e-6;bp.disabled=+r.value>=+r.max-1e-6;z.textContent='od '+fmt(+r.min,st)+' do '+fmt(+r.max,st)})});
-window.syncKrok=()=>K.forEach(f=>f());syncKrok()})();
 function setProd(v){S.prod=v;document.querySelectorAll('#prod .card').forEach(c=>c.classList.toggle('on',c.dataset.v===v));render()}
 document.querySelectorAll('#prod .card').forEach(c=>c.onclick=()=>setProd(c.dataset.v));
 function single(id,fn){document.querySelectorAll('#'+id+' .opt').forEach(o=>o.onclick=()=>{document.querySelectorAll('#'+id+' .opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');fn(o);render()})}
