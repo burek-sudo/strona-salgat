@@ -64,3 +64,8 @@ select.inp option{background:#24282c;color:#fff}
 @media(max-width:1000px){.view{aspect-ratio:4/3}}
 @media(max-width:1000px) and (min-width:700px){.view{aspect-ratio:16/10}}
 .kat{color:var(--t2)}.kat b{color:#fff}
+/* 18.12 – Wstecz/Dalej zawsze widoczne na dole ekranu */
+.pane .nav{position:sticky;bottom:0;z-index:5;background:var(--blk);margin:20px -30px 0;padding:14px 30px 18px;border-top:1px solid var(--dln)}
+.fld{margin-bottom:16px}
+@media(max-width:1000px){.pane .nav{margin:16px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}}
+.panel{padding-bottom:0!important}

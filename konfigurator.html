@@ -1839,13 +1839,27 @@ const SKY=(()=>{let q=11;const r=()=>{q=(q*16807)%2147483647;return (q-1)/214748
       x.save();x.translate(X,cy);x.scale(2.6,.55);x.translate(-X,-cy);x.fillStyle=rg;x.beginPath();x.arc(X,cy,rr,0,7);x.fill();x.restore()})}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(95,48,24),new THREE.MeshBasicMaterial({map:SKY,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})));
-(()=>{let q=5;const r=()=>{q=(q*16807)%2147483647;return (q-1)/2147483646};const c=document.createElement('canvas');c.width=4096;c.height=256;const x=c.getContext('2d');
-  const pal=[[86,104,82],[74,92,72],[98,114,88],[80,96,84],[104,118,96]];
-  for(let i=0;i<190;i++){const X=r()*4096,h=70+r()*160,w=30+r()*60,kol=pal[(r()*pal.length)|0];
-    for(let k=0;k<46;k++){const a=r()*Math.PI*2,d=Math.sqrt(r()),cx=X+Math.cos(a)*d*w,cy=256-h+h*.45+Math.sin(a)*d*h*.5,rad=7+r()*15,sv=(cy-(256-h))/h,v=(1-sv)*22-12+r()*10;
-      x.fillStyle='rgb('+(kol[0]+v|0)+','+(kol[1]+v|0)+','+(kol[2]+v|0)+')';
-      [cx-4096,cx,cx+4096].forEach(px=>{x.beginPath();x.arc(px,cy,rad,0,7);x.fill()})}
-    x.fillStyle='rgb('+(kol[0]-14)+','+(kol[1]-14)+','+(kol[2]-14)+')';[X-4096,X,X+4096].forEach(px=>x.fillRect(px-w*.85,256-h*.3,w*1.7,h*.3))}
+(()=>{let q=5;const r=()=>{q=(q*16807)%2147483647;return (q-1)/2147483646};const c=document.createElement('canvas');c.width=4096;c.height=512;const x=c.getContext('2d'),H=512;
+  const kol=(b,v,m)=>{const s2=[190,204,208];return 'rgb('+[0,1,2].map(i=>Math.max(0,Math.min(255,(b[i]+v)*(1-m)+s2[i]*m))|0).join(',')+')'};
+  const dot=(px,py,rad,col)=>{x.fillStyle=col;for(const o of [-4096,0,4096]){const X=px+o;if(X<-80||X>4176)continue;x.beginPath();x.arc(X,py,rad,0,7);x.fill()}};
+  const pien=(px,top,w,col)=>{x.fillStyle=col;for(const o of [-4096,0,4096]){const X=px+o;if(X<-80||X>4176)continue;x.beginPath();x.moveTo(X-w,H);x.lineTo(X+w,H);x.lineTo(X+w*.35,top);x.lineTo(X-w*.35,top);x.fill()}};
+  const g=()=>(r()+r()+r())/3-.5;
+  const drzewo=(X,h,typ,mgla)=>{const sc=h/300;
+    if(typ===0){ // liściaste: pień + smukła, ażurowa korona
+      const bz=[[72,98,58],[82,104,60],[66,90,56]][(r()*3)|0],cy=H-h*.6,rx=h*(.17+r()*.07),ry=h*.36;
+      pien(X,H-h*.55,3.2*sc+1.5,kol([74,66,58],0,mgla));
+      for(let k=0;k<4;k++){const ky=H-h*(.25+r()*.25),kx=X+(r()-.5)*rx*1.2;x.strokeStyle=kol([74,66,58],0,mgla);x.lineWidth=1.4*sc+.6;x.beginPath();x.moveTo(X,ky+12*sc);x.lineTo(kx,ky-16*sc);x.stroke()}
+      const n=(320*sc+90)|0;for(let k=0;k<n;k++){const u=g()*2,v=g()*2;if(u*u+v*v>1.05)continue;const py=cy+v*ry,px=X+u*rx*(1-.25*Math.max(0,v));
+        const sv=(-v*.6-u*.4)*30+(r()-.5)*16;if(r()<.08)continue;dot(px,py,(2.2+r()*3.6)*(.6+sc*.5),kol(bz,sv,mgla))}}
+    else if(typ===1){ // świerk: wąski stożek z warstw
+      const bz=[46,70,54];pien(X,H-h*.15,2*sc+1,kol([60,52,46],0,mgla));
+      const t0=H-h,n=(26*sc+10)|0;for(let k=0;k<n;k++){const t=k/n,py=t0+t*h*.9,w=(.03+t*.21)*h;
+        for(let j=0;j<w*.9;j++){const px=X+(r()*2-1)*w*(1-.15*r()),sv=(px<X?14:-10)+(r()-.5)*18-t*10;dot(px,py+(r()-.5)*5*sc,(1.8+r()*2.6)*(.6+sc*.4),kol(bz,sv,mgla))}}}
+    else { // topola: wysoka, bardzo wąska
+      const bz=[78,102,60],cy=H-h*.55,rx=h*.085,ry=h*.43;pien(X,H-h*.3,2.4*sc+1,kol([80,74,64],0,mgla));
+      const n=(240*sc+60)|0;for(let k=0;k<n;k++){const u=g()*2,v=g()*2;if(u*u+v*v>1)continue;dot(X+u*rx,cy+v*ry,(2+r()*3)*(.6+sc*.4),kol(bz,(-u*.7-v*.3)*26+(r()-.5)*14,mgla))}}};
+  const rzad=(n,hMin,hMax,mgla)=>{for(let i=0;i<n;i++){const p=r();drzewo(r()*4096,H*(hMin+r()*(hMax-hMin)),p<.55?0:(p<.8?1:2),mgla)}};
+  rzad(110,.3,.55,.5);rzad(64,.45,.85,.18);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.x=3;
   const m=new THREE.Mesh(new THREE.CylinderGeometry(36,36,9,64,1,true),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.5,side:THREE.BackSide}));m.position.y=4.3;scene.add(m)})();
 const pm=new THREE.PMREMGenerator(R);
@@ -1963,9 +1977,9 @@ function dimLine(a,b,txt){
     hedge(-Wh/2-6.5,zf+.5,8,Math.PI/2);hedge(Wh/2+7,zf-1,9,Math.PI/2);}
 const AOT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.5,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const AOM=new THREE.MeshBasicMaterial({map:AOT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-function poBudowie(){const W=S.w,D=S.d,rr=Math.max(W,D)/2+4;Object.assign(sun.shadow.camera,{left:-rr,right:rr,top:rr,bottom:-rr,near:1,far:60});
-  sun.target.position.set(0,0,D/2);sun.position.set(-6,10.5,9+D/2);sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
-  G.traverse(o=>{const m=o.material;if(!m)return;if(!m.envMap&&m.envMapIntensity!==undefined)m.envMapIntensity=0.45;if(m.transparent&&m.opacity<0.7)o.castShadow=false});
+function poBudowie(){const rr=11;Object.assign(sun.shadow.camera,{left:-rr,right:rr,top:rr,bottom:-rr,near:1,far:60});
+  sun.target.position.set(0,0,2.5);sun.position.set(-6,10.5,11.5);sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
+  G.traverse(o=>{const m=o.material;if(!m)return;if(!m.envMap&&m.envMapIntensity!==undefined)m.envMapIntensity=0.45;if(m.transparent&&m.opacity<0.7)o.castShadow=false;else if(m.transparent&&m.opacity>=0.75&&o.isMesh)o.castShadow=true});
   if(S.view==='tech')return;const bb=new THREE.Box3(),sz=new THREE.Vector3(),cc=new THREE.Vector3(),ao=[];
   G.children.forEach(o=>{if(o.isSprite||o.isLight)return;bb.setFromObject(o);if(bb.isEmpty())return;bb.getSize(sz);bb.getCenter(cc);
     if(sz.y>0.04&&sz.y<2.6&&sz.x<3.2&&sz.z<3.2&&sz.x>0.15&&sz.z>0.15&&bb.min.y<0.9){const m=new THREE.Mesh(new THREE.PlaneGeometry(sz.x*1.35+.2,sz.z*1.35+.2),AOM);m.rotation.x=-Math.PI/2;m.position.set(cc.x,bb.min.y+0.003,cc.z);m.renderOrder=1;ao.push(m)}});
@@ -2309,7 +2323,7 @@ void main(){float d=texture2D(tD,vUv).x;if(d>=0.99999){gl_FragColor=vec4(1.);ret
   const DM=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});let lw=0,lh=0;
   draw=()=>{const s2=new THREE.Vector2();R.getDrawingBufferSize(s2);const w=Math.max(2,s2.x>>1),h=Math.max(2,s2.y>>1);
     if(w!==lw||h!==lh){aoRT.setSize(w,h);aoT.setSize(w,h);aoMat.uniforms.res.value.set(w,h);blur.uniforms.res.value.set(w,h);lw=w;lh=h}
-    const hid=[];scene.traverse(o=>{if(o.visible&&(o.isSprite||(o.material&&!Array.isArray(o.material)&&(o.material.transparent||o.material.depthWrite===false)))){o.visible=false;hid.push(o)}});
+    const hid=[];scene.traverse(o=>{if(o.visible&&(o.isSprite||(o.material&&!Array.isArray(o.material)&&(o.material.depthWrite===false||(o.material.transparent&&o.material.opacity<0.75))))){o.visible=false;hid.push(o)}});
     R.setRenderTarget(aoRT);scene.overrideMaterial=DM;R.render(scene,cam);scene.overrideMaterial=null;hid.forEach(o=>o.visible=true);
     aoMat.uniforms.P.value.copy(cam.projectionMatrix);aoMat.uniforms.Pi.value.copy(cam.projectionMatrixInverse);
     fsq.material=aoMat;R.setRenderTarget(aoT);R.render(fsS,fsCam);R.setRenderTarget(null);
