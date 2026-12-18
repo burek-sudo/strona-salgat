@@ -45,6 +45,7 @@ header img{height:44px}
 .zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
 .zoom button{border:0;background:rgba(255,255,255,.94);font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:3px;cursor:pointer;color:var(--graf);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
 .zoom button:hover{background:var(--graf);color:#fff}
+.ster{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ster:empty{display:none}.ster .gr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:10px}.ster b{font-size:13px;font-weight:600;margin-right:2px}.ster .sth{font-size:13px;color:rgba(255,255,255,.72);padding:6px 0}.ster button{font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:0}.ster button:hover{border-color:#fff}.ster button.on{background:#fff;color:#24282c;border-color:#fff}
 .hint{font-size:13px;color:var(--mid);margin:10px 4px 0}
 .est{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 24px;margin-top:16px}
 .est .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--cu)}
@@ -1480,6 +1481,7 @@ textarea.inp{min-height:90px;resize:vertical}
       <div class="zoom"><button onclick="zoomDetail()">🔍 Detal profilu</button><button onclick="zoomAll()">Cała zabudowa</button></div>
       <div class="concept">Model na profilach Salgat</div>
     </div>
+    <div class="ster" id="ster"></div>
     <p class="hint">Przeciągnij, aby obrócić, kółkiem myszy przybliż. Model pokazuje Twoje wybory. <span style="float:right">Opracowanie i wizualizacja: Marcin Burek</span></p>
     <div class="est" id="estD"></div>
   </div>
@@ -1984,9 +1986,11 @@ function poBudowie(){const rr=11;Object.assign(sun.shadow.camera,{left:-rr,right
   G.children.forEach(o=>{if(o.isSprite||o.isLight)return;bb.setFromObject(o);if(bb.isEmpty())return;bb.getSize(sz);bb.getCenter(cc);
     if(sz.y>0.04&&sz.y<2.6&&sz.x<3.2&&sz.z<3.2&&sz.x>0.15&&sz.z>0.15&&bb.min.y<0.9){const m=new THREE.Mesh(new THREE.PlaneGeometry(sz.x*1.35+.2,sz.z*1.35+.2),AOM);m.rotation.x=-Math.PI/2;m.position.set(cc.x,bb.min.y+0.003,cc.z);m.renderOrder=1;ao.push(m)}});
   ao.forEach(m=>G.add(m))}
+const ANI={t:{},c:{},it:[],sel:null};
+function anim(id,f,name){if(!(id in ANI.t)){const d=id.startsWith('ver')?1:(id.startsWith('zip')?0.6:0);ANI.t[id]=ANI.c[id]=d}ANI.it.push({k:id,f,name});f(ANI.c[id])}
 let first=true;
 window.build=function(){
-  G.clear();
+  G.clear();ANI.it=[];
   const W=S.w,D=S.d,HF=S.hf,HW=S.hw,y0=0.12,tech=S.view==='tech';
 
   // ---- strefa relaksu: sofa ogrodowa, stolik, fotele, dywan, donice ----
@@ -2126,16 +2130,19 @@ window.build=function(){
     // skrzydła; do 6 m jedna strona (startowy + profil U), powyżej 6 m kaskada: dwie połowy, startowe przy obu ościeżnicach, w środku bez U
     const wg=tech?glassM('clear'):glassM(S.gWall), edgeM=new THREE.LineBasicMaterial({color:tech?0x8a9096:0x9aa4ab,transparent:true,opacity:.5});
     const ov=0.067, ds=0.0657, gh=H-th-bh-ds-0.012;
-    const pv=(x,z)=>{const p=box(0.03,gh+ds,0.012,al);p.position.set(x,fl+bh+(gh+ds)/2,z);SG.add(p)};
+    const pv=(x,z,par)=>{const p=box(0.03,gh+ds,0.012,al);p.position.set(x,fl+bh+(gh+ds)/2,z);(par||SG).add(p)};
     (casc?[-1,1]:[-1]).forEach(sg=>{const jx=sg*W/2;
       const rm=box(0.009,H,tw,al);rm.position.set(jx-sg*0.0045,fl+H/2,0);SG.add(rm);      // profil startowy (ramowy)
       const span=casc?W/2-0.009-0.002:W-0.009-0.02, pw=(span+(n-1)*ov)/n;
-      for(let i=0;i<n;i++){const xa=jx-sg*(0.009+i*(pw-ov)), xc=xa-sg*pw/2;
-        const d=box(pw,ds,0.0153,al);d.position.set(xc,fl+bh+ds/2,tz(i));SG.add(d);                         // dolne skrzydło
-        const g=new THREE.Mesh(new THREE.BoxGeometry(pw,gh,0.008),wg);g.position.set(xc,fl+bh+ds+gh/2,tz(i));SG.add(g);
-        const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);e.position.copy(g.position);SG.add(e);}
-      pv(jx-sg*(0.009+0.015),tz(0));                                                                    // pochwyt przy ościeżnicy
-      pv(jx-sg*(0.009+span-0.015),tz(n-1));                                                              // pochwyt na skrzydle domykającym
+      const lo=sg<0?-W/2+0.009:(casc?0.002:-W/2), hi=sg<0?(casc?-0.002:W/2-0.02):W/2-0.009, WG=[];
+      for(let i=0;i<n;i++){const xa=jx-sg*(0.009+i*(pw-ov)), xc=xa-sg*pw/2, wgp=new THREE.Group();SG.add(wgp);WG.push(wgp);
+        const d=box(pw,ds,0.0153,al);d.position.set(xc,fl+bh+ds/2,tz(i));wgp.add(d);                         // dolne skrzydło
+        const g=new THREE.Mesh(new THREE.BoxGeometry(pw,gh,0.008),wg);g.position.set(xc,fl+bh+ds+gh/2,tz(i));wgp.add(g);g.userData.ak='sl:w';
+        const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);e.position.copy(g.position);wgp.add(e);
+        const dl=lo+pw/2-xc, dr=hi-pw/2-xc;
+        anim('sl:w',v=>{wgp.position.x=casc?(sg<0?dl:dr)*Math.abs(v):(v<0?dl*(-v):dr*v)},'Przesuwka');}
+      pv(jx-sg*(0.009+0.015),tz(0),WG[0]);                                                              // pochwyt przy ościeżnicy
+      pv(jx-sg*(0.009+span-0.015),tz(n-1),WG[n-1]);                                                              // pochwyt na skrzydle domykającym
     });
     if(!casc){const uh=H-th-bh, uy=fl+bh+uh/2, uz=tz(n-1);                                               // profil zamykający U
       const ub=box(0.002,uh,0.0202,al);ub.position.set(W/2-0.001,uy,uz);SG.add(ub);
@@ -2143,8 +2150,9 @@ window.build=function(){
     if(S.osl.zf){const oM=new THREE.MeshStandardMaterial({color:new THREE.Color(S.ral),roughness:.45,metalness:.35}),ch=0.12,fh=(H-ch)*0.62,zz=Dg+0.11;
       const cas=rbox(W+0.06,ch,0.12,0.025,oM);cas.position.set(0,top-ch/2,zz);G.add(cas);
       [-1,1].forEach(q=>{const g=box(0.045,H-ch,0.055,oM);g.position.set(q*(W/2+0.008),fl+(H-ch)/2,zz);G.add(g)});
-      const f=new THREE.Mesh(new THREE.PlaneGeometry(W-0.04,fh),new THREE.MeshStandardMaterial({color:0x3e4042,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:.8,map:tech?null:TR('fabric',6,6),depthWrite:true}));f.renderOrder=5;f.position.set(0,top-ch-fh/2,zz);G.add(f);
-      const b=rbox(W-0.02,0.05,0.045,0.01,oM);b.position.set(0,top-ch-fh,zz);G.add(b);}
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(W-0.04,1),new THREE.MeshStandardMaterial({color:0x3e4042,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:.8,map:tech?null:TR('fabric',6,6),depthWrite:true}));f.renderOrder=5;f.position.set(0,0,zz);G.add(f);
+      const b=rbox(W-0.02,0.05,0.045,0.01,oM);b.position.set(0,0,zz);G.add(b);f.userData.ak=b.userData.ak=cas.userData.ak='zip:w';
+      anim('zip:w',v=>{const q2=Math.max(0.001,(H-ch-0.03)*v);f.scale.y=q2;f.position.y=top-ch-q2/2;f.visible=q2>0.01;b.position.y=top-ch-q2},'Screen');}
     relax(W,Dg,fl,0.25,false);
     if(tech){const f=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' m';
       G.add(dimLine(new THREE.Vector3(-W/2,fl+H-0.25,Dg+0.15),new THREE.Vector3(W/2,fl+H-0.25,Dg+0.15),f(W)));
@@ -2212,8 +2220,10 @@ window.build=function(){
      for(let i=0;i<n;i++){const x0=vp.b[i], mw=vp.ws[i], xc=x0+mw/2;
        const c=ex(cas,mw-0.006);c.rotation.y=-Math.PI/2;c.position.set(x0+mw-0.003,gy,k0);roof.add(c);
        const zE=k0+cz+kl*ext;
-       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.075,zE-k0-cz+0.02),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.042,(k0+cz-0.02+zE)/2);roof.add(fab);
-       const bb=ex(bar,mw-0.06);bb.rotation.y=-Math.PI/2;bb.position.set(x0+mw-0.03,gy+0.04,zE);roof.add(bb);}
+       const fab=new THREE.Mesh(new THREE.PlaneGeometry(mw-0.075,1),fabM(0x8c857b,.93));fab.renderOrder=5;fab.rotation.x=-Math.PI/2;fab.position.set(xc,gy+0.042,0);roof.add(fab);
+       const bb=ex(bar,mw-0.06);bb.rotation.y=-Math.PI/2;bb.position.set(x0+mw-0.03,gy+0.04,zE);roof.add(bb);
+       const vid='ver:'+i;fab.userData.ak=c.userData.ak=bb.userData.ak=vid;
+       anim(vid,v=>{const e=0.03+0.94*v,z2=k0+cz+kl*e,l=z2-k0-cz+0.02;fab.scale.y=l;fab.position.z=(k0+cz-0.02+z2)/2;fab.visible=l>0.04;bb.position.z=z2},n>1?'Veranda, moduł '+(i+1):'Veranda');}
      // prowadnica pojedyncza 35×50 (profil C z rowkiem na tkaninę), w środku – podwójna (rowki z obu stron)
      const vG=(L_,R_)=>{const s=new THREE.Shape(),m=v=>v/1000,W_=35,H=50;
        s.moveTo(m(5),0);s.lineTo(m(W_-5),0);s.quadraticCurveTo(m(W_),0,m(W_),m(5));
@@ -2231,19 +2241,21 @@ window.build=function(){
      s.lineTo(x0+d*r,m(62));s.quadraticCurveTo(x0,m(62),x0,m(62)-r);
      s.lineTo(x0,m(37));s.lineTo(x0+d*m(5),m(36));s.lineTo(x0+d*m(5),m(33));s.lineTo(x0+d*m(14),m(33));s.lineTo(x0+d*m(14),m(29));s.lineTo(x0+d*m(5),m(29));s.lineTo(x0+d*m(5),m(26));s.lineTo(x0,m(25));
      s.lineTo(x0,r);s.quadraticCurveTo(x0,0,x0+d*r,0);s.lineTo(m(31)/2,0);return s};
-   const zip=(len,top,bottom,put,eS,eE)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
+   const zip=(len,top,bottom,put,eS,eE,zid,znm)=>{const ch=0.126, h=top-bottom, fh=(h-ch)*0.62;
      const g=new THREE.Group();
      const c=ex(cS,len);c.rotation.y=Math.PI/2;c.position.set(-len/2,top-ch,0.063);g.add(c);
      [-1,1].forEach(q=>{const e=(q>0?eE:eS)||0,gd=ex(zG(q>0),h-ch);gd.rotation.x=-Math.PI/2;gd.position.set(q>0?len/2-0.031:-len/2,bottom,0.031+e);g.add(gd)});
-     const f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.05,fh),zipM);f.renderOrder=5;f.position.set(0,top-ch-fh/2,0);g.add(f);
-     const bb=ex(bS,len-0.066);bb.rotation.y=Math.PI/2;bb.position.set(-(len-0.066)/2,top-ch-fh-0.025,0.017);g.add(bb);
+     const f=new THREE.Mesh(new THREE.PlaneGeometry(len-0.05,1),zipM);f.renderOrder=5;g.add(f);
+     const bb=ex(bS,len-0.066);bb.rotation.y=Math.PI/2;bb.position.set(-(len-0.066)/2,0,0.017);g.add(bb);
+     f.userData.ak=c.userData.ak=bb.userData.ak=zid;
+     anim(zid,v=>{const q2=Math.max(0.001,(h-ch-0.05)*v);f.scale.y=q2;f.position.y=top-ch-q2/2;f.visible=q2>0.01;bb.position.y=top-ch-q2-0.025},znm);
      put(g);G.add(g)};
    const postF=D-bW+0.158;                                         // lico słupa (z maskownicą)
    if(O.zf)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.04,b=xs[k+1]-0.04;      // między słupami, w licu słupów, pod belką z rynną
-     zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,D-0.078+0.063))  /* przed przesuwką (nie cofamy jej), kaseta pod belką z rynną */}
+     zip(b-a,y0+HF,y0,g=>g.position.set((a+b)/2,0,D-0.078+0.063),0,0,'zip:f'+k,'Screen – front'+(xs.length>2?' '+(k+1):''))  /* przed przesuwką (nie cofamy jej), kaseta pod belką z rynną */}
    const yFix=y0+HF+0.038;                                          // góra fixa okna szczytowego
    const sideZ=q=>{const a=0.0,b=D-bW+0.031,len=b-a,e=0.011;   // od ściany do słupa; prowadnica przykręcona do boku słupa, bez przerwy
-     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.032),0,(a+b)/2)},q>0?0:e,q>0?e:0)};
+     zip(len,yFix,y0,g=>{g.rotation.y=-q*Math.PI/2;g.position.set(q*(W/2+0.032),0,(a+b)/2)},q>0?0:e,q>0?e:0,q<0?'zip:l':'zip:r',q<0?'Screen – lewy bok':'Screen – prawy bok')};
    if(O.zl)sideZ(-1);
    if(O.zr)sideZ(1);
   }
@@ -2251,17 +2263,19 @@ window.build=function(){
   {
     const wg=tech?glassM('clear'):glassM(S.gWall);
     const edgeM=new THREE.LineBasicMaterial({color:tech?0x8a9096:0x9aa4ab,transparent:true,opacity:.5});
-    const slide=(len,h,place)=>{
+    const slide=(len,h,place,key,nm)=>{
       const n=len>=4.3?5:(len>=3.1?4:3),pw=len/n+0.04;  /* przesuwki: tylko 3, 4 lub 5 torów = tyle skrzydeł */
       const top=box(len,0.05,0.1,al),bot=box(len,0.025,0.1,al);place(top,0.5,y0+h-0.025,0);place(bot,0.5,y0+0.0125,0);G.add(top,bot);
-      for(let i=0;i<n;i++){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,h-0.08,0.01),wg);place(g,(i+0.5)/n,y0+h/2,(i-(n-1)/2)*0.02);G.add(g);
-        const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);e.position.copy(g.position);e.rotation.copy(g.rotation);G.add(e);}
+      const tl=pw/2/len,tr=1-tl;
+      for(let i=0;i<n;i++){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,h-0.08,0.01),wg),off=(i-(n-1)/2)*0.02,t0=(i+0.5)/n;G.add(g);g.userData.ak=key;
+        const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);G.add(e);
+        anim(key,v=>{const t=v<0?t0+(tl-t0)*(-v):t0+(tr-t0)*v;place(g,t,y0+h/2,off);e.position.copy(g.position);e.rotation.copy(g.rotation)},nm);}
     };
     const span=W-0.2;
-    if(S.prod!=='roof'&&S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)})}  // każde pole między słupami osobno
+    if(S.prod!=='roof'&&S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)},'sl:f'+k,'Przesuwka – front'+(xs.length>2?' '+(k+1):''))}  // każde pole między słupami osobno
     const side=sx=>{
       const len=zP-0.041-0.014;  /* tory od profilu ramowego przy ścianie */
-      slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)});
+      slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)},sx<0?'sl:l':'sl:r',sx<0?'Przesuwka – lewy bok':'Przesuwka – prawy bok');
       {const rh=HF, rm=box(0.1,rh,0.014,al);rm.position.set(sx,y0+rh/2,0.008);G.add(rm);   /* ramowy na całą wysokość ramy: od posadzki do góry szyny górnej, szyny dochodzą do niego */   // profil ramowy (startowy) przy ścianie domu – do niego dojeżdżają szyby
        const rl=new THREE.LineSegments(new THREE.EdgesGeometry(rm.geometry),new THREE.LineBasicMaterial({color:0x1d2124,transparent:true,opacity:.45}));rl.position.copy(rm.position);G.add(rl);}
     };
@@ -2332,7 +2346,31 @@ let need=4;const odsw=()=>{need=Math.max(need,3)};window._odsw=odsw;
 {const b=window.build;window.build=function(){const r=b.apply(this,arguments);poBudowie();odsw();return r}}
 ['input','click','pointerdown','wheel','keydown'].forEach(e=>document.addEventListener(e,odsw,true));new ResizeObserver(odsw).observe(cv.parentElement);
 poBudowie();
-(function loop(){if(ctl.update())need=Math.max(need,1);if(need>0){draw();need--}requestAnimationFrame(loop)})();
+const stE=document.getElementById('ster');
+const selBox=new THREE.Box3Helper(new THREE.Box3(),0xffffff);selBox.material.depthTest=false;selBox.material.depthWrite=false;selBox.material.toneMapped=false;selBox.renderOrder=20;selBox.visible=false;scene.add(selBox);
+function selUpd(){const bx=selBox.box;bx.makeEmpty();if(ANI.sel)G.traverse(o=>{if(o.isMesh&&o.visible&&o.userData.ak===ANI.sel)bx.expandByObject(o)});selBox.visible=!bx.isEmpty();if(selBox.visible)bx.expandByScalar(0.04)}
+function sterUI(){if(ANI.sel&&!ANI.it.some(i=>i.k===ANI.sel))ANI.sel=null;const it=ANI.it.find(i=>i.k===ANI.sel);let h='';
+  if(it){const sl=it.k.startsWith('sl');h='<div class="gr"><b>'+it.name+'</b>'+(sl?'<button data-a="-1">Otwórz w lewo</button><button data-a="1">Otwórz w prawo</button><button data-a="0">Zamknij</button>':'<button data-a="1">Rozwiń</button><button data-a="0">Zwiń</button>')+'</div>'}
+  else if(ANI.it.length){const ty=new Set(ANI.it.map(i=>i.k.split(':')[0])),co=[ty.has('ver')&&'roletę Veranda',ty.has('zip')&&'Screen',ty.has('sl')&&'przesuwkę'].filter(Boolean);
+    h='<span class="sth">Kliknij na modelu '+(co.length>1?co.slice(0,-1).join(', ')+' albo '+co[co.length-1]:co[0])+', żeby nią sterować.</span>'}
+  if(stE.dataset.h!==h){stE.innerHTML=h;stE.dataset.h=h}
+  if(it){const v=ANI.t[it.k],sl=it.k.startsWith('sl');stE.querySelectorAll('button').forEach(b=>{const q=+b.dataset.a;b.classList.toggle('on',sl?v===q:(q===1?v>0:v===0))})}
+  selUpd()}
+stE.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a===undefined||!ANI.sel)return;ANI.t[ANI.sel]=+a;sterUI();odsw()});
+function przelacz(k){ANI.sel=k;sterUI();odsw()}
+{const rc=new THREE.Raycaster();rc.params.Line.threshold=0.001,pt=new THREE.Vector2();let d0=null;
+ cv.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY,performance.now()]});
+ cv.addEventListener('pointerup',e=>{if(!d0)return;const [x,y,t]=d0;d0=null;if(Math.hypot(e.clientX-x,e.clientY-y)>6||performance.now()-t>600)return;
+   const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pt,cam);
+   for(const hh of rc.intersectObject(G,true)){if(hh.object.isLineSegments||hh.object.isSprite)continue;let o=hh.object,k=null;while(o&&!k){k=o.userData&&o.userData.ak;o=o.parent}
+     if(k){przelacz(k);return}const m=hh.object.material;if(!(m&&m.transparent))break}if(ANI.sel){ANI.sel=null;sterUI();odsw()}});}
+{const b=window.build;window.build=function(){const r=b.apply(this,arguments);sterUI();return r}}
+sterUI();
+let tPrev=performance.now();
+(function loop(){const now=performance.now(),dt=Math.min(.05,(now-tPrev)/1000);tPrev=now;let mv=false;
+  for(const k in ANI.t){const a=ANI.c[k],b=ANI.t[k];if(a!==b){const sp=(k==='ver'||k==='zip')?0.45:0.6;ANI.c[k]=Math.abs(b-a)<=sp*dt?b:a+Math.sign(b-a)*sp*dt;ANI.it.forEach(it=>{if(it.k===k)it.f(ANI.c[k])});mv=true}}
+  if(mv){R.shadowMap.needsUpdate=true;need=Math.max(need,1);selUpd()}
+  if(ctl.update())need=Math.max(need,1);if(need>0){draw();need--}requestAnimationFrame(loop)})();
 })();
 </script>
 <script src="zdjecia.js"></script>

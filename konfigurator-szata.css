@@ -69,3 +69,5 @@ select.inp option{background:#24282c;color:#fff}
 .fld{margin-bottom:16px}
 @media(max-width:1000px){.pane .nav{margin:16px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}}
 .panel{padding-bottom:0!important}
+@media(max-width:1000px){.ster{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ster::-webkit-scrollbar{display:none}.ster .gr{flex-wrap:nowrap;flex:none;margin-right:6px}.ster button{font-size:12px;padding:6px 9px;white-space:nowrap}.ster b{font-size:12px;white-space:nowrap}}
+.left{min-width:0}.ster{max-width:100%}@media(max-width:1000px){.ster .sth{font-size:12px;white-space:normal}}
