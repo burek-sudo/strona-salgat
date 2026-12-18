@@ -2193,7 +2193,7 @@ window.build=function(){
   xs.forEach(x=>{const p=postS(HF,roofM);p.position.set(Math.max(-W/2+0.04,Math.min(W/2-0.04,x)),y0,D-bW+0.146);  /* tył słupa w licu belki z rynną */G.add(p)});  // Słup 146 + maskownica (przodem do ogrodu)
   const fb=profX(PR.belkaRynnaU,W,roofM);fb.position.set(-W/2,y0+HF,zB);G.add(fb);
   // zaślepki rynny (boki)
-  [[-W/2-0.002,1],[W/2+0.002,1]].forEach(([x])=>{const c=cs(new THREE.Mesh(new THREE.ShapeGeometry(shapeOf(PR.belkaRynna,false)),roofM));c.rotation.y=Math.PI/2;c.position.set(x,y0+HF,zB);c.material.side=THREE.DoubleSide;G.add(c)});
+  [-W/2-0.004,W/2].forEach(x=>{const c=profX(PR.belkaRynna,0.004,roofM);c.position.set(x,y0+HF,zB);G.add(c)});   /* zaślepka = cienka płytka 4 mm o obrysie belki */
   // przyścienny (wyższa strona przy ścianie)
   const yA=y0+HW, pw=PR.przyscienny.w/1000;
   const wb=profX(PR.przyscienny,W,roofM);wb.position.set(-W/2,yA-0.035,pw/2);G.add(wb);
@@ -2229,7 +2229,7 @@ window.build=function(){
    const fabM=(c,op)=>new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide,transparent:true,opacity:op,map:tech?null:TR('fabric',6,6),depthWrite:true});
    const ex=(sh,len)=>cs(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:len,bevelEnabled:false,curveSegments:10}),oM));
    const rr=(w,h,r)=>{const s=new THREE.Shape();s.moveTo(r,0);s.lineTo(w-r,0);s.quadraticCurveTo(w,0,w,r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(r,h);s.quadraticCurveTo(0,h,0,h-r);s.lineTo(0,r);s.quadraticCurveTo(0,0,r,0);return s};
-   if(O.ver&&S.d<=5){
+   if(O.ver){
      // przekrój kasety (z = wzdłuż dachu od ściany, y = w górę), wg rysunku Selt
      const cas=new THREE.Shape(),R=0.073;cas.moveTo(0.1885,0.004);cas.quadraticCurveTo(0.1885,0,0.184,0);cas.lineTo(R,0);
      cas.absarc(R,R,R,-Math.PI/2,-Math.PI*1.58,true);cas.lineTo(0.204,0.05);cas.quadraticCurveTo(0.208,0.046,0.204,0.042);cas.lineTo(0.19,0.035);cas.lineTo(0.1885,0.004);
