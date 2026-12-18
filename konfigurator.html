@@ -1987,7 +1987,7 @@ function poBudowie(){const rr=11;Object.assign(sun.shadow.camera,{left:-rr,right
     if(sz.y>0.04&&sz.y<2.6&&sz.x<3.2&&sz.z<3.2&&sz.x>0.15&&sz.z>0.15&&bb.min.y<0.9){const m=new THREE.Mesh(new THREE.PlaneGeometry(sz.x*1.35+.2,sz.z*1.35+.2),AOM);m.rotation.x=-Math.PI/2;m.position.set(cc.x,bb.min.y+0.003,cc.z);m.renderOrder=1;ao.push(m)}});
   ao.forEach(m=>G.add(m))}
 const ANI={t:{},c:{},it:[],sel:null};
-function anim(id,f,name){if(!(id in ANI.t)){const d=id.startsWith('ver')?1:(id.startsWith('zip')?0.6:0);ANI.t[id]=ANI.c[id]=d}ANI.it.push({k:id,f,name});f(ANI.c[id])}
+function anim(id,f,name,opt){if(!(id in ANI.t)){const d=id.startsWith('ver')?1:(id.startsWith('zip')?0.6:0);ANI.t[id]=ANI.c[id]=d}ANI.it.push({k:id,f,name,opt:opt||{}});f(ANI.c[id])}
 let first=true;
 window.build=function(){
   G.clear();ANI.it=[];
@@ -2140,7 +2140,7 @@ window.build=function(){
         const g=new THREE.Mesh(new THREE.BoxGeometry(pw,gh,0.008),wg);g.position.set(xc,fl+bh+ds+gh/2,tz(i));wgp.add(g);g.userData.ak='sl:w';
         const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);e.position.copy(g.position);wgp.add(e);
         const dl=lo+pw/2-xc, dr=hi-pw/2-xc;
-        anim('sl:w',v=>{wgp.position.x=casc?(sg<0?dl:dr)*Math.abs(v):(v<0?dl*(-v):dr*v)},'Przesuwka');}
+        anim('sl:w',v=>{wgp.position.x=casc?(sg<0?dl:dr)*Math.abs(v):(v<0?dl*(-v):dr*v)},'Przesuwka',{casc});}
       pv(jx-sg*(0.009+0.015),tz(0),WG[0]);                                                              // pochwyt przy ościeżnicy
       pv(jx-sg*(0.009+span-0.015),tz(n-1),WG[n-1]);                                                              // pochwyt na skrzydle domykającym
     });
@@ -2267,9 +2267,10 @@ window.build=function(){
       const n=len>=4.3?5:(len>=3.1?4:3),pw=len/n+0.04;  /* przesuwki: tylko 3, 4 lub 5 torów = tyle skrzydeł */
       const top=box(len,0.05,0.1,al),bot=box(len,0.025,0.1,al);place(top,0.5,y0+h-0.025,0);place(bot,0.5,y0+0.0125,0);G.add(top,bot);
       const tl=pw/2/len,tr=1-tl;
-      for(let i=0;i<n;i++){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,h-0.08,0.01),wg),off=(i-(n-1)/2)*0.02,t0=(i+0.5)/n;G.add(g);g.userData.ak=key;
-        const e=new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),edgeM);G.add(e);
-        anim(key,v=>{const t=v<0?t0+(tl-t0)*(-v):t0+(tr-t0)*v;place(g,t,y0+h/2,off);e.position.copy(g.position);e.rotation.copy(g.rotation)},nm);}
+      for(let i=0;i<n;i++){const g=new THREE.Group(),gl=new THREE.Mesh(new THREE.BoxGeometry(pw,h-0.08,0.01),wg),off=(i-(n-1)/2)*0.02,t0=(i+0.5)/n;g.add(gl);g.add(new THREE.LineSegments(new THREE.EdgesGeometry(gl.geometry),edgeM));
+        if(i===0||i===n-1){const p=box(0.03,h-0.08,0.016,al);p.position.x=(i===0?-1:1)*(pw/2-0.015);g.add(p)}   /* pochwyt na skrajnych szybach – profil po długości szyby */
+        G.add(g);g.userData.ak=key;
+        anim(key,v=>{const t=v<0?t0+(tl-t0)*(-v):t0+(tr-t0)*v;place(g,t,y0+h/2,off)},nm);}
     };
     const span=W-0.2;
     if(S.prod!=='roof'&&S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)},'sl:f'+k,'Przesuwka – front'+(xs.length>2?' '+(k+1):''))}  // każde pole między słupami osobno
@@ -2347,17 +2348,22 @@ let need=4;const odsw=()=>{need=Math.max(need,3)};window._odsw=odsw;
 ['input','click','pointerdown','wheel','keydown'].forEach(e=>document.addEventListener(e,odsw,true));new ResizeObserver(odsw).observe(cv.parentElement);
 poBudowie();
 const stE=document.getElementById('ster');
-const selBox=new THREE.Box3Helper(new THREE.Box3(),0xffffff);selBox.material.depthTest=false;selBox.material.depthWrite=false;selBox.material.toneMapped=false;selBox.renderOrder=20;selBox.visible=false;scene.add(selBox);
-function selUpd(){const bx=selBox.box;bx.makeEmpty();if(ANI.sel)G.traverse(o=>{if(o.isMesh&&o.visible&&o.userData.ak===ANI.sel)bx.expandByObject(o)});selBox.visible=!bx.isEmpty();if(selBox.visible)bx.expandByScalar(0.04)}
+const HL={m:[],a:0,t:0},hlM=new THREE.MeshBasicMaterial({color:0xe0954f,transparent:true,opacity:0,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+function hlClear(){HL.m.forEach(ov=>{if(ov.parent)ov.parent.remove(ov)});HL.m=[];HL.a=0;HL.t=0}
+function hlSet(){hlClear();if(!ANI.sel)return;const L=[];G.traverse(o=>{if(!o.isMesh||o.userData.hl)return;let p=o,k=null;while(p&&!k){k=p.userData.ak;p=p.parent}if(k===ANI.sel)L.push(o)});
+  L.forEach(o=>{const ov=new THREE.Mesh(o.geometry,hlM);ov.userData.hl=1;ov.raycast=()=>{};ov.renderOrder=30;o.add(ov);HL.m.push(ov)});HL.t=1}
+function hlStep(dt){if(!HL.m.length)return false;const d=HL.t-HL.a;HL.a+=Math.sign(d)*Math.min(Math.abs(d),dt*(HL.t?4:2.2));
+  hlM.opacity=HL.a*(0.34+0.12*Math.sin(performance.now()/230));if(HL.t===0&&HL.a<=0)hlClear();return true}
+function selUpd(){}
 function sterUI(){if(S.view!=='ster'||(ANI.sel&&!ANI.it.some(i=>i.k===ANI.sel)))ANI.sel=null;const it=ANI.it.find(i=>i.k===ANI.sel);let h='';
-  if(it){const sl=it.k.startsWith('sl');h='<div class="gr"><b>'+it.name+'</b>'+(sl?'<button data-a="-1">Otwórz w lewo</button><button data-a="1">Otwórz w prawo</button><button data-a="0">Zamknij</button>':'<button data-a="1">Rozwiń</button><button data-a="0">Zwiń</button>')+'</div>'}
+  if(it){const sl=it.k.startsWith('sl');h='<div class="gr"><b>'+it.name+'</b>'+(sl&&it.opt.casc?'<button data-a="1">Otwórz</button><button data-a="0">Zamknij</button>':sl?'<button data-a="-1">Otwórz w lewo</button><button data-a="1">Otwórz w prawo</button><button data-a="0">Zamknij</button>':'<button data-a="1">Rozwiń</button><button data-a="0">Zwiń</button>')+'</div>'}
   else if(S.view==='ster'&&!ANI.it.length)h='<span class="sth">W tym wariancie nie ma elementów do otwierania – dodaj przesuwki, Verandę albo Screen.</span>';else if(S.view==='ster'){const ty=new Set(ANI.it.map(i=>i.k.split(':')[0])),co=[ty.has('ver')&&'roletę Veranda',ty.has('zip')&&'Screen',ty.has('sl')&&'przesuwkę'].filter(Boolean);
     h='<span class="sth">Kliknij na modelu '+(co.length>1?co.slice(0,-1).join(', ')+' albo '+co[co.length-1]:co[0])+', żeby nią sterować.</span>'}
   if(stE.dataset.h!==h){stE.innerHTML=h;stE.dataset.h=h}
   if(it){const v=ANI.t[it.k],sl=it.k.startsWith('sl');stE.querySelectorAll('button').forEach(b=>{const q=+b.dataset.a;b.classList.toggle('on',sl?v===q:(q===1?v>0:v===0))})}
-  selUpd()}
-stE.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a===undefined||!ANI.sel)return;ANI.t[ANI.sel]=+a;sterUI();odsw()});
-function przelacz(k){ANI.sel=k;sterUI();odsw()}
+  if(HL.m.length&&(!ANI.sel||!HL.m.some(o=>{let p=o;while(p&&p!==G)p=p.parent;return p===G})))hlClear()}
+stE.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a===undefined||!ANI.sel)return;ANI.t[ANI.sel]=+a;HL.t=0;sterUI();odsw()});
+function przelacz(k){ANI.sel=k;sterUI();hlSet();odsw()}
 {const rc=new THREE.Raycaster();rc.params.Line.threshold=0.001,pt=new THREE.Vector2();let d0=null;
  cv.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY,performance.now()]});
  cv.addEventListener('pointerup',e=>{if(!d0||S.view!=='ster'){d0=null;return}const [x,y,t]=d0;d0=null;if(Math.hypot(e.clientX-x,e.clientY-y)>6||performance.now()-t>600)return;
@@ -2370,7 +2376,7 @@ let tPrev=performance.now();
 (function loop(){const now=performance.now(),dt=Math.min(.05,(now-tPrev)/1000);tPrev=now;let mv=false;
   for(const k in ANI.t){const a=ANI.c[k],b=ANI.t[k];if(a!==b){const sp=(k==='ver'||k==='zip')?0.45:0.6;ANI.c[k]=Math.abs(b-a)<=sp*dt?b:a+Math.sign(b-a)*sp*dt;ANI.it.forEach(it=>{if(it.k===k)it.f(ANI.c[k])});mv=true}}
   if(mv){R.shadowMap.needsUpdate=true;need=Math.max(need,1);selUpd()}
-  if(ctl.update())need=Math.max(need,1);if(need>0){draw();need--}requestAnimationFrame(loop)})();
+  if(hlStep(dt))need=Math.max(need,1);if(ctl.update())need=Math.max(need,1);if(need>0){draw();need--}requestAnimationFrame(loop)})();
 })();
 </script>
 <script src="zdjecia.js"></script>
