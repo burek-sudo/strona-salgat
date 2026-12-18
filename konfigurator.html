@@ -1865,6 +1865,7 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(95,48,24),new THREE.MeshBasicM
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.x=3;
   const m=new THREE.Mesh(new THREE.CylinderGeometry(36,36,9,64,1,true),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.5,side:THREE.BackSide}));m.position.y=4.3;scene.add(m)})();
 const pm=new THREE.PMREMGenerator(R);
+const SILV=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);[[0,'#ffffff'],[.3,'#e4e9ee'],[.45,'#9aa2ab'],[.52,'#4c535b'],[.6,'#80878f'],[.8,'#c9ced4'],[1,'#eef0f2']].forEach(([p,c2])=>g.addColorStop(p,c2));x.fillStyle=g;x.fillRect(0,0,512,256);const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;const pm=new THREE.PMREMGenerator(R);const r=pm.fromEquirectangular(t).texture;pm.dispose();t.dispose();return r})();
 const ENVT=(()=>{const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:SKY,side:THREE.BackSide})));
   const sb=new THREE.Mesh(new THREE.SphereGeometry(3,16,8),new THREE.MeshBasicMaterial({color:new THREE.Color(9,8.2,7)}));sb.position.set(24,30,22);es.add(sb);
   return pm.fromScene(es,0.015).texture})();
@@ -2092,7 +2093,7 @@ window.build=function(){
     garden(Wh,zf,tech);
   };
 
-  const al=tech?new THREE.MeshStandardMaterial({color:0xc9cdd1,metalness:.85,roughness:.32,envMap:ENVT,envMapIntensity:1.1}):new THREE.MeshStandardMaterial({color:S.ral,metalness:0.3,roughness:0.4,envMap:ENVT,envMapIntensity:0.85});
+  const al=tech?new THREE.MeshStandardMaterial({color:0xd5dade,metalness:1,roughness:.28,envMap:SILV,envMapIntensity:1.15}):new THREE.MeshStandardMaterial({color:S.ral,metalness:0.3,roughness:0.4,envMap:ENVT,envMapIntensity:0.85});
   const ghost=new THREE.MeshStandardMaterial({color:0xb9bcbf,transparent:true,opacity:.35,roughness:.8});
   const roofM=S.prod==='walls'?ghost:al;
   // otoczenie: dom, trawa, posadzka
