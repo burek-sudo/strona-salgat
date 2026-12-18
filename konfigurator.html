@@ -1511,11 +1511,11 @@ textarea.inp{min-height:90px;resize:vertical}
     <div class="pane" data-p="1">
       <h2>Wymiary</h2>
       <p class="sub">Dokładnych wymiarów nie musisz znać – przed produkcją i tak mierzymy taras.</p>
-      <div class="fld"><div class="fl"><span id="wLab">Szerokość (wzdłuż ściany domu)</span> <span id="wv"></span></div><input type="range" id="w" aria-labelledby="wLab" min="2" max="5.5" step="0.1" value="5"><div class="rl"><span>2 m</span><span>5,5 m</span></div></div>
+      <div class="fld"><div class="fl"><span id="wLab">Szerokość (wzdłuż ściany domu)</span> <span id="wv"></span></div><input type="range" id="w" aria-labelledby="wLab" min="2" max="14" step="0.1" value="5"><div class="rl"><span>2 m</span><span>14 m</span></div></div>
       <div class="fld" id="dFld"><div class="fl">Wysięg (od ściany domu) <span id="dv"></span></div><input type="range" id="d" aria-label="Wysięg od ściany domu" min="2" max="5.5" step="0.1" value="3"><div class="rl"><span>2 m</span><span>5,5 m</span></div></div>
       <div class="fld"><div class="fl"><span id="hLab">Wysokość z przodu</span> <span id="hv"></span></div><input type="range" id="h" aria-labelledby="hLab" min="2.1" max="3" step="0.05" value="2.2"><div class="rl"><span>2,1 m</span><span>3 m</span></div></div>
       <div class="fld" id="hwFld"><div class="fl"><span id="hwLab">Wysokość przy ścianie domu</span> <span id="hwv"></span></div><input type="range" id="hw" aria-labelledby="hwLab" min="2.3" max="3.3" step="0.01" value="2.65"><div class="rl"><span id="hwMin"></span><span id="hwMax"></span></div><p class="kat" id="katTxt"></p></div>
-      <div class="note" id="duzyTaras">Taras szerszy lub głębszy niż 5,5 m, narożny albo o nietypowym kształcie? <a href="index.html#nietypowy">Opisz swój taras</a> – wycenimy indywidualnie i dobierzemy rozwiązania.</div>
+      <div class="note" id="duzyTaras">Taras szerszy niż 14 m, głębszy niż 5,5 m, narożny albo o nietypowym kształcie? <a href="index.html#nietypowy">Opisz swój taras</a> – wycenimy indywidualnie i dobierzemy rozwiązania.</div>
       <div class="nav"><button class="btn line" onclick="go(0)">Wstecz</button><button class="btn" onclick="go(2)">Dalej</button></div>
     </div>
 
@@ -1699,7 +1699,7 @@ function render(){
   document.getElementById('walls').style.display=roofOnly?'none':'';
   document.getElementById('roofOnlyNote').style.display=roofOnly?'':'none';
   const wo=S.prod==='walls', wr=document.getElementById('w');
-  wr.max=wo?12:5.5; if(S.w>+wr.max){S.w=+wr.max;wr.value=S.w;document.getElementById('wv').textContent=n1(S.w)+' m'}
+  wr.max=wo?12:14; if(S.w>+wr.max){S.w=+wr.max;wr.value=S.w;document.getElementById('wv').textContent=n1(S.w)+' m'}
   wr.parentElement.querySelector('.rl').lastElementChild.textContent=n2(+wr.max)+' m';
   document.getElementById('wLab').textContent=wo?'Szerokość otworu (w świetle)':'Szerokość (wzdłuż ściany domu)';
   document.getElementById('hLab').textContent=wo?'Wysokość otworu (w świetle)':'Wysokość z przodu';
