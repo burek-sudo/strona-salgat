@@ -2263,12 +2263,12 @@ window.build=function(){
   {
     const wg=tech?glassM('clear'):glassM(S.gWall);
     const edgeM=new THREE.LineBasicMaterial({color:tech?0x8a9096:0x9aa4ab,transparent:true,opacity:.5});
-    const slide=(len,h,place,key,nm)=>{
+    const slide=(len,h,place,key,nm,fl)=>{
       const n=len>=4.3?5:(len>=3.1?4:3),pw=len/n+0.04;  /* przesuwki: tylko 3, 4 lub 5 torów = tyle skrzydeł */
       const top=box(len,0.05,0.1,al),bot=box(len,0.025,0.1,al);place(top,0.5,y0+h-0.025,0);place(bot,0.5,y0+0.0125,0);G.add(top,bot);
       const tl=pw/2/len,tr=1-tl;
       for(let i=0;i<n;i++){const g=new THREE.Group(),gl=new THREE.Mesh(new THREE.BoxGeometry(pw,h-0.08,0.01),wg),off=(i-(n-1)/2)*0.02,t0=(i+0.5)/n;g.add(gl);g.add(new THREE.LineSegments(new THREE.EdgesGeometry(gl.geometry),edgeM));
-        if(i===0||i===n-1){const p=box(0.03,h-0.08,0.016,al);p.position.x=(i===0?-1:1)*(pw/2-0.015);g.add(p)}   /* pochwyt na skrajnych szybach – profil po długości szyby */
+        if(i===0||i===n-1){const p=box(0.03,h-0.08,0.016,al);p.position.x=(i===0?-1:1)*(fl?-1:1)*(pw/2-0.015);g.add(p)}   /* pochwyt na skrajnych szybach – profil po długości szyby */
         G.add(g);g.userData.ak=key;
         anim(key,v=>{const t=v<0?t0+(tl-t0)*(-v):t0+(tr-t0)*v;place(g,t,y0+h/2,off)},nm);}
     };
@@ -2276,7 +2276,7 @@ window.build=function(){
     if(S.prod!=='roof'&&S.walls.front)for(let k=0;k<xs.length-1;k++){const a=xs[k]+0.045,b=xs[k+1]-0.045,l=b-a;slide(l,HF,(o,t,y,off)=>{o.position.set(a+t*l,y,zP+off)},'sl:f'+k,'Przesuwka – front'+(xs.length>2?' '+(k+1):''))}  // każde pole między słupami osobno
     const side=sx=>{
       const len=zP-0.041-0.014;  /* tory od profilu ramowego przy ścianie */
-      slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)},sx<0?'sl:l':'sl:r',sx<0?'Przesuwka – lewy bok':'Przesuwka – prawy bok');
+      slide(len,HF,(o,t,y,off)=>{o.rotation.y=Math.PI/2;o.position.set(sx+off,y,0.015+t*len)},sx<0?'sl:l':'sl:r',sx<0?'Przesuwka – lewy bok':'Przesuwka – prawy bok',1);
       {const rh=HF, rm=box(0.1,rh,0.014,al);rm.position.set(sx,y0+rh/2,0.008);G.add(rm);   /* ramowy na całą wysokość ramy: od posadzki do góry szyny górnej, szyny dochodzą do niego */   // profil ramowy (startowy) przy ścianie domu – do niego dojeżdżają szyby
        const rl=new THREE.LineSegments(new THREE.EdgesGeometry(rm.geometry),new THREE.LineBasicMaterial({color:0x1d2124,transparent:true,opacity:.45}));rl.position.copy(rm.position);G.add(rl);}
     };
