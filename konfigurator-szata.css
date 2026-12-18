@@ -63,3 +63,4 @@ select.inp option{background:#24282c;color:#fff}
 }
 @media(max-width:1000px){.view{aspect-ratio:4/3}}
 @media(max-width:1000px) and (min-width:700px){.view{aspect-ratio:16/10}}
+.kat{color:var(--t2)}.kat b{color:#fff}
