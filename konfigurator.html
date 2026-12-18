@@ -1477,7 +1477,7 @@ textarea.inp{min-height:90px;resize:vertical}
     <div class="view" id="view">
       <canvas id="c"></canvas>
       <div class="badge"><b id="dimTxt">5 × 3 m</b><span id="areaTxt">15 m²</span></div>
-      <div class="vt"><button class="on" data-m="render">Wizualizacja</button><button data-m="tech">Wymiary</button></div>
+      <div class="vt"><button class="on" data-m="render">Wizualizacja</button><button data-m="ster">Sterowanie</button><button data-m="tech">Wymiary</button></div>
       <div class="zoom"><button onclick="zoomDetail()">🔍 Detal profilu</button><button onclick="zoomAll()">Cała zabudowa</button></div>
       <div class="concept">Model na profilach Salgat</div>
     </div>
@@ -2349,9 +2349,9 @@ poBudowie();
 const stE=document.getElementById('ster');
 const selBox=new THREE.Box3Helper(new THREE.Box3(),0xffffff);selBox.material.depthTest=false;selBox.material.depthWrite=false;selBox.material.toneMapped=false;selBox.renderOrder=20;selBox.visible=false;scene.add(selBox);
 function selUpd(){const bx=selBox.box;bx.makeEmpty();if(ANI.sel)G.traverse(o=>{if(o.isMesh&&o.visible&&o.userData.ak===ANI.sel)bx.expandByObject(o)});selBox.visible=!bx.isEmpty();if(selBox.visible)bx.expandByScalar(0.04)}
-function sterUI(){if(ANI.sel&&!ANI.it.some(i=>i.k===ANI.sel))ANI.sel=null;const it=ANI.it.find(i=>i.k===ANI.sel);let h='';
+function sterUI(){if(S.view!=='ster'||(ANI.sel&&!ANI.it.some(i=>i.k===ANI.sel)))ANI.sel=null;const it=ANI.it.find(i=>i.k===ANI.sel);let h='';
   if(it){const sl=it.k.startsWith('sl');h='<div class="gr"><b>'+it.name+'</b>'+(sl?'<button data-a="-1">Otwórz w lewo</button><button data-a="1">Otwórz w prawo</button><button data-a="0">Zamknij</button>':'<button data-a="1">Rozwiń</button><button data-a="0">Zwiń</button>')+'</div>'}
-  else if(ANI.it.length){const ty=new Set(ANI.it.map(i=>i.k.split(':')[0])),co=[ty.has('ver')&&'roletę Veranda',ty.has('zip')&&'Screen',ty.has('sl')&&'przesuwkę'].filter(Boolean);
+  else if(S.view==='ster'&&!ANI.it.length)h='<span class="sth">W tym wariancie nie ma elementów do otwierania – dodaj przesuwki, Verandę albo Screen.</span>';else if(S.view==='ster'){const ty=new Set(ANI.it.map(i=>i.k.split(':')[0])),co=[ty.has('ver')&&'roletę Veranda',ty.has('zip')&&'Screen',ty.has('sl')&&'przesuwkę'].filter(Boolean);
     h='<span class="sth">Kliknij na modelu '+(co.length>1?co.slice(0,-1).join(', ')+' albo '+co[co.length-1]:co[0])+', żeby nią sterować.</span>'}
   if(stE.dataset.h!==h){stE.innerHTML=h;stE.dataset.h=h}
   if(it){const v=ANI.t[it.k],sl=it.k.startsWith('sl');stE.querySelectorAll('button').forEach(b=>{const q=+b.dataset.a;b.classList.toggle('on',sl?v===q:(q===1?v>0:v===0))})}
@@ -2360,7 +2360,7 @@ stE.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
 function przelacz(k){ANI.sel=k;sterUI();odsw()}
 {const rc=new THREE.Raycaster();rc.params.Line.threshold=0.001,pt=new THREE.Vector2();let d0=null;
  cv.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY,performance.now()]});
- cv.addEventListener('pointerup',e=>{if(!d0)return;const [x,y,t]=d0;d0=null;if(Math.hypot(e.clientX-x,e.clientY-y)>6||performance.now()-t>600)return;
+ cv.addEventListener('pointerup',e=>{if(!d0||S.view!=='ster'){d0=null;return}const [x,y,t]=d0;d0=null;if(Math.hypot(e.clientX-x,e.clientY-y)>6||performance.now()-t>600)return;
    const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(pt,cam);
    for(const hh of rc.intersectObject(G,true)){if(hh.object.isLineSegments||hh.object.isSprite)continue;let o=hh.object,k=null;while(o&&!k){k=o.userData&&o.userData.ak;o=o.parent}
      if(k){przelacz(k);return}const m=hh.object.material;if(!(m&&m.transparent))break}if(ANI.sel){ANI.sel=null;sterUI();odsw()}});}
