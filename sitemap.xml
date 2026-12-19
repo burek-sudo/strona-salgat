@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://salgat.pl/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://salgat.pl/konfigurator.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://salgat.pl/polityka-prywatnosci.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://salgat.pl/poradnik.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://salgat.pl/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow.html</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
+  <url><loc>https://salgat.pl/zadaszenia.html</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
+  <url><loc>https://salgat.pl/systemy-przesuwne.html</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
+  <url><loc>https://salgat.pl/pergole.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://salgat.pl/screen-veranda.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://salgat.pl/konfigurator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://salgat.pl/poradnik.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://salgat.pl/monter/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://salgat.pl/monter/kalkulator-szyb.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://salgat.pl/monter/przekroje.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://salgat.pl/monter/instrukcje.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://salgat.pl/polityka-prywatnosci.html</loc><lastmod>2026-12-19</lastmod><priority>0.2</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-katowice.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-krakow.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-wroclaw.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-lodz.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-warszawa.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-poznan.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-gdansk.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-szczecin.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-bielsko-biala.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-opole.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-czestochowa.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://salgat.pl/zabudowy-tarasow-rzeszow.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 </urlset>

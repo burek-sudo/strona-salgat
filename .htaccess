@@ -23,7 +23,8 @@ RewriteRule ^galeria/?$ /zabudowy-tarasow.html [L,R=301]
 
 RewriteRule ^oferta/zadaszenia-aluminiowo-szklane(/daszki-szklane)?/?$ /zadaszenia.html [L,R=301]
 RewriteRule ^zadaszenia-tarasow(-slask)?/?$ /zadaszenia.html [L,R=301]
-RewriteRule ^zadaszenia-tarasu-(na-wymiar|poznan|z-poliweglanu)/?$ /zadaszenia.html [L,R=301]
+RewriteRule ^zadaszenia-tarasu-poznan/?$ /zabudowy-tarasow-poznan.html [L,R=301]
+RewriteRule ^zadaszenia-tarasu-(na-wymiar|z-poliweglanu)/?$ /zadaszenia.html [L,R=301]
 RewriteRule ^zadaszenie-tarasu-opole/?$ /zadaszenia.html [L,R=301]
 
 RewriteRule ^oferta/pergole/?$ /pergole.html [L,R=301]

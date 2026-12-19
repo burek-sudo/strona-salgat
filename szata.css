@@ -55,3 +55,5 @@
   .burger[aria-expanded="true"] span:nth-child(2),.sg-bg[aria-expanded="true"] span:nth-child(2){opacity:0!important}
   .burger[aria-expanded="true"] span:nth-child(3),.sg-bg[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)!important}
 }
+.firma{font-size:12px!important;line-height:1.6;color:rgba(255,255,255,.5)!important;margin:0}footer .wrap.firma{display:block;margin:12px auto 0}
+.miasta{font-size:13px!important;line-height:1.9;color:rgba(255,255,255,.6)!important}footer .wrap.miasta{display:block;margin:16px auto 0}.miasta span{margin-right:8px}.miasta a{margin-right:12px;white-space:nowrap;padding:2px 0!important}
