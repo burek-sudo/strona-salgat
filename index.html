@@ -425,6 +425,7 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
 .copy a{padding:4px 0}
 .copy .cp-l{display:flex;gap:28px}
 .miasta{font-size:13px;line-height:1.9;color:rgba(255,255,255,.6);margin:18px 0 0}.miasta span{margin-right:8px}.miasta a{margin-right:12px;white-space:nowrap}
+.k-b2b{margin:14px 0 0;font-size:15px}.k-b2b a{text-decoration:underline;text-underline-offset:3px}
 .firma{font-size:12px;line-height:1.6;color:rgba(255,255,255,.5);margin:14px 0 0}
 
 /* oferta na telefonie: przewijany pasek kart zamiast długiej kolumny */
@@ -443,7 +444,8 @@ footer li a{display:inline-block;padding:4px 0;line-height:24px}
 .lb-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:3px;background:rgba(18,20,23,.7);color:#fff;font-size:26px;cursor:pointer}
 .news-cta{display:flex;gap:12px;flex-wrap:wrap}
 /* === Poprawki z testu na telefonie (12.12) === */
-@media(max-width:1240px){.tel{display:none}}
+@media(min-width:1321px) and (max-width:1560px){.menu{gap:18px!important;font-size:14.5px!important}.nav-r .tel,.nav-r .btn{white-space:nowrap}}
+@media(max-width:1320px){.tel{display:none}}
 /* FAQ: plus/krzyżyk zawsze w tym samym miejscu */
 .qa summary::after{flex:none;width:24px;height:24px;display:grid;place-items:center;transform-origin:50% 50%}
 /* konfigurator na głównej: spokojne, jednolite tło */
@@ -1034,6 +1036,7 @@ html.intro .hero-in>*{animation-delay:1.6s!important}
       <a href="#etapy">Jak pracujemy</a>
       <a href="#faq">Częste pytania</a>
       <a href="#kontakt">Kontakt</a>
+      <a href="dla-firm.html">Dla firm</a>
       <div class="menu-extra"><a href="tel:+48795670760" class="me-tel"><small>Salgat Studio, Katowice</small>795 670 760</a><a href="#formularz" class="btn btn-cu">Bezpłatna wycena</a></div>
     </nav>
     <div class="nav-r">
@@ -1248,6 +1251,7 @@ html.intro .hero-in>*{animation-delay:1.6s!important}
         <div class="person"><b>Marcin Burek</b><span class="role">Sprzedaż i B2B</span><a href="tel:+48723128045">723 128 045</a><a href="mailto:marcin.burek@salgat.pl">marcin.burek@salgat.pl</a></div>
         <div class="person"><b>Błażej Orzechowski</b><span class="role">Sprzedaż i produkcja</span><a href="tel:+48603430555">603 430 555</a><a href="mailto:b.orzechowski@salgat.pl">b.orzechowski@salgat.pl</a></div>
       </div>
+      <p class="k-b2b">Montujesz sam? <a href="dla-firm.html">Zobacz ofertę dla firm</a></p>
       <p class="k-sub">Biuro i faktury</p>
       <div class="person"><b>Anna Opozda</b><span class="role">Biuro, faktury i płatności</span><a href="tel:+48508865266">508 865 266</a><a href="mailto:sekretariat@salgat.pl">sekretariat@salgat.pl</a></div>
     </div>
@@ -1287,7 +1291,7 @@ html.intro .hero-in>*{animation-delay:1.6s!important}
     <div class="ft">
       <div><img src="img/logo-salgat-biale.png" alt="Salgat" loading="lazy" decoding="async"><p>Producent konstrukcji aluminiowo-szklanych. Zabudowy, zadaszenia i pergole – z pomiarem, produkcją i montażem w jednej cenie.</p></div>
       <div><h4>Oferta</h4><ul><li><a href="zabudowy-tarasow.html">Zabudowy tarasów</a></li><li><a href="zadaszenia.html">Zadaszenia</a></li><li><a href="pergole.html">Pergole</a></li><li><a href="systemy-przesuwne.html">Systemy przesuwne</a></li><li><a href="screen-veranda.html">Screen i Veranda</a></li></ul></div>
-      <div><h4>Firma</h4><ul><li><a href="zabudowy-tarasow.html">Realizacje</a></li><li><a href="#opinie">Opinie</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#faq">Częste pytania</a></li><li><a href="poradnik.html">Poradnik</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
+      <div><h4>Firma</h4><ul><li><a href="zabudowy-tarasow.html">Realizacje</a></li><li><a href="#opinie">Opinie</a></li><li><a href="#etapy">Jak pracujemy</a></li><li><a href="#faq">Częste pytania</a></li><li><a href="poradnik.html">Poradnik</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="dla-firm.html">Dla firm</a></li><li><a href="monter/index.html">Strefa montera</a></li></ul></div>
       <div><h4>Kontakt</h4><ul class="fk3">
         <li><b>Showroom Katowice</b><span>al. Roździeńskiego 191</span><a href="tel:+48795670760">795 670 760</a></li>
         <li><b>Produkcja Orzesze</b><span>ul. Przyjaźni 69</span><a href="tel:+48723128045">723 128 045</a></li>
